@@ -1,0 +1,11 @@
+--- seq1 (2026-12-01T02:15:25Z)
++++ seq2 (2026-12-01T16:35:43Z)
+@@ -2,7 +2,7 @@
+ CHEYENNE, Wyo. — The Cheyenne Police Department announced Monday that it is investigating the death of a man found mortally wounded at Martin Luther King Park last week.
+ According to a release, officers found the man at the park shortly after midnight Monday, Nov. 23 while doing a security check. The 68-year-old transient man was “lying underneath a tree with life-threatening injuries,” police said.
+ He was quickly taken by ambulance to the hospital, where he remained for a week until medical staff removed him from life support Nov. 29.
+-Now, police are opening an investigation. They’ll conduct an autopsy of the man and investigate the circumstances leading up to when officers found him at the park a week ago. Pubic assistance is requested by police; if anyone has any information, the CPD release stated, they should report it to Detective Brian Davis at
++Now, police are opening an investigation. They’ll conduct an autopsy of the man and investigate the circumstances leading up to when officers found him at the park a week ago. Public assistance is requested by police; if anyone has any information, the CPD release stated, they should report it to Detective Brian Davis at
+ bdavis@cheyennepd.org
+ or
+ 307-637‐6531
