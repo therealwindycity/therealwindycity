@@ -1,0 +1,19 @@
+--- seq1 (2026-12-01T16:35:23Z)
++++ seq2 (2026-12-02T02:42:54Z)
+@@ -1,11 +1,11 @@
+ Mild weather expected in Cheyenne ahead of Wednesday, weekend snow shower chances
+ CHEYENNE, Wyo. — Unseasonably mild and dry weather will continue in Cheyenne today and Wednesday, although a chance for snow returns Wednesday night.
+-The National Weather Service in Cheyenne says today will be quiet and mild with a high of 52 degrees under partly sunny skies. A breeze from the west will turn to bring warm air in from the south. Skies will remain mostly cloudy overnight as the low drops to around 28.
+-Wednesday should get started with similar mild conditions as skies clear to become partly sunny and the mercury climbs to 55. That will be the warmest day in the forecast through Monday, according to the weather service.
++The National Weather Service in Cheyenne says today will be quiet and mild with a high of 52 degrees under partly sunny skies. A breeze from the west will shift to bring warm air in from the south. Skies will remain mostly cloudy overnight as the low drops to around 28.
++Wednesday should begin with similar mild conditions as skies clear to become partly sunny and the mercury climbs to 55. That will be the warmest day in the forecast through Monday, according to the weather service.
+ Two storm systems will traverse near the region over the next week. Rain and/or snow showers will be possible with both over portions of the area, but significant uncertainties remain. (National Weather Service graphic)
+-A cold front is expected to push through southeast Wyoming on Wednesday night, dropping the low to around 27 and introducing a 30% chance for snow. East winds are forecast to pick up from 5 mph to 15 mph and turn to come from the north northwest after midnight.
++A cold front is expected to push through southeast Wyoming on Wednesday night, dropping the low to around 27 and introducing a 30% chance for snow. East winds are forecast to pick up from 5 mph to 15 mph and shift to come from the north-northwest after midnight.
+ A 30% chance for snow is expected to persist into Thursday morning and early afternoon. Meteorologists said the best chances will come before 2 p.m. when the temperature rises to a high of 45, turning snow into rain. As the cold front exits the area, skies should become mostly sunny and then clear overnight. The forecast low is 23.
+ A mostly sunny Friday should see the high return to around 46 before snow chances return during the late evening. Friday night is forecast to be mostly cloudy with a low near 22.
+-The cold air is expected to hang around through the weekend, producing a chance for snow on Saturday and Sunday. Saturday should be mostly cloudy with a high of 37 with Sunday following suit. A mix of rain and snow is expected Saturday between 8 and 11 p.m. with mostly snow following into Sunday morning. The overnight low Saturday is forecast to be a chilly 18 degrees. Sunday night should be colder with a low near 15.
+-More on the weather is available at the National Weather Service website.
++The cold air is expected to hang around through the weekend, producing a chance for snow on Saturday and Sunday. Saturday should be mostly cloudy and feature a high of 37, with Sunday following suit. A mix of rain and snow is expected Saturday between 8 and 11 p.m., with mostly snow following into Sunday morning. The overnight low Saturday is forecast to be a chilly 18 degrees. Sunday night should be colder with a low near 15.
++More on the weather is available from the NWS in Cheyenne.
+ Related

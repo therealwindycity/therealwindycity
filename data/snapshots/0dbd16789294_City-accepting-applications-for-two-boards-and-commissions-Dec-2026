@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en-US">
+<!--<![endif]-->
+<head>
+	<!-- Published by OpenCities, 1.38.1.0 -->
+
+    
+        
+    
+    
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="theme-color" content="#1B75BC"/>
+    <title>City accepting applications for two boards and commissions – City of Cheyenne</title>
+	<meta name="generator" content="OpenCities - https://granicus.com/product/opencities" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Using mobile-web-app-capable for now to enable full-screen experience on supported platforms -->
+    <!-- Note: This tag works mainly on Android Chrome. It does NOT enable full-screen mode on iOS Safari. -->
+    <!-- For iOS, the correct tag is: <meta name="apple-mobile-web-app-capable" content="yes"> -->
+    <!-- TODO: Monitor for updated meta tag standards from Apple or other browser vendors -->
+    <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="description" content="The City of Cheyenne is seeking applications to fill vacancies on the Board of Adjustment and the Historic Preservation Board. Applications are due Thursday, Dec. 17, at 5 p.m." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.cheyennecity.org/News-articles/City-accepting-applications-for-two-boards-and-commissions-Dec-2026" />
+    <meta property="og:title" content="City accepting applications for two boards and commissions" />
+    <meta property="og:description" content="The City of Cheyenne is seeking applications to fill vacancies on the Board of Adjustment and the Historic Preservation Board. Applications are due Thursday, Dec. 17, at 5 p.m." />
+    <meta property="og:image" content="https://www.cheyennecity.org/files/assets/public/v/1/stock/board-vacancies.png?w=1200" />
+    <meta property="twitter:card" content="summary" />
+    <meta property="twitter:title" content="City accepting applications for two boards and commissions" />
+    <meta property="twitter:description" content="The City of Cheyenne is seeking applications to fill vacancies on the Board of Adjustment and the Historic Preservation Board. Applications are due Thursday, Dec. 17, at 5 p.m." />
+    <meta property="twitter:image" content="https://www.cheyennecity.org/files/assets/public/v/1/stock/board-vacancies.png?w=1080" />
+    <meta property="fb:app_id" content="4049459422007991" />
+    <link rel="canonical" href="https://www.cheyennecity.org/News-articles/City-accepting-applications-for-two-boards-and-commissions-Dec-2026" />
+
+    
+    <link rel="icon" type="image/png" href="/files/ocfavicon/Public/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/files/ocfavicon/Public/favicon.svg" />
+<link rel="shortcut icon" href="/files/ocfavicon/Public/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/files/ocfavicon/Public/apple-touch-icon.png" />
+<link rel="manifest" href="/files/ocfavicon/Public/site.webmanifest" />
+    <script>
+        (function () {
+            if (window.__UNLOAD_LAZY_PATCH__) return;
+            window.__UNLOAD_LAZY_PATCH__ = true;
+
+            var supportsPageHide = ("onpagehide" in window);
+            var mappedType = supportsPageHide ? "pagehide" : "beforeunload";
+            var nativeAdd = window.addEventListener;
+            var nativeRemove = window.removeEventListener;
+            var unloadMap = null;
+            var patched = false;
+
+            function ensurePatched() {
+                if (patched) return;
+                unloadMap = new WeakMap();
+
+                window.addEventListener = function (type, listener, options) {
+                    if (type === "unload") {
+                        var wrapped = function (evt) {
+                            if (supportsPageHide && evt.persisted) return;
+                            listener.call(this, evt);
+                        };
+                        unloadMap.set(listener, wrapped);
+                        return nativeAdd.call(this, mappedType, wrapped, options);
+                    }
+                    return nativeAdd.call(this, type, listener, options);
+                };
+
+                window.removeEventListener = function (type, listener, options) {
+                    if (type === "unload") {
+                        var wrapped = unloadMap.get(listener);
+                        if (wrapped) {
+                            nativeRemove.call(this, mappedType, wrapped, options);
+                            unloadMap.delete(listener);
+                        }
+                        return;
+                    }
+                    return nativeRemove.call(this, type, listener, options);
+                };
+
+                var orig = null;
+                Object.defineProperty(window, "onunload", {
+                    configurable: true, enumerable: true,
+                    get: function () { return orig; },
+                    set: function (h) {
+                        orig = h;
+                        if (typeof h === "function") window.addEventListener("unload", h);
+                    }
+                });
+                patched = true;
+            }
+
+            window.addEventListener = function (type, listener, options) {
+                if (type === "unload") {
+                    ensurePatched();
+                    return window.addEventListener(type, listener, options);
+                }
+                return nativeAdd.call(this, type, listener, options);
+            };
+
+            window.removeEventListener = function (type, listener, options) {
+                if (type === "unload" && !patched) {
+                    return;
+                }
+                return nativeRemove.call(this, type, listener, options);
+            };
+
+            function patchTelerik() {
+                ensurePatched();
+                var ns = window.RadAjaxNamespace;
+                if (!ns || !ns.EventManager || !ns.EventManager.Add || ns.EventManager.__UnloadPatched) return;
+                var origAdd = ns.EventManager.Add;
+                ns.EventManager.Add = function (el, evtName, handler, clientId) {
+                    if (el === window && evtName === "unload") {
+                        return window.addEventListener("unload", handler);
+                    }
+                    return origAdd.call(this, el, evtName, handler, clientId);
+                };
+                ns.EventManager.__UnloadPatched = true;
+            }
+
+            if (window.RadAjaxNamespace)
+                patchTelerik();
+            else (window.requestIdleCallback || function (cb)
+            {
+                setTimeout(cb, 120);
+            })(patchTelerik);
+        })();
+    </script>
+    <!-- Preconnecting to Google Fonts servers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Defer Roboto font loading to avoid render-blocking -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const robotoLink = document.createElement('link');
+            robotoLink.rel = 'stylesheet';
+            robotoLink.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap';
+            document.head.appendChild(robotoLink);
+        });
+    </script>
+
+    <style>
+        .gm-style, .gm-style * {
+            font-family: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important;
+        }
+    </style>
+
+    <script>
+        document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, "js");
+    </script>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700|Roboto:400,400i,700&display=swap" rel="stylesheet">
+    
+        
+            <script type="text/javascript">
+                window.__oc_flags_ImprovedBreakpointEventHandling = true;
+            </script>
+            
+        
+    
+    
+        <script type="text/javascript">
+            var __metaQueryBreakpoints = {
+                'sc-size-4': '(max-width: 480px)',
+                'sc-size-3': '(min-width: 480px) and (max-width: 768px)',
+                'sc-size-2': '(min-width: 768px)'
+            }
+
+            var __ocSizePoints = [
+                { min: 0, name: 'sc-size-4' },
+                { min: 480, name: 'sc-size-3' },
+                { min: 768, name: 'sc-size-2' }
+            ]
+        </script>
+    
+    
+
+    <!-- Framework Section -->
+    
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script>window.jQuery || document.write('<script src="/files/templates/00000000-0000-0000-0000-000000000000/b32c9b6c-7400-488a-8246-4bc7b2004122/v/343/jquery-1.12.4.min.js?seamlessts=639311628751510591" ><\/script>')</script>
+
+    <!--Google Maps API Loader – Improved Version to avoid Warning
+    This script loads the Google Maps JavaScript API using a dynamic and async method.
+    It replaces the old static <script> tag to avoid performance warnings from Google.
+
+    Dynamically creates the <script> tag with loading = async for better performance
+    Builds the API URL with required libraries(places, geometry, marker, geocoding)
+    Uses a Promise and callback(google.maps.__ib__) to confirm when the script is ready
+
+    It Avoids Google’s warning about direct script loading
+    Improves page load speed by loading the API asynchronously-->
+
+    
+        <script>
+            (function (root) {
+                root.OpenCities = root.OpenCities || {};
+                if (!root.OpenCities.GoogleMapsLoader) {
+                    root.OpenCities.GoogleMapsLoader = {
+                        _cbs: [],
+                        _ready: false,
+                        onReady: function (cb) {
+                            if (this._ready) { try { cb(); } catch (e) { console.error(e); } }
+                            else if (typeof cb === 'function') this._cbs.push(cb);
+                        },
+                        _fire: function () {
+                            if (this._ready) return;
+                            this._ready = true;
+                            var q = this._cbs.splice(0);
+                            for (var i = 0; i < q.length; i++) {
+                                try { q[i](); } catch (e) { console.error(e); }
+                            }
+                        }
+                    };
+                }
+            })(window);
+
+            (g => {
+                var h, a, k, p = "The Google Maps JavaScript API", c = "google", l = "importLibrary", q = "__ib__",
+                    m = document, b = window;
+                b = b[c] || (b[c] = {});
+                var d = b.maps || (b.maps = {}), r = new Set, e = new URLSearchParams,
+                    u = () => h || (h = new Promise(async (resolve, reject) => {
+                        a = m.createElement("script");
+                        e.set("libraries", [...r] + "");
+                        for (k in g) e.set(k.replace(/[A-Z]/g, t => "_" + t[0].toLowerCase()), g[k]);
+                        e.set("callback", c + ".maps." + q);
+                        a.src = "https://maps." + c + "apis.com/maps/api/js?" + e.toString();
+                        a.loading = "async";
+                        a.async = true;
+                        a.defer = true;
+                        d[q] = resolve;
+                        a.onerror = () => reject(Error(p + " could not load."));
+                        a.nonce = m.querySelector("script[nonce]")?.nonce || "";
+                        m.head.append(a);
+                    }));
+                if (d[l]) {
+                    console.warn(p + " only loads once. Ignoring duplicate load.");
+                } else {
+                    d[l] = (f, ...n) => (r.add(f), u().then(() => d[l](f, ...n)));
+                }
+            })({
+                key: "AIzaSyA2aBqwi49zIS2W3SPecxPWi5QxL2Q53dI",
+                v: "3.65"
+            });
+
+            (async () => {
+                try {
+                    if (!google?.maps?.importLibrary) return;
+
+                    if (!window.OpenCities.__mapsLibsPromise) {
+                        window.OpenCities.__mapsLibsPromise = Promise.all([
+                            google.maps.importLibrary('maps'),
+                            google.maps.importLibrary('places'),
+                            google.maps.importLibrary('geocoding'),
+                            google.maps.importLibrary('marker'),
+                            google.maps.importLibrary('geometry')
+                        ]);
+                    }
+                    await window.OpenCities.__mapsLibsPromise;
+
+                    if (window.OpenCities?.GoogleMapsLoader) {
+                        window.OpenCities.GoogleMapsLoader._fire();
+                    }
+                } catch (err) {
+                    console.error('Google Maps failed to initialise', err);
+                }
+            })();
+        </script>
+    
+    <script src="/files/templates/00000000-0000-0000-0000-000000000000/b32c9b6c-7400-488a-8246-4bc7b2004122/v/343/modernizr.custom.710f3bf.js?seamlessts=639311628751510591" defer></script>
+    <script src="//f1-oc.readspeaker.com/script/11555/webReader/webReader.js?pids=wr" type="text/javascript"></script><script type="text/javascript">window.rsConf = {general: {usePost: true}};</script>
+    <!--// End Framework Section -->
+    <!-- OpenCities Section -->
+    <script>
+        var OpenCities = OpenCities || {};
+        OpenCities.Paths = {
+            SiteTemplate: '/files/templates/00000000-0000-0000-0000-000000000000/b32c9b6c-7400-488a-8246-4bc7b2004122/v/343/',
+            ThemePath: '/files/templates/00000000-0000-0000-0000-000000000000/b32c9b6c-7400-488a-8246-4bc7b2004122/v/343/'
+        };
+    </script>
+    <script src='/ocapi/057edb5a-6f4a-48cf-b248-17372b1b5881/en-US/websitesettings.js'></script>
+    <script src="/files/templates/00000000-0000-0000-0000-000000000000/b32c9b6c-7400-488a-8246-4bc7b2004122/v/343/oc_head.js?applied=20251008054708"></script>
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<link href="/files/oc-templates/00000000-0000-0000-0000-000000000000/b32c9b6c-7400-488a-8246-4bc7b2004122/v/343/oc_grid.css~oc_style.css~oc_wizard_style.css~oc_main.css~oc_forms.css~oc_wizard.css~oc_wizard_menu.css~OcScriptCombine_Minify0?uniqueid=20251008054708" rel="stylesheet" type="text/css">
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<link href="/files/oc-templates/00000000-0000-0000-0000-000000000000/b32c9b6c-7400-488a-8246-4bc7b2004122/v/343/client_style.css~client.css~client_menu.css~client_forms.css~OcScriptCombine_Minify0?uniqueid=20251008054708" rel="stylesheet" type="text/css">
+    <script>
+(function (BackgroundSettings, $, undefined) {
+    BackgroundSettings.initialise = function () {
+        this.Application = {"CSSSelector":".background-container","EnableFade":true,"MediaType":"image"};
+    };
+} (OpenCities.BackgroundSettings = OpenCities.BackgroundSettings || {}, jQuery));
+OpenCities.BackgroundSettings.initialise();
+</script>
+    
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<link href="/files/oc-templates/00000000-0000-0000-0000-000000000000/b32c9b6c-7400-488a-8246-4bc7b2004122/v/343/oc_print.css~client_print.css~OcScriptCombine_Minify0?uniqueid=20251008054708" rel="stylesheet" type="text/css" media="print">
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<script src="/files/oc-templates/00000000-0000-0000-0000-000000000000/b32c9b6c-7400-488a-8246-4bc7b2004122/v/343/external_plugins.js~oc_form_helper.js~oc_main.js~plugins.js~oc_main_init.js~OcScriptCombine_Minify0?uniqueid=20251008054708" defer="true"></script>
+    
+    
+
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="DYTCK-JM9C8-ED4EP-C3GGK-Z575H",function(){function e(){if(!r){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.appendChild(e),r=!0}}function t(e){r=!0;var n,t,a,i,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",i=(a.frameElement||a).style,i.width=0,i.height=0,i.border=0,i.display="none",o.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void 0;",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=14,window.BOOMR.url=n+"DYTCK-JM9C8-ED4EP-C3GGK-Z575H";var i=document.currentScript||document.getElementsByTagName("script")[0],o=i.parentNode,r=!1,d=document.createElement("link");if(d.relList&&"function"==typeof d.relList.supports&&d.relList.supports("preload")&&"as"in d)window.BOOMR.snippetMethod="p",d.href=window.BOOMR.url,d.rel="preload",d.as="script",d.addEventListener("load",e),d.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!r)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.appendChild(d);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="aslfjjtijwldk2ypqwja-f-61e4ead61-clientnsv4-s.akamaihd.net",i="false"=="true"?2:1,o={"ak.v":"41","ak.cp":"1700496","ak.ai":parseInt("1075935",10),"ak.ol":"0","ak.cr":11,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"8736ba0","ak.r":39182,"ak.a2":n,"ak.m":"dscb","ak.n":"essl","ak.cport":36352,"ak.gh":"104.77.103.7","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1796179346","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==V47sLuZtkW2+CglhF/4DNjB950e/MJLF26Q9WDr3GsCmT1rpKFnrGcVu2oLCBik3d/2J2DLPHX5FqlhO7Xq8RMs+mP0aAZ2a9NzzGXyQ8ZMGswf08EtAF5PyzMXLdi5LEyBwRMsj3XEbMTWJ2eYTOlo3w30mfTbeqAUEX4vRqlaPVGkynYbtzXMKRz7ELMjHUcdfyS7pe6MnSRIzOKgnf5c1hrqf7SqDflFcWVkufoe4FqiqapwK/VLeW2zAA5SX6GHBf7KexDAwELS9NuHQ9PHhM2vT5DngIEr8iLPItIaG27hdRSVrA+uZ/CaH/U0HX+vDzuu/7MgNt8/k6Xh8lQszaMu+8URP0Sa19ySv91dRI9izUgJJ/ibKnZSiqnsE7xSF8QS5oF15eMKkVG+2PnFFqSzFBteLPytPfen742w=","ak.pv":"377","ak.dpoabenc":"","ak.tf":i};if(""!==t)o["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))o["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(o)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:o,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body class="body layout-modern  site-search-always-visble  content-type-oc-news-article content-template-oc-full-width group-template-oc-full-width-with-default-header page-name-city-accepting-applications-for-two-boards-and-commissions-dec-2026 page-sequence-1904 page-depth-2 page-section-12 website-type-primary device-mobile homepage-show " id="body-top">
+    <div id="skip-to-content-container">
+        <a href="#main-content" class="visuallyhidden focusable" id="skip-to-content-link">Skip to main content</a>
+    </div>
+    <script>
+        // OCNOW-11988 (Cursor): Proactively focus skip link when returning from browser chrome.
+        // Must run inline (not deferred oc_main.js) so focus is intercepted before NVDA speaks footer.
+        (function () {
+            var awaitingReentry = false;
+            var inertSupported = 'inert' in HTMLElement.prototype;
+
+            function isExplicitlyOutsideDocument(node) {
+                return node != null && !document.documentElement.contains(node);
+            }
+
+            function getSkipContainer() {
+                return document.getElementById('skip-to-content-container');
+            }
+
+            function getSkipLink() {
+                return document.getElementById('skip-to-content-link');
+            }
+
+            function applyGuard() {
+                awaitingReentry = true;
+                if (!inertSupported) {
+                    return;
+                }
+                var skipContainer = getSkipContainer();
+                var children = document.body.children;
+                for (var i = 0; i < children.length; i++) {
+                    if (children[i] !== skipContainer) {
+                        children[i].setAttribute('inert', '');
+                    }
+                }
+            }
+
+            function clearGuard() {
+                awaitingReentry = false;
+                if (!inertSupported) {
+                    return;
+                }
+                var children = document.body.children;
+                for (var i = 0; i < children.length; i++) {
+                    children[i].removeAttribute('inert');
+                }
+            }
+
+            function isSkipLinkElement(target) {
+                if (!target) {
+                    return false;
+                }
+                var skipContainer = getSkipContainer();
+                return target.id === 'skip-to-content-link' ||
+                    (skipContainer && skipContainer.contains(target));
+            }
+
+            function focusSkipLink() {
+                var skipLink = getSkipLink();
+                if (!skipLink) {
+                    return;
+                }
+                if (window.scrollY > 0) {
+                    window.scrollTo(0, 0);
+                }
+                skipLink.focus({ preventScroll: true });
+            }
+
+            function scheduleGuardIfDocumentLostFocus() {
+                window.setTimeout(function () {
+                    if (!document.hasFocus()) {
+                        applyGuard();
+                    }
+                }, 0);
+            }
+
+            document.addEventListener('focusout', function (e) {
+                if (isExplicitlyOutsideDocument(e.relatedTarget)) {
+                    applyGuard();
+                }
+            }, true);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Tab') {
+                    scheduleGuardIfDocumentLostFocus();
+                } else if (e.key === 'F6' || (e.key === 'l' && e.ctrlKey)) {
+                    scheduleGuardIfDocumentLostFocus();
+                }
+            }, true);
+
+            window.addEventListener('focus', function () {
+                if (!awaitingReentry) {
+                    return;
+                }
+                applyGuard();
+                focusSkipLink();
+            }, true);
+
+            document.addEventListener('focusin', function (e) {
+                var reentryFromChrome = awaitingReentry || isExplicitlyOutsideDocument(e.relatedTarget);
+                if (!reentryFromChrome) {
+                    return;
+                }
+                if (isSkipLinkElement(e.target)) {
+                    clearGuard();
+                    return;
+                }
+                applyGuard();
+                focusSkipLink();
+                clearGuard();
+            }, true);
+        })();
+    </script>
+    <form name="mainForm" method="post" action="/News-articles/City-accepting-applications-for-two-boards-and-commissions-Dec-2026" id="mainForm">
+<input type="hidden" name="ctl04_seamless_script_manager_TSM" id="ctl04_seamless_script_manager_TSM" value="" />
+<input type="hidden" name="__SEAMLESSVIEWSTATE" id="__SEAMLESSVIEWSTATE" value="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" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="" />
+
+
+<script src="/Telerik.Web.UI.WebResource.axd?_TSM_HiddenField_=ctl04_seamless_script_manager_TSM&amp;compress=1&amp;_TSM_CombinedScripts_=%3b%3bSystem.Web.Extensions%2c+Version%3d4.0.0.0%2c+Culture%3dneutral%2c+PublicKeyToken%3d31bf3856ad364e35%3aen-GB%3add3ac3d5-1e29-4112-8fed-529caffa8f24%3aea597d4b%3bOpenCities.CustomControls%3aen-GB%3af97714c8-19f6-43a7-aa7b-897791a075ff%3a8e1d32bf" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=aR3HkSWfqBgdpbeizQT4l4zutKfjED9cdqBEksXAehj3o76rqWXXNZphyjto5Rx2m2hX_UOTFYRgss0y-V7fuF57ZgJJBncBEshCXqtjRvNnF6reG8G_q8HZIN9-S076CxQnqMbvFmOUB6O7Obb0ZPIWjNpx05v7tNux1-MZ7RlvA69aLIOKjogsa_56JojupztYV09J7eHMTA0olF1-naytudS2JT5up33oyfHh3m7ftt7yA0FuJp1OIhy6V6g7CD2MYVSI1VXUHhYmv3G9vMZBeUXwPDAd3jYOSuD_XmgKc09AkTnoQKch1Jts21XRpKh1_wW3y2BNa7oCxp_8wf-TgKAy0LE_Bm4uPaarNrKQveSD-1nauAADpZsqvujwgk0AGvuoy1_BQo0kZeLjw-GUQ_U8IHnjD2t1P9HRCsK9Wo6AjzA11fZuV0_xs6qV0" type="text/javascript"></script>
+    
+<script type="text/javascript">
+    try{
+        function SeamlessEndRequestHandler(sender, args) {
+            try {
+                var dataItems = args.get_dataItems();
+                if(dataItems.ctl04_seamless_script_manager)
+                    document.getElementById('__SEAMLESSVIEWSTATE').value = dataItems.ctl04_seamless_script_manager;
+            }
+            catch (e) { }
+        }
+
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(SeamlessEndRequestHandler);
+    }
+    catch (e) { }
+</script>
+
+    <div class="unsupported-browser-warning js-element"></div>
+    
+    <div hidden>
+        <span id="new-window-0">opens in new tab or window </span>
+    </div>
+    <div class="overlay-container"></div>
+    
+    <div class="background-container">
+        <div class="page-container">
+            <!-- OC Layout Element GROUP TEMPLATE -->
+            <!--groupTemplateStart--><header><div class="print-header-outer-container print-element">
+<img src="/files/templates/00000000-0000-0000-0000-000000000000/b32c9b6c-7400-488a-8246-4bc7b2004122/v/342/CHEY_Logo_Primary_White.svg" alt="City of Cheyenne - Logo" />
+</div>
+            <div class="toolbar-outer-container">
+  <div class="toolbar-inner-container clearfix">
+    <div class="toolbar-item toolbar-language notranslate toolbar-display-dropdown"><div class="no-js-element">
+		  <ul>
+		    <li id="toolbar-language-option-en-us-noscript"><a href="https://www.cheyennecity.org/News-articles/City-accepting-applications-for-two-boards-and-commissions-Dec-2026?oc_lang=en-US" class="lang-item lang-en-us" data-translate-to="en-us" lang="en-US">English (United States)<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-es-noscript"><a href="https://www.cheyennecity.org/News-articles/City-accepting-applications-for-two-boards-and-commissions-Dec-2026?oc_lang=es" class="lang-item lang-es" data-translate-to="es" lang="en">Spanish<span class="visuallyhidden"> Select this as your preferred language</span></a></li>
+          </ul>
+		</div>
+	<button type="button" role="combobox" aria-controls="toolbar-language-drop-down" aria-expanded="false" aria-haspopup="listbox" aria-autocomplete="none" aria-labelledby="toolbar-language-label" class="toolbar-button toolbar-button-language js-element">  
+        <span class="toolbar-language-globe-icon" aria-hidden="true"></span>
+        <span id="toolbar-language-label" class="current-language">
+            Select a language to translate to
+		</span>
+		<i aria-hidden="true"></i>
+	</button>
+	<div id="toolbar-language-drop-down" role="listbox" aria-label="Available languages" class="toolbar-drop-down toolbar-language-drop-down js-element clearfix">
+		<ul role="group">
+		    <li role="presentation"><a id="toolbar-language-option-en-us" role="option" aria-selected="true" href="https://www.cheyennecity.org/News-articles/City-accepting-applications-for-two-boards-and-commissions-Dec-2026?oc_lang=en-US" class="lang-item lang-en-us" data-translate-to="en-us" lang="en-US">English (United States)<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-es" role="option" aria-selected="false" href="https://www.cheyennecity.org/News-articles/City-accepting-applications-for-two-boards-and-commissions-Dec-2026?oc_lang=es" class="lang-item lang-es" data-translate-to="es" lang="en">Spanish<span class="visuallyhidden"> Select this as your preferred language</span></a></li>
+        </ul>
+	</div></div>
+  </div>
+</div>
+            <div class="header-outer-container">
+    <div class="header-container header-layout-3  clearfix">
+			<div class="header-site-logo">
+				<a href="https://www.cheyennecity.org/Home" lang="en-US" aria-label="City of Cheyenne - Home - Logo">
+				</a>
+			</div>
+      
+		    <div class="mobile-search-btn js-element">
+		        <button><i aria-hidden="true"></i><span class="mobile-search-btn-text"><span class="visuallyhidden">Open </span>Search</span></button>
+		    </div>
+		    <div class="header-website-settings">
+                <button id="btn-mob-nav" type="button" aria-expanded="false" aria-controls="nav">
+                    <i aria-hidden="true"></i><span class="side-menu-btn-text">Menu</span>
+                </button>
+        	</div>
+          <div class="navigation-outer-container">
+	<div id="nav" role="navigation" class="navigation-container  navigation-container-option-7" data-menu-type="horizontal" aria-label="primary">
+        <div class="grid">
+            <div class="col-xs-12">              
+                <ul class="sf-menu" id="sc-main-menu"><li class="nav-section-quarters-1   first-item nav-item-seq-1">
+<a href="https://www.cheyennecity.org/Your-Government" class="nav-level-1 nav-has-children"  target="">
+	<i class="item-icon" aria-hidden="true"></i><span class="item-text">Your Government</span>
+</a>
+<button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow" aria-controls="sc-menu-second-level-nav-item-seq-1">
+              <i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-second-level-nav-item-seq-1">
+
+          
+            <li class=" "><a  href="https://www.cheyennecity.org/Your-Government/Mayor" class="nav-has-children"  target="">Mayor Patrick Collins</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-1"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-1">
+          
+            <li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Mayor/Cheyenne-Mayors"  target="">Cheyenne Mayors</a></li></ul></li><li class=" "><a  href="https://www.cheyennecity.org/Your-Government/City-Council" class="nav-has-children"  target="">City Council</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-2"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-2">
+          
+            <li  class=" "><a href="https://www.cheyennecity.org/Your-Government/City-Council/Committees"  target="">Committee Information</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/City-Council/Minutes-and-Agendas"  target="">Minutes and Agendas</a></li></ul></li><li class=" "><a  href="https://www.cheyennecity.org/Your-Government/Boards-Commissions" class=""  target="">Boards / Commissions</a></li><li class=" "><a  href="https://www.cheyennecity.org/Your-Government/Departments" class="nav-has-children"  target="">Departments</a><button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow-child" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-4"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-4">
+          
+            <li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/Attorney"  target="">City Attorney</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/City-Clerk"  target="">City Clerk</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/City-Engineer"  target="">City Engineer</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/Community-Recreation-Events"  target="">Community Recreation & Events</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/Cheyenne-Fire-Rescue"  target="">Cheyenne Fire Rescue</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/Human-Resources"  target="">Human Resources</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/Planning-and-Development-Department"  target="">Planning and Development</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/Public-Works"  target="">Public Works</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/City-Treasurer"  target="">City Treasurer</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/Compliance-Department"  target="">Compliance Department</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/Mayors-Office"  target="">Mayor's Office</a></li><li  class=" "><a href="https://www.cheyennecity.org/Your-Government/Departments/Police-Department"  target="">Police Department</a></li></ul></li><li class=" "><a  href="https://www.cheyennecity.org/Your-Government/Demographics" class=""  target="_blank">Demographics</a></li><li class=" "><a  href="https://www.cheyennecity.org/Your-Government/Sister-Cities" class=""  target="">Sister Cities</a></li><li class=" "><a  href="https://www.cheyennecity.org/Your-Government/Cemetery-Complex" class=""  target="">Cemetery Complex</a></li><li class=" "><a  href="https://www.cheyennecity.org/Your-Government/Municipal-Court" class=""  target="">Municipal Court</a></li><li class=" "><a  href="https://www.cheyennecity.org/Your-Government/Municipal-Elections" class=""  target="_self">Municipal Elections</a></li><li class=" "><a  href="https://www.cheyennecity.org/Your-Government/Youth-Alternatives" class=""  target="_self">Youth Alternatives</a></li><li class=" "><a  href="https://www.cheyennecity.org/Your-Government/Connect-Cheyenne-Engage-Explore-and-Discover" class=""  target="">Connect Cheyenne: Engage, Explore, and Discover</a></li></ul></li>
+          
+            <li class="nav-section-quarters-1   nav-item-seq-2">
+<a href="https://www.cheyennecity.org/Business" class="nav-level-1 "  target="">Business</a>
+</li>
+          
+            <li class="nav-section-quarters-2   nav-item-seq-3">
+<a href="https://www.cheyennecity.org/Services" class="nav-level-1 nav-has-children"  target="">Services</a>
+<button aria-label="Expand" aria-haspopup="true" class="mobnav-subarrow" aria-controls="sc-menu-second-level-nav-item-seq-3">
+              <i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-second-level-nav-item-seq-3">
+
+          
+            <li class=" "><a  href="https://www.cheyennecity.org/Services/Building-Safety" class=""  target="_self">Building Safety</a></li></ul></li>
+          
+            <li class="nav-section-quarters-2   nav-item-seq-4">
+<a href="https://www.cheyennecity.org/Explore-Cheyenne" class="nav-level-1 "  target="">Explore</a>
+</li>
+          
+            <li class="nav-section-quarters-3   nav-item-seq-5">
+<a href="https://www.cheyennecity.org/I-Want-To" class="nav-level-1 "  target="">I Want To</a>
+</li>
+          
+            </ul>
+            </div>
+        </div>
+    </div>
+</div>
+			
+			<div class="header-search-control-container" id="header-search">
+				<div class="search-inner-container">
+					<div class="sc-search-panel">
+	<label for="ctl08_txtSearch" id="ctl08_lblSearch" class="sc-search-label">Search</label><input name="ctl08$txtSearch" type="text" id="ctl08_txtSearch" class="sc-search-text" placeholder="How can we help you?" /><input type="submit" name="ctl08$btnSearch" value="Search" id="ctl08_btnSearch" class="sc-search-button" />
+</div>
+					<div role="status" id="predictiveResults"></div>
+				</div>
+			</div>
+    </div>
+</div>
+
+            </header>
+            <div class="content-outer-container">
+                <div id="main" role="main" class="main-outer-container clearfix">
+                        
+                        <div class="content-main-container">
+                            <div class="grid">
+					            <div class="col-xs-12">
+						            <nav id="breadcrumbs-container" aria-label="You Are Here :">
+							            <span role="list">
+<span role="listitem">
+	<a href="https://www.cheyennecity.org/Home"  lang="en-US">Home</a>
+	<span class="nav-separator" aria-hidden="true" role="presentation">/</span>
+</span>
+          <span class="current-page" role="listitem" aria-current="page" >City accepting applications for two boards and commissions</span></span>
+						            </nav>
+					            </div>
+                      
+					            <div class="col-xs-12">
+						            <div class="main-inner-container">
+							            <div id="main-content" class="main-container clearfix">
+							              <div id="readspeaker_button_default" class="rs_skip rsbtn rs_preserve rs_position_left">
+    <a rel="nofollow" class="rsbtn_play" accesskey="L" title="Listen to this page using ReadSpeaker" href="//app-oc.readspeaker.com/cgi-bin/rsent?customerid=11555&amp;lang=en_us&amp;readid=main-content&amp;url=https%3A%2F%2Fwww.cheyennecity.org%2FNews-articles%2FCity-accepting-applications-for-two-boards-and-commissions-Dec-2026">
+        <span class="rsbtn_left rsimg rspart"><span class="rsbtn_text"><span>Listen</span></span></span>
+        <span class="rsbtn_right rsimg rsplay rspart"></span>
+    </a>
+</div>
+                            <!-- OC Layout Element Conent Template -->
+							              <!--normalTemplateStart--><div class="grid">
+    <div class="col-xs-12">
+        <h1 class='oc-page-title '>City accepting applications for two boards and commissions</h1>
+        <p class="published-on small-text">Published on December 01, 2026</p>
+        
+       <picture>
+  <source media="(min-width: 992px)" srcset="/files/assets/public/v/1/stock/board-vacancies.png?dimension=pageimage&w=480">
+  <source media="(min-width: 768px)" srcset="/files/assets/public/v/1/stock/board-vacancies.png?dimension=pageimage&w=480">
+  <source srcset="/files/assets/public/v/1/stock/board-vacancies.png?dimension=pageimage&w=480">
+  <img class="main-page-image" src="/files/assets/public/v/1/stock/board-vacancies.png?dimension=pageimage&w=480" alt="An image announcing board and commission vacancies." />
+</picture> 
+      
+        <p>The City of Cheyenne is seeking applications to fill vacancies on the Board of Adjustment and the Historic Preservation Board.</p>
+<p style="text-align: center"><strong>Board of Adjustment</strong></p>
+<p>Two positions are open on the Board of Adjustment for three-year terms.</p>
+<p>The Board of Adjustment is responsible for appeals and quasi-judicial decisions under the zoning regulations. The board has the authority to review and make the final decision on zoning variances, conditional use approvals, and appeals of administrative decisions. Additionally, the Board has the authority to hear appeals and affirm, modify, or overrule the final decision on site plans, temporary use approvals, administrative use approvals, and administrative adjustments. The Board of Adjustment meets once per month.</p>
+<p>To learn more about the board, visit <a href="http://www.cheyennecity.org/boardofadjustment">www.cheyennecity.org/boardofadjustment</a>.</p>
+<p style="text-align: center"><strong>Historic Preservation Board</strong></p>
+<p>One position is open on the Historic Preservation Board for a three-year term.</p>
+<p>The Historic Preservation Board advises the Governing Body on decisions regarding historic preservation.&nbsp;</p>
+<p>To learn more about the board, visit <a href="http://www.cheyennecity.org/historicpreservationboard">www.cheyennecity.org/historicpreservationboard</a>.&nbsp;</p>
+<p style="text-align: center">- - -</p>
+<p>Interested residents can obtain an application for both boards at <a href="http://www.cheyennecity.org/boards">www.cheyennecity.org/boards</a>. Applications are due Thursday, Dec. 17, at 5 p.m.</p>
+<p>Questions can be directed to Senior Executive Assistant Holly Martinez at <a href="mailto:hmartinez@cheyennecity.org">hmartinez@cheyennecity.org</a> or 307-637-6300.</p>
+<p>&nbsp;</p>
+
+
+    </div>
+	<div class="col-xs-12">
+		
+	</div>
+	<div class="col-xs-12">
+		<div class="grid">
+			<div class="col-xs-12">
+				<div class="categories-list-container"><span role="heading" aria-level="2">Tagged as:</span><ul class="categories-list clearfix">
+	<li><a href="https://www.cheyennecity.org/News-articles?dlv_OC%20CL%20Public%20News%20Listing=(dd_OC News Categories=Announcements)">Announcements</a></li><li><a href="https://www.cheyennecity.org/News-articles?dlv_OC%20CL%20Public%20News%20Listing=(dd_OC News Categories=Media%20Releases)">Media Releases</a></li><li><a href="https://www.cheyennecity.org/News-articles?dlv_OC%20CL%20Public%20News%20Listing=(dd_OC News Categories=Public%20Notices)">Public Notices</a></li></ul></div>
+            </div>	
+            
+            
+             
+            
+		</div>
+	</div>
+</div>
+<!--normalTemplateEnd-->
+                            
+                            
+                            
+							            </div>
+						            </div>
+					            </div>
+                        <div class="col-xs-12">
+					            	<div class="share-page-container share-page-link-center share-page-link-small share-page-link-rounded share-page-link-labeled" data-item-id="057edb5a-6f4a-48cf-b248-17372b1b5881" id="share-page-container clearfix">
+                                        <section aria-labelledby="share-page-info-label">
+                                            <span id="share-page-info-label" class="share-page-info">Share</span><ul class="share-page-links no-translate"><li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fwww.cheyennecity.org%2fNews-articles%2fCity-accepting-applications-for-two-boards-and-commissions-Dec-2026" target="{ShareTarget}" class="share-page-link share-page-link-facebook" data-channel="facebook" data-channel-id="1"><i aria-hidden="true"></i><span class="share-page-link-name share-page-link-name-facebook">Facebook</span></a></li><li><a href="https://twitter.com/share?url=https%3a%2f%2fwww.cheyennecity.org%2fNews-articles%2fCity-accepting-applications-for-two-boards-and-commissions-Dec-2026" target="_blank" class="share-page-link share-page-link-x" data-channel="x" data-channel-id="2"><i aria-hidden="true"></i><span class="share-page-link-name share-page-link-name-x">X</span></a></li><li><a href="mailto:?Body=https%3a%2f%2fwww.cheyennecity.org%2fNews-articles%2fCity-accepting-applications-for-two-boards-and-commissions-Dec-2026" target="_self" class="share-page-link share-page-link-email" data-channel="email" data-channel-id="3"><i aria-hidden="true"></i><span class="share-page-link-name share-page-link-name-email">Email</span></a></li><li><a href="#" target="_self" class="share-page-link share-page-link-print" data-channel="print" data-channel-id="5"><i aria-hidden="true"></i><span class="share-page-link-name share-page-link-name-print">Print</span></a></li></ul>
+                                        </section>
+                                    </div></div>
+                            </div>
+                        </div>
+                        <div class="back-to-top-container text-center">
+                            <a href="#body-top" id="back-to-top"><i aria-hidden="true"></i><span class="js-visuallyhidden">Back to top</span></a>
+                        </div>
+                </div>
+            </div><!--groupTemplateEnd-->
+            <footer>
+                
+                    <div class="footer-outer-container footer-first-row">
+                        <div class="footer-container clearfix">
+                            <div class="grid grid-pad">
+                                <div class="col-xs-12 col-s-6 col-m-4 col-lg-4 visuallyhidden" >
+	
+	<h2>Site Footer</h2>
+
+
+	
+	
+</div><div class="col-xs-12 col-s-12 col-m-6 col-lg-4" >
+	
+			<h2 class="visuallyhidden">Site Footer</h2>
+			<h3 class="footer-title">Contact</h3>
+			
+	<p>City of Cheyenne<br />
+2101 O'Neil Ave.<br />
+Cheyenne, WY 82001</p>
+<p><a href="tel:3076376200">(307) 637-6200</a> - Telephone<br />
+<a href="tel:711">7-1-1</a> or <a href="tel:18008779965">1-800-877-9965</a> - TTY to Voice</p>
+
+
+	
+	
+</div><div class="col-xs-12 col-s-12 col-m-6 col-lg-4" >
+	
+			<h2 class="visuallyhidden">Site Footer</h2>
+			<h3 class="footer-title">Social Media</h3>
+			
+	
+	<ul class="footer-links with-icons social-media-links">  <li class="footer-link-facebook">
+	<a href="https://www.facebook.com/CityOfCheyenne" target="_blank"  >
+<i aria-hidden="true"></i>Facebook
+</a>
+</li>
+          <li class="footer-link-twitter">
+	<a href="https://twitter.com/CityOfCheyenne" target="_blank"  >
+<i aria-hidden="true"></i>Twitter
+</a>
+</li>
+          <li class="footer-link-instagram">
+	<a href="https://www.instagram.com/cityofcheyenne/" target="_blank"  >
+<i aria-hidden="true"></i>Instagram
+</a>
+</li>
+          <li class="footer-link-youtube">
+	<a href="https://www.youtube.com/user/TheCityofCheyenne" target="_blank"  >
+<i aria-hidden="true"></i>YouTube
+</a>
+</li>
+          <li class="footer-link-">
+	<a href="https://www.flickr.com/people/cityofcheyenne/" target="_blank"  >
+<i aria-hidden="true"></i>Flickr
+</a>
+</li>
+          <li class="footer-link-">
+	<a href="https://www.linkedin.com/company/cityofcheyenne/" target="_blank"  >
+<i aria-hidden="true"></i>LinkedIn
+</a>
+</li>
+           </ul>
+	
+</div>
+                            </div>
+                        </div>
+                    </div>
+                
+                <div class="footer-outer-container footer-second-row">
+                    <div class="footer-container clearfix">
+                        <div class="grid grid-pad footer-secondary-links">
+                            <div class="col-xs-12 col-m-7">
+                                
+                                    <div>&nbsp;| <a href="https://www.cheyennecity.org/Site-Footer/Sub-Footer-Links/Accessibility-Statement" target="_self"  >Accessibility Statement</a>&nbsp;| &nbsp;| <a href="https://www.cheyennecity.org/Site-Footer/Sub-Footer-Links/Privacy-Statement" target="_self"  >Privacy Statement</a>&nbsp;| &nbsp;| <a href="https://www.cheyennecity.org/Site-Footer/Sub-Footer-Links/Translation-Disclaimer" target="_self"  >Translation Disclaimer</a>&nbsp;| <a href="https://www.cheyennecity.org/Site-Footer/Sub-Footer-Links/Terms-of-Use" target="_self"  >Terms of Use</a>&nbsp;| &nbsp;| <a href="https://www.cheyennecity.org/Site-Footer/Sub-Footer-Links/Social-Media-Guidelines" target="_self"  >Social Media Guidelines</a>&nbsp;| <a href="https://www.cheyennecity.org/Site-Footer/Sub-Footer-Links/Non-Discrimination-and-Title-VI-Program" target="_self"  >Non-Discrimination and Title VI Program</a>&nbsp;| &nbsp;| </div>
+                                
+                            </div>
+                            <div class="col-xs-12 col-m-5 powered-by">
+                                <div class="right">
+                                    &copy; 2026 City of Cheyenne&nbsp;|&nbsp;<span class="powered-by">Powered by <a href="https://granicus.com/solution/govaccess/opencities/" target="_blank">Granicus</a></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="/files/oc-resources/b9015858-988c-48a4-9473-7c193df083e4/JsTextSnippets.js?ocsvclang=en-US" type="text/javascript"></script><script></script>
+    
+    
+
+<div id="COVID_TEMP-messages" style="display:none;">
+<div class="item">
+	<div class="title">COVID updates and information</div>
+	<div class="description"></div>
+	<div class="link"><p class="view-page-link"><a href="https://www.cheyennecity.org/Home/Tabs/Featured-Links/Coronavirus-COVID-19"  target="_self">Coronavirus (COVID-19)</a></p></div>
+	<div class="type">Announcement</div>
+	<div class="conditions"></div>	
+</div>
+</div>
+<script>
+	$('#COVID_TEMP-messages').children('.item').each(function(){
+		var $message = $(this);
+		var isMatch = false;
+		$message.find('.conditions a').each(function(){
+			var $a = $(this);
+			var mode = $a.text().split(' ')[0].toLowerCase();
+			var value = $a.attr('href').replace(/^https?:\/\//g, '');
+			
+			switch(mode)
+			{
+				case 'startswith':
+					if(document.location.pathname.toLowerCase().startsWith(value.toLowerCase()))
+					{
+						isMatch = true;
+						return false;//stop jquery each
+					}
+					break;
+					
+				case 'contains':
+					if(document.location.pathname.toLowerCase().indexOf(value.toLowerCase()) !== -1)
+					{
+						isMatch = true;
+						return false;//stop jquery each
+					}
+					break;
+					
+				case 'regex':
+					var re = new RegExp(value);
+					if(new RegExp(value).test(document.location.pathname))
+					{
+						isMatch = true;
+						return false;//stop jquery each
+					}
+					break;
+					
+				default:
+					if(document.location.pathname.toLowerCase() === value.toLowerCase())
+					{
+						isMatch = true;
+						return false;//stop jquery each
+					}
+					break;
+			}
+		});
+		if(isMatch)
+		{
+			var $main = $('#main-content');
+			if($main.length === 0) return false;
+			var $h1 = $main.find('h1').first();
+			
+			var title = $message.find('.title').text().trim();
+			var type = $message.find('.type').text().trim();
+			var description = $message.find('.description').html();
+			var link = $message.find('.link').html();
+			
+			var $content = $('<section>').addClass('obj-venue');//class is a hack to inherit styling
+			var $sideBox = $('<div>').addClass('side-box message-box message-type-'+type).appendTo($content);
+			
+			if(title !== '')
+			{
+				$('<h2>').addClass('side-box-title').text(title).appendTo($sideBox);
+			}
+			
+			var descriptionBox = ''
+			
+			if(description.trim() !== '')
+			{
+				//If the description contains no html tags, wrap the text in p tags
+				var noBrDesc = description.split('<br>').join('\r\n');
+				if (!/<[^>]+>/.test(noBrDesc)) {
+					description = '<p>' + noBrDesc.replace(/(\r\n|\r|\n){2}((\r\n|\r|\n)+)?/g, '$2</p><p>') + '</p>';
+					description = description.replace(/(\r\n|\r|\n)/g, '<br>');
+					description = description.replace('</p><p></p>', '</p>');					
+				}
+				descriptionBox += description;
+			}
+			
+			var hasLink = false;
+			if(link.trim() !== '')
+			{
+				hasLink = true;
+				descriptionBox += link;
+			}
+			
+			var $descriptionBox = null;
+			if(descriptionBox.trim() !== '')
+			{
+				$descriptionBox = $(descriptionBox);
+				$('<div>').addClass('side-box-content').html(descriptionBox).appendTo($sideBox);
+			}
+			
+			if($h1.length === 1)
+			{
+				$content.insertAfter($h1);
+			} 
+			else
+			{
+				$content.appendTo($main);
+			}
+			
+			if(hasLink)
+			{
+				var color = ($content.find('p').first() || $content.find('.side-box-content').first()).css('color');
+				$content.find('a').css('color', color);
+			}
+			
+			 return false;
+		}
+	});
+</script>
+
+
+
+
+
+
+    <script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-166377212-2', 'auto');
+  ga('send', 'pageview');
+</script>
+    
+    
+
+<script type="text/javascript">
+//<![CDATA[
+window.__TsmHiddenField = $get('ctl04_seamless_script_manager_TSM');//]]>
+</script>
+</form>
+</body>
+</html>
