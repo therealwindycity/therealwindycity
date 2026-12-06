@@ -104,8 +104,8 @@ var related_posts_js_options = {"post_heading":"h4"};
 <script async data-wp-strategy="async" id="broadstreet-analytics-js" src="//flux.broadstreet.ai/emit/6324.js?ver=1.0.0"></script>
 <script async data-cfasync='false' id="broadstreet-init-js" src="//cdn.broadstreetads.com/init-2.min.js?v=1.53.4&#038;ver=7.1.5"></script>
 <script async data-cfasync='false' id="broadstreet-init-js-after">
-window.broadstreetKeywords = ['not_home_page','not_landing_page','is_article_page','community','history','general','latest-news','local-2','news','it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal','post']
-window.broadstreetTargets = {"pagetype":["post","not_home_page"],"category":["community","history","general","latest-news","local-2","news","it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal","post"],"url":"it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal"};
+window.broadstreetKeywords = ['not_home_page','not_landing_page','is_article_page','community','history','latest-news','general','local-2','news','it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal','post']
+window.broadstreetTargets = {"pagetype":["post","not_home_page"],"category":["community","history","latest-news","general","local-2","news","it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal","post"],"url":"it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal"};
 
 window.broadstreet = window.broadstreet || { run: [] };window.broadstreet.run.push(function () {
 window.broadstreet.loadNetworkJS(6324, {});
@@ -364,10 +364,10 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181330,"author":"Garr
 
 			<div class="header-widget above-header-widgets">
 			<div class="wrapper">
-				<section id="block-29" class="below-content widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit alignnone" style="text-align:inherit">		<div class='newspack_global_ad block_6b142488d325d fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="82907" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias="cc_billboard_reveal"></broadstreet-zone></div>		</div>
-		</div></section><section id="block-31" class="below-content widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit alignnone" style="text-align:inherit">		<div class='newspack_global_ad block_6b142488d3d90 fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="190771" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+				<section id="block-29" class="below-content widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit alignnone" style="text-align:inherit">		<div class='newspack_global_ad block_6b1475d093234 fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="82907" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias="cc_billboard_reveal"></broadstreet-zone></div>		</div>
+		</div></section><section id="block-31" class="below-content widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit alignnone" style="text-align:inherit">		<div class='newspack_global_ad block_6b1475d09405f fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="190771" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		</div></section>			</div><!-- .wrapper -->
 		</div><!-- .above-header-widgets -->
 	
@@ -718,7 +718,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181330,"author":"Garr
 				
 <aside id="secondary" class="widget-area">
 			<div class='newspack_global_ad sidebar_sidebar-1 sidebar_sidebar-1-before hook-before stick-to-top fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176796" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176796" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		<section id="jetpack-search-filters-4" class="widget jetpack-filters widget_search">			<div id="jetpack-search-filters-4-wrapper" class="jetpack-instant-search-wrapper">
 		<div class="jetpack-search-form">
 <form role="search" method="get" class="search-form" action="https://capcity.news/">
@@ -749,12 +749,12 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181330,"author":"Garr
 							</div>
 							</li></ul>
 </div></p>
-</section><section id="block-24" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b142488e7142 fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176793" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
-		</div></section><section id="block-25" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b142488e790b fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
-		</div></section><section id="block-26" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b142488e7ffa fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+</section><section id="block-24" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b1475d0ae765 fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176793" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+		</div></section><section id="block-25" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b1475d0af7ab fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+		</div></section><section id="block-26" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b1475d0b063e fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		</div></section><section id="block-20" class="widget widget_block">	<div
 		class="wp-block-newspack-blocks-homepage-articles is-style-borders wpnbha show-image image-alignleft ts-2 is-1 is-square is-style-borders"
 		style=""
@@ -764,6 +764,83 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181330,"author":"Garr
 					<span>Latest News</span>
 				</h2>
 						
+	<article data-post-id="181500"
+		class="category-crime category-latest-news category-general category-news type-post post-has-image"
+				>
+							<figure class="post-thumbnail">
+								<a href="https://capcity.news/crime/2026/12/05/laramie-county-sheriffs-office-investigating-deadly-shooting-in-burns/" rel="bookmark" tabindex="-1" aria-hidden="true">
+												<img loading="lazy" decoding="async" width="800" height="800" src="https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?resize=800%2C800&amp;ssl=1" class="attachment-newspack-article-block-square-medium size-newspack-article-block-square-medium wp-post-image" alt="Laramie County Sheriff&#8217;s Office investigating deadly shooting in Burns" data-hero-candidate="1" srcset="https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?resize=150%2C150&amp;ssl=1 150w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?resize=800%2C800&amp;ssl=1 800w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?resize=600%2C600&amp;ssl=1 600w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?resize=400%2C400&amp;ssl=1 400w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?resize=200%2C200&amp;ssl=1 200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?resize=300%2C300&amp;ssl=1 300w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?resize=100%2C100&amp;ssl=1 100w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?zoom=2&amp;resize=800%2C800&amp;ssl=1 1600w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?resize=800%2C800&amp;ssl=1&amp;w=370 370w" sizes="auto, (min-width: 782px) 600px, (min-width: 600px) 42.5vw, 90vw" data-attachment-id="163486" data-permalink="https://capcity.news/latest-news/2026/03/11/cheyenne-14-year-old-charged-with-pre-meditated-murder-of-his-mother/attachment/lcso-vehicle-2-2/" data-orig-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?fit=1920%2C1041&amp;ssl=1" data-orig-size="1920,1041" data-comments-opened="0" data-image-title="LCSO Vehicle 2" data-image-description="" data-image-caption="&lt;p&gt;Laramie County Sheriff&amp;#8217;s Office car (Courtesy Laramie County Sheriff&amp;#8217;s Office)&lt;/p&gt;
+" data-large-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/03/LCSO-Vehicle-2.jpg?fit=780%2C423&amp;ssl=1" />												</a>
+				
+							</figure><!-- .featured-image -->
+		
+		<div class="entry-wrapper">
+						<h3 class="entry-title"><a href="https://capcity.news/crime/2026/12/05/laramie-county-sheriffs-office-investigating-deadly-shooting-in-burns/" rel="bookmark">Laramie County Sheriff&#8217;s Office investigating deadly shooting in Burns</a></h3>										<div class="entry-meta">
+											<span class="byline">
+							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/nickupslope-media/">Nick Perkins</a></span>						</span><!-- .author-name -->
+						<time class="entry-date published" datetime="2026-12-05T12:30:11-07:00">1 hour ago</time><time class="updated" datetime="2026-12-05T12:30:14-07:00">December 5, 2026</time>				</div><!-- .entry-meta -->
+								</div><!-- .entry-wrapper -->
+	</article>
+
+		
+	<article data-post-id="181495"
+		class="category-government category-general category-latest-news category-local-2 category-news category-state category-state-politics category-statewide category-wyoming-news type-post post-has-image"
+				>
+							<figure class="post-thumbnail">
+								<a href="https://capcity.news/latest-news/2026/12/05/governor-gordon-directs-flags-to-fly-half-staff-for-pearl-harbor-day/" rel="bookmark" tabindex="-1" aria-hidden="true">
+												<img loading="lazy" decoding="async" width="1200" height="1200" src="https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?resize=1200%2C1200&amp;ssl=1" class="attachment-newspack-article-block-square-large size-newspack-article-block-square-large wp-post-image" alt="Gov. Gordon directs flags to fly at half-staff for Pearl Harbor Day" data-hero-candidate="1" srcset="https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?resize=150%2C150&amp;ssl=1 150w, https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?resize=1200%2C1200&amp;ssl=1 1200w, https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?resize=800%2C800&amp;ssl=1 800w, https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?resize=600%2C600&amp;ssl=1 600w, https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?resize=400%2C400&amp;ssl=1 400w, https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?resize=200%2C200&amp;ssl=1 200w, https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?resize=300%2C300&amp;ssl=1 300w, https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?resize=100%2C100&amp;ssl=1 100w, https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?resize=1200%2C1200&amp;ssl=1&amp;w=370 370w" sizes="auto, (min-width: 782px) 600px, (min-width: 600px) 42.5vw, 90vw" data-attachment-id="156355" data-permalink="https://capcity.news/latest-news/2025/10/29/gov-gordon-orders-flags-to-be-lowered-to-half-staff-to-honor-former-sec-of-state-kathy-karpan/attachment/img_3243-2048x1542-1-1-3/" data-orig-file="https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?fit=2048%2C1542&amp;ssl=1" data-orig-size="2048,1542" data-comments-opened="0" data-image-title="IMG_3243-2048&amp;#215;1542" data-image-description="" data-image-caption="&lt;p&gt;U.S. and State of Wyoming flags being flown at half-staff. (Gregory Hirst, Oil City File)&lt;/p&gt;
+" data-large-file="https://i0.wp.com/capcity.news/wp-content/uploads/2025/10/IMG_3243-2048x1542-1-1.jpg?fit=780%2C587&amp;ssl=1" />												</a>
+				
+							</figure><!-- .featured-image -->
+		
+		<div class="entry-wrapper">
+						<h3 class="entry-title"><a href="https://capcity.news/latest-news/2026/12/05/governor-gordon-directs-flags-to-fly-half-staff-for-pearl-harbor-day/" rel="bookmark">Gov. Gordon directs flags to fly at half-staff for Pearl Harbor Day</a></h3>										<div class="entry-meta">
+											<span class="byline">
+							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/nickupslope-media/">Nick Perkins</a></span>						</span><!-- .author-name -->
+						<time class="entry-date published" datetime="2026-12-05T12:07:09-07:00">1 hour ago</time><time class="updated" datetime="2026-12-05T12:12:55-07:00">December 5, 2026</time>				</div><!-- .entry-meta -->
+								</div><!-- .entry-wrapper -->
+	</article>
+
+		
+	<article data-post-id="181493"
+		class="category-city category-community category-county-community category-general category-latest-news category-local-2 category-news category-weather category-weather-2 type-post post-has-image"
+				>
+							<figure class="post-thumbnail">
+								<a href="https://capcity.news/community/weather/2026/12/05/cheyenne-under-winter-storm-warning-until-sunday/" rel="bookmark" tabindex="-1" aria-hidden="true">
+												<img loading="lazy" decoding="async" width="1200" height="1200" src="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?resize=1200%2C1200&amp;ssl=1" class="attachment-newspack-article-block-square-large size-newspack-article-block-square-large wp-post-image" alt="Cheyenne under winter storm warning until Sunday" data-hero-candidate="1" srcset="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?resize=150%2C150&amp;ssl=1 150w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?resize=1200%2C1200&amp;ssl=1 1200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?resize=800%2C800&amp;ssl=1 800w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?resize=600%2C600&amp;ssl=1 600w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?resize=400%2C400&amp;ssl=1 400w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?resize=200%2C200&amp;ssl=1 200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?resize=300%2C300&amp;ssl=1 300w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?resize=100%2C100&amp;ssl=1 100w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?zoom=2&amp;resize=1200%2C1200&amp;ssl=1 2400w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?resize=1200%2C1200&amp;ssl=1&amp;w=370 370w" sizes="auto, (min-width: 782px) 600px, (min-width: 600px) 42.5vw, 90vw" data-attachment-id="181376" data-permalink="https://capcity.news/img_8986-2/" data-orig-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?fit=2560%2C1707&amp;ssl=1" data-orig-size="2560,1707" data-comments-opened="0" data-image-meta="{&quot;aperture&quot;:&quot;10&quot;,&quot;camera&quot;:&quot;Canon EOS R100&quot;,&quot;created_timestamp&quot;:&quot;1764730238&quot;,&quot;focal_length&quot;:&quot;18&quot;,&quot;iso&quot;:&quot;800&quot;,&quot;shutter_speed&quot;:&quot;0.0015625&quot;}" data-image-title="IMG_8986-2" data-image-description="&lt;p&gt;weather&lt;/p&gt;
+" data-image-caption="&lt;p&gt;A snowy morning in Cheyenne on Dec. 3, 2026 (Garrett Grochowski, Cap City News)&lt;/p&gt;
+" data-large-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/IMG_8986-2-scaled.jpg?fit=780%2C520&amp;ssl=1" />												</a>
+				
+							</figure><!-- .featured-image -->
+		
+		<div class="entry-wrapper">
+						<h3 class="entry-title"><a href="https://capcity.news/community/weather/2026/12/05/cheyenne-under-winter-storm-warning-until-sunday/" rel="bookmark">Cheyenne under winter storm warning until Sunday</a></h3>										<div class="entry-meta">
+											<span class="byline">
+							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/nickupslope-media/">Nick Perkins</a></span>						</span><!-- .author-name -->
+						<time class="entry-date published" datetime="2026-12-05T11:27:18-07:00">2 hours ago</time><time class="updated" datetime="2026-12-05T12:19:28-07:00">December 5, 2026</time>				</div><!-- .entry-meta -->
+								</div><!-- .entry-wrapper -->
+	</article>
+
+		
+	<article data-post-id="181451"
+		class="category-government category-latest-news category-general category-news category-outdoors category-state category-statewide category-wyofile category-wyoming-community-2 category-wyoming-game-and-fish-department category-wyoming-news type-post post-has-image"
+				>
+							<figure class="post-thumbnail">
+								<a href="https://capcity.news/government/state/2026/12/05/wyoming-revamped-the-hiring-process-for-its-next-game-and-fish-director-heres-what-it-looks-like/" rel="bookmark" tabindex="-1" aria-hidden="true">
+												<img loading="lazy" decoding="async" width="800" height="800" src="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?resize=800%2C800&amp;ssl=1" class="attachment-newspack-article-block-square-medium size-newspack-article-block-square-medium wp-post-image" alt="Wyoming revamped the hiring process for its next Game and Fish director. Here’s what it looks like." data-hero-candidate="1" srcset="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?resize=150%2C150&amp;ssl=1 150w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?resize=800%2C800&amp;ssl=1 800w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?resize=600%2C600&amp;ssl=1 600w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?resize=400%2C400&amp;ssl=1 400w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?resize=200%2C200&amp;ssl=1 200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?resize=300%2C300&amp;ssl=1 300w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?resize=100%2C100&amp;ssl=1 100w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?resize=800%2C800&amp;ssl=1&amp;w=370 370w" sizes="auto, (min-width: 782px) 600px, (min-width: 600px) 42.5vw, 90vw" data-attachment-id="181452" data-permalink="https://capcity.news/government/state/2026/12/05/wyoming-revamped-the-hiring-process-for-its-next-game-and-fish-director-heres-what-it-looks-like/attachment/mk-wgfd-hiring-120326-1200x800/" data-orig-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?fit=1200%2C800&amp;ssl=1" data-orig-size="1200,800" data-comments-opened="0" data-image-title="MK-WGFD-hiring-120326-1200&amp;#215;800" data-image-description="" data-image-caption="&lt;p&gt;Former Wyoming Game and Fish Department directors Scott Talbott, Brian Nesvik and Angi Bruce. Hiring is underway to find the agency&amp;#8217;s next director. (Photos courtesy of WGFD and by Mike Koshmrl/WyoFile. Photo illustration by Ryan Dorgan/WyoFile)&lt;/p&gt;
+" data-large-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/MK-WGFD-hiring-120326-1200x800-1.webp?fit=780%2C520&amp;ssl=1" />												</a>
+				
+							</figure><!-- .featured-image -->
+		
+		<div class="entry-wrapper">
+						<h3 class="entry-title"><a href="https://capcity.news/government/state/2026/12/05/wyoming-revamped-the-hiring-process-for-its-next-game-and-fish-director-heres-what-it-looks-like/" rel="bookmark">Wyoming revamped the hiring process for its next Game and Fish director. Here’s what it looks like.</a></h3>										<div class="entry-meta">
+											<span class="byline">
+							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/wyofile/">Wyofile</a></span>						</span><!-- .author-name -->
+						<time class="entry-date published updated" datetime="2026-12-05T09:29:32-07:00">4 hours ago</time>				</div><!-- .entry-meta -->
+								</div><!-- .entry-wrapper -->
+	</article>
+
+		
 	<article data-post-id="181390"
 		class="category-crime category-latest-news category-promoted category-sponsored-crime-stories category-sponsored-crime type-post post-has-image"
 				>
@@ -777,95 +854,19 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181330,"author":"Garr
 						<h3 class="entry-title"><a href="https://capcity.news/promoted/2026/12/04/what-you-need-to-know-about-marijuana-charges-in-wyoming/" rel="bookmark">What you need to know about marijuana charges in Wyoming</a></h3>										<div class="entry-meta">
 											<span class="byline">
 							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/cowboycountrylaw/">Crime on Cap City Sponsored by Cowboy Country Law</a></span>						</span><!-- .author-name -->
-						<time class="entry-date published" datetime="2026-12-04T15:47:48-07:00">16 hours ago</time><time class="updated" datetime="2026-12-05T00:17:18-07:00">December 5, 2026</time>				</div><!-- .entry-meta -->
-								</div><!-- .entry-wrapper -->
-	</article>
-
-		
-	<article data-post-id="181447"
-		class="category-court category-crime category-general category-latest-news category-news category-statewide category-wyofile category-wyoming-community-2 category-wyoming-news type-post post-has-image"
-				>
-							<figure class="post-thumbnail">
-								<a href="https://capcity.news/crime/court/2026/12/04/bextel-pleads-not-guilty-to-dui-charge-in-teton-county/" rel="bookmark" tabindex="-1" aria-hidden="true">
-												<img loading="lazy" decoding="async" width="800" height="800" src="https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?resize=800%2C800&amp;ssl=1" class="attachment-newspack-article-block-square-medium size-newspack-article-block-square-medium wp-post-image" alt="Bextel pleads not guilty to DUI charge in Teton County" data-hero-candidate="1" srcset="https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?resize=150%2C150&amp;ssl=1 150w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?resize=800%2C800&amp;ssl=1 800w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?resize=600%2C600&amp;ssl=1 600w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?resize=400%2C400&amp;ssl=1 400w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?resize=200%2C200&amp;ssl=1 200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?resize=300%2C300&amp;ssl=1 300w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?resize=100%2C100&amp;ssl=1 100w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?resize=800%2C800&amp;ssl=1&amp;w=370 370w" sizes="auto, (min-width: 782px) 600px, (min-width: 600px) 42.5vw, 90vw" data-attachment-id="180761" data-permalink="https://capcity.news/crime/2026/11/23/rebecca-bextel-former-governor-candidate-known-for-checkgate-arrested-for-suspected-drunk-driving/attachment/bextel-mug-112026-1200x800/" data-orig-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?fit=1200%2C800&amp;ssl=1" data-orig-size="1200,800" data-comments-opened="0" data-image-title="Bextel-mug-112026-1200&amp;#215;800" data-image-description="" data-image-caption="&lt;p&gt;Rebecca Bextel (Teton County Sheriff&amp;#8217;s Office)&lt;/p&gt;
-" data-large-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/11/Bextel-mug-112026-1200x800-1.webp?fit=780%2C520&amp;ssl=1" />												</a>
-				
-							</figure><!-- .featured-image -->
-		
-		<div class="entry-wrapper">
-						<h3 class="entry-title"><a href="https://capcity.news/crime/court/2026/12/04/bextel-pleads-not-guilty-to-dui-charge-in-teton-county/" rel="bookmark">Bextel pleads not guilty to DUI charge in Teton County</a></h3>										<div class="entry-meta">
-											<span class="byline">
-							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/wyofile/">Wyofile</a></span>						</span><!-- .author-name -->
-						<time class="entry-date published updated" datetime="2026-12-04T15:45:00-07:00">16 hours ago</time>				</div><!-- .entry-meta -->
-								</div><!-- .entry-wrapper -->
-	</article>
-
-		
-	<article data-post-id="181478"
-		class="category-general category-latest-news category-local-2 category-news type-post post-has-image"
-				>
-							<figure class="post-thumbnail">
-								<a href="https://capcity.news/general/2026/12/04/cheyenne-bopu-director-brad-brooks-announces-retirement-after-29-years-of-service/" rel="bookmark" tabindex="-1" aria-hidden="true">
-												<img loading="lazy" decoding="async" width="600" height="600" src="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?resize=600%2C600&amp;ssl=1" class="attachment-newspack-article-block-square-intermediate size-newspack-article-block-square-intermediate wp-post-image" alt="Cheyenne BOPU Director Brad Brooks announces retirement after 29 years of service" data-hero-candidate="1" srcset="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?resize=150%2C150&amp;ssl=1 150w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?resize=600%2C600&amp;ssl=1 600w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?resize=400%2C400&amp;ssl=1 400w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?resize=200%2C200&amp;ssl=1 200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?resize=300%2C300&amp;ssl=1 300w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?resize=100%2C100&amp;ssl=1 100w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?zoom=2&amp;resize=600%2C600&amp;ssl=1 1200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?resize=600%2C600&amp;ssl=1&amp;w=370 370w" sizes="auto, (min-width: 782px) 600px, (min-width: 600px) 42.5vw, 90vw" data-attachment-id="181479" data-permalink="https://capcity.news/general/2026/12/04/cheyenne-bopu-director-brad-brooks-announces-retirement-after-29-years-of-service/attachment/photo-2026-12-04t141601-078/" data-orig-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?fit=1200%2C675&amp;ssl=1" data-orig-size="1200,675" data-comments-opened="0" data-image-title="Photo &amp;#8211; 2026-12-04T141601.078" data-image-description="" data-image-caption="&lt;p&gt;Photo courtesy of the Cheyenne Board of Public Utilities&lt;/p&gt;
-" data-large-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T141601.078.png?fit=780%2C439&amp;ssl=1" />												</a>
-				
-							</figure><!-- .featured-image -->
-		
-		<div class="entry-wrapper">
-						<h3 class="entry-title"><a href="https://capcity.news/general/2026/12/04/cheyenne-bopu-director-brad-brooks-announces-retirement-after-29-years-of-service/" rel="bookmark">Cheyenne BOPU Director Brad Brooks announces retirement after 29 years of service</a></h3>										<div class="entry-meta">
-											<span class="byline">
-							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/nickupslope-media/">Nick Perkins</a></span>						</span><!-- .author-name -->
-						<time class="entry-date published" datetime="2026-12-04T14:18:27-07:00">18 hours ago</time><time class="updated" datetime="2026-12-04T15:04:51-07:00">December 4, 2026</time>				</div><!-- .entry-meta -->
-								</div><!-- .entry-wrapper -->
-	</article>
-
-		
-	<article data-post-id="181466"
-		class="category-obituaries type-post post-has-image"
-				>
-							<figure class="post-thumbnail">
-								<a href="https://capcity.news/obituaries/2026/12/04/obituaries-lancaster-pfefferle-russi-vialpando-zobell-zolnoski/" rel="bookmark" tabindex="-1" aria-hidden="true">
-												<img loading="lazy" decoding="async" width="600" height="600" src="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?resize=600%2C600&amp;ssl=1" class="attachment-newspack-article-block-square-intermediate size-newspack-article-block-square-intermediate wp-post-image" alt="Obituaries: Lancaster; Pfefferle; Russi; Vialpando; Zobell; Zolnoski" data-hero-candidate="1" srcset="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?resize=150%2C150&amp;ssl=1 150w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?resize=600%2C600&amp;ssl=1 600w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?resize=400%2C400&amp;ssl=1 400w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?resize=200%2C200&amp;ssl=1 200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?resize=300%2C300&amp;ssl=1 300w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?resize=100%2C100&amp;ssl=1 100w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?zoom=2&amp;resize=600%2C600&amp;ssl=1 1200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?resize=600%2C600&amp;ssl=1&amp;w=370 370w" sizes="auto, (min-width: 782px) 600px, (min-width: 600px) 42.5vw, 90vw" data-attachment-id="181467" data-permalink="https://capcity.news/obituaries/2026/12/04/obituaries-lancaster-pfefferle-russi-vialpando-zobell-zolnoski/attachment/photo-2026-12-04t130856-174/" data-orig-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?fit=1200%2C675&amp;ssl=1" data-orig-size="1200,675" data-comments-opened="0" data-image-title="Photo &amp;#8211; 2026-12-04T130856.174" data-image-description="" data-image-caption="&lt;p&gt;Michael Anthony Lancaster&lt;/p&gt;
-" data-large-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Photo-2026-12-04T130856.174.png?fit=780%2C439&amp;ssl=1" />												</a>
-				
-							</figure><!-- .featured-image -->
-		
-		<div class="entry-wrapper">
-						<h3 class="entry-title"><a href="https://capcity.news/obituaries/2026/12/04/obituaries-lancaster-pfefferle-russi-vialpando-zobell-zolnoski/" rel="bookmark">Obituaries: Lancaster; Pfefferle; Russi; Vialpando; Zobell; Zolnoski</a></h3>										<div class="entry-meta">
-											<span class="byline">
-							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/adbay/">Cap City Staff</a></span>						</span><!-- .author-name -->
-						<time class="entry-date published" datetime="2026-12-04T13:44:03-07:00">18 hours ago</time><time class="updated" datetime="2026-12-04T14:17:06-07:00">December 4, 2026</time>				</div><!-- .entry-meta -->
-								</div><!-- .entry-wrapper -->
-	</article>
-
-		
-	<article data-post-id="181469"
-		class="category-latest-news category-general category-local-2 category-news category-opinion type-post post-has-image"
-				>
-							<figure class="post-thumbnail">
-								<a href="https://capcity.news/opinion/2026/12/04/opinion-the-mayors-minute-with-patrick-collins-12-4-26/" rel="bookmark" tabindex="-1" aria-hidden="true">
-												<img loading="lazy" decoding="async" width="600" height="600" src="https://i0.wp.com/capcity.news/wp-content/uploads/2020/12/collins.jpg?resize=600%2C600&amp;ssl=1" class="attachment-newspack-article-block-square-intermediate size-newspack-article-block-square-intermediate wp-post-image" alt="(OPINION) The Mayor’s Minute with Patrick Collins (12/4/26)" data-hero-candidate="1" srcset="https://i0.wp.com/capcity.news/wp-content/uploads/2020/12/collins.jpg?resize=150%2C150&amp;ssl=1 150w, https://i0.wp.com/capcity.news/wp-content/uploads/2020/12/collins.jpg?resize=263%2C263&amp;ssl=1 263w, https://i0.wp.com/capcity.news/wp-content/uploads/2020/12/collins.jpg?resize=300%2C300&amp;ssl=1 300w, https://i0.wp.com/capcity.news/wp-content/uploads/2020/12/collins.jpg?resize=100%2C100&amp;ssl=1 100w, https://i0.wp.com/capcity.news/wp-content/uploads/2020/12/collins.jpg?zoom=2&amp;resize=600%2C600&amp;ssl=1 1200w, https://i0.wp.com/capcity.news/wp-content/uploads/2020/12/collins.jpg?resize=600%2C600&amp;ssl=1&amp;w=370 370w, https://i0.wp.com/capcity.news/wp-content/uploads/2020/12/collins.jpg?resize=600%2C600&amp;ssl=1&amp;w=400 400w" sizes="auto, (min-width: 782px) 600px, (min-width: 600px) 42.5vw, 90vw" data-attachment-id="25964" data-permalink="https://capcity.news/community/2020/12/12/despite-pushback-cheyenne-mayor-elect-collins-says-again-kozak-wont-be-chief/attachment/collins/" data-orig-file="https://i0.wp.com/capcity.news/wp-content/uploads/2020/12/collins.jpg?fit=1280%2C720&amp;ssl=1" data-orig-size="1280,720" data-comments-opened="0" data-image-title="collins" data-image-description="" data-image-caption="&lt;p&gt;Cheyenne Mayor Patrick Collins (Facebook)&lt;/p&gt;
-" data-large-file="https://i0.wp.com/capcity.news/wp-content/uploads/2020/12/collins.jpg?fit=780%2C439&amp;ssl=1" />												</a>
-				
-							</figure><!-- .featured-image -->
-		
-		<div class="entry-wrapper">
-						<h3 class="entry-title"><a href="https://capcity.news/opinion/2026/12/04/opinion-the-mayors-minute-with-patrick-collins-12-4-26/" rel="bookmark">(OPINION) The Mayor’s Minute with Patrick Collins (12/4/26)</a></h3>										<div class="entry-meta">
-											<span class="byline">
-							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/cap-city-news-contributor/">Cap City News Contributor</a></span>						</span><!-- .author-name -->
-						<time class="entry-date published" datetime="2026-12-04T13:17:27-07:00">19 hours ago</time><time class="updated" datetime="2026-12-04T13:36:45-07:00">December 4, 2026</time>				</div><!-- .entry-meta -->
+						<time class="entry-date published" datetime="2026-12-04T15:47:48-07:00">22 hours ago</time><time class="updated" datetime="2026-12-05T00:17:18-07:00">December 5, 2026</time>				</div><!-- .entry-meta -->
 								</div><!-- .entry-wrapper -->
 	</article>
 
 				</div>
 		
 	</div>
-	</section><section id="block-27" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b142488f0cbf fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176795" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
-		</div></section><section id="block-28" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b142488f15eb fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+	</section><section id="block-27" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b1475d0c005a fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176795" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+		</div></section><section id="block-28" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b1475d0c1134 fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		</div></section>		<div class='newspack_global_ad sidebar_sidebar-1 sidebar_sidebar-1-after hook-after stick-to-top fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176796" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176796" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		</aside><!-- #secondary -->
 
 		</main><!-- #main -->
@@ -874,7 +875,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181330,"author":"Garr
 
 	
 			<div class='newspack_global_ad global_above_footer fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="156123" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="156123" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		
 	</div><!-- #content -->
 
@@ -899,7 +900,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181330,"author":"Garr
 <li id="menu-item-51454" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-51454"><a href="https://publisher713175.typeform.com/to/Ac34FmwU">News Tip</a></li>
 <li id="menu-item-51453" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51453"><a href="https://capcity.news/oil-city-opinions-submit-your-letters-to-our-editors/">Submit Letters</a></li>
 <li id="menu-item-51450" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51450"><a href="https://capcity.news/corrections-and-clarifications/">Corrections and Clarifications</a></li>
-</ul></div></section><section id="bs_zones-36" class="widget bs_zones"><div><broadstreet-zone place="" zone-id="190771" keywords="not_home_page,not_landing_page,is_article_page,community,history,general,latest-news,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div></section>		</div><!-- .wrapper -->
+</ul></div></section><section id="bs_zones-36" class="widget bs_zones"><div><broadstreet-zone place="" zone-id="190771" keywords="not_home_page,not_landing_page,is_article_page,community,history,latest-news,general,local-2,news,it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div></section>		</div><!-- .wrapper -->
 	</aside><!-- .widget-area -->
 
 
@@ -1143,15 +1144,11 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181330,"author":"Garr
 			<div style="display:none">
 			<div class="grofile-hash-map-b36a5a12695c57e24f9926931480d1bc">
 		</div>
-		<div class="grofile-hash-map-c25a5044edadc851b5feaa7b6540b4a9">
+		<div class="grofile-hash-map-0cbdf923253837f386cc17247ebe9bf6">
 		</div>
 		<div class="grofile-hash-map-3784a8952b912e9952756eaf52e58448">
 		</div>
-		<div class="grofile-hash-map-0cbdf923253837f386cc17247ebe9bf6">
-		</div>
-		<div class="grofile-hash-map-403edec10fda9fbdf34052e63c3541fd">
-		</div>
-		<div class="grofile-hash-map-77b975fdbebb13d055d0c2ecee683b6c">
+		<div class="grofile-hash-map-c25a5044edadc851b5feaa7b6540b4a9">
 		</div>
 		</div>
 		
@@ -1357,7 +1354,7 @@ var newspack_recaptcha_data = {"site_key":"6LeSzx8rAAAAAAn0Kq90nt6tLLh4wzU47WJ3l
 <script data-wp-strategy="async" defer id="newspack-recaptcha-js" src="https://capcity.news/wp-content/plugins/newspack-plugin/dist/other-scripts/recaptcha.js?ver=e1f2edd75ff5d2c218f4" type="pmdelayedscript" data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-no-minify="1"></script>
 <script id="newspack-reader-activation-js-extra">
 var newspack_ras_config = {"auth_intention_cookie":"np_auth_intention","cid_cookie":"newspack-cid","is_logged_in":"","authenticated_email":"","otp_auth_action":"np_otp_auth","otp_rate_interval":"60","auth_action_result":"np_auth_link_result","account_url":"https://capcity.news/shop/my-account/","is_ras_enabled":"1","verify_new_reader_accounts":"1","verification_url":"https://capcity.news/wp-admin/admin-ajax.php","check_email_url":"https://capcity.news/wp-json/newspack/v1/reader-activation/check-email","captcha_site_key":"6LeSzx8rAAAAAAn0Kq90nt6tLLh4wzU47WJ3lUYg","captcha_version":"v3"};
-var newspack_reader_data = {"store_prefix":"np_reader_1_","is_temporary":"","is_switched_session":"","reader_activity":[{"action":"article_view","data":{"post_id":181330,"permalink":"https://capcity.news/community/2026/12/02/it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal/","categories":[154,25541,24827,67,24937,24926],"tags":[],"author":"59"}}],"read_only_keys":["active_memberships","active_subscriptions","is_former_donor","newsletter_subscribed_lists","is_donor","accessible_gates","available_deals"],"local_keys":["pageviews","referrer"],"api_url":"https://capcity.news/wp-json/newspack/v1/reader-data","session_url":"https://capcity.news/wp-json/newspack/v1/reader/session"};
+var newspack_reader_data = {"store_prefix":"np_reader_1_","is_temporary":"","is_switched_session":"","reader_activity":[{"action":"article_view","data":{"post_id":181330,"permalink":"https://capcity.news/community/2026/12/02/it-reeks-with-history-historic-preservation-board-supports-resolution-to-preserve-1960s-airport-terminal/","categories":[154,25541,67,24827,24937,24926],"tags":[],"author":"59"}}],"read_only_keys":["active_memberships","active_subscriptions","is_former_donor","newsletter_subscribed_lists","is_donor","accessible_gates","available_deals"],"local_keys":["pageviews","referrer"],"api_url":"https://capcity.news/wp-json/newspack/v1/reader-data","session_url":"https://capcity.news/wp-json/newspack/v1/reader/session"};
 //# sourceURL=newspack-reader-activation-js-extra
 </script>
 <script data-wp-strategy="defer" defer id="newspack-reader-activation-js" src="https://capcity.news/wp-content/plugins/newspack-plugin/dist/reader-activation.js?ver=b9a0e20a76505511496a" data-amp-plus-allowed></script>
@@ -1480,6 +1477,6 @@ window.WPCOM_sharing_popups[ "facebook" ] = "menubar=1,resizable=1,width=600,hei
 <script id="perfmatters-delayed-scripts-js">(function(){window.pmDC=0;window.pmDT=15;if(window.pmDT){var e=setTimeout(d,window.pmDT*1e3)}const t=["keydown","mousedown","mousemove","wheel","touchmove","touchstart","touchend"];const n={normal:[],defer:[],async:[]};const o=[];const i=[];var r=false;var a="";window.pmIsClickPending=false;t.forEach(function(e){window.addEventListener(e,d,{passive:true})});if(window.pmDC){window.addEventListener("touchstart",b,{passive:true});window.addEventListener("mousedown",b)}function d(){if(typeof e!=="undefined"){clearTimeout(e)}t.forEach(function(e){window.removeEventListener(e,d,{passive:true})});if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",s)}else{s()}}async function s(){c();u();f();m();await w(n.normal);await w(n.defer);await w(n.async);await p();document.querySelectorAll("link[data-pmdelayedstyle]").forEach(function(e){e.setAttribute("href",e.getAttribute("data-pmdelayedstyle"))});window.dispatchEvent(new Event("perfmatters-allScriptsLoaded")),E().then(()=>{h()})}function c(){let o={};function e(t,e){function n(e){return o[t].delayedEvents.indexOf(e)>=0?"perfmatters-"+e:e}if(!o[t]){o[t]={originalFunctions:{add:t.addEventListener,remove:t.removeEventListener},delayedEvents:[]};t.addEventListener=function(){arguments[0]=n(arguments[0]);o[t].originalFunctions.add.apply(t,arguments)};t.removeEventListener=function(){arguments[0]=n(arguments[0]);o[t].originalFunctions.remove.apply(t,arguments)}}o[t].delayedEvents.push(e)}function t(t,n){const e=t[n];Object.defineProperty(t,n,{get:!e?function(){}:e,set:function(e){t["perfmatters"+n]=e}})}e(document,"DOMContentLoaded");e(window,"DOMContentLoaded");e(window,"load");e(document,"readystatechange");t(document,"onreadystatechange");t(window,"onload")}function u(){let n=window.jQuery;Object.defineProperty(window,"jQuery",{get(){return n},set(t){if(t&&t.fn&&!o.includes(t)){t.fn.ready=t.fn.init.prototype.ready=function(e){if(r){e.bind(document)(t)}else{document.addEventListener("perfmatters-DOMContentLoaded",function(){e.bind(document)(t)})}};const e=t.fn.on;t.fn.on=t.fn.init.prototype.on=function(){if(this[0]===window){function t(e){e=e.split(" ");e=e.map(function(e){if(e==="load"||e.indexOf("load.")===0){return"perfmatters-jquery-load"}else{return e}});e=e.join(" ");return e}if(typeof arguments[0]=="string"||arguments[0]instanceof String){arguments[0]=t(arguments[0])}else if(typeof arguments[0]=="object"){Object.keys(arguments[0]).forEach(function(e){delete Object.assign(arguments[0],{[t(e)]:arguments[0][e]})[e]})}}return e.apply(this,arguments),this};o.push(t)}n=t}})}function f(){document.querySelectorAll("script[type=pmdelayedscript]").forEach(function(e){if(e.hasAttribute("src")){if(e.hasAttribute("defer")&&e.defer!==false){n.defer.push(e)}else if(e.hasAttribute("async")&&e.async!==false){n.async.push(e)}else{n.normal.push(e)}}else{n.normal.push(e)}})}function m(){var o=document.createDocumentFragment();[...n.normal,...n.defer,...n.async].forEach(function(e){var t=e.getAttribute("src");if(t){var n=document.createElement("link");n.href=t;if(e.getAttribute("data-perfmatters-type")=="module"){n.rel="modulepreload"}else{n.rel="preload";n.as="script"}o.appendChild(n)}});document.head.appendChild(o)}async function w(e){var t=e.shift();if(t){await l(t);return w(e)}return Promise.resolve()}async function l(t){await v();return new Promise(function(e){const n=document.createElement("script");[...t.attributes].forEach(function(e){let t=e.nodeName;if(t!=="type"){if(t==="data-perfmatters-type"){t="type"}n.setAttribute(t,e.nodeValue)}});if(t.hasAttribute("src")){n.addEventListener("load",e);n.addEventListener("error",e)}else{n.text=t.text;e()}t.parentNode?t.parentNode.replaceChild(n,t):e()})}async function p(){r=true;await v();document.dispatchEvent(new Event("perfmatters-DOMContentLoaded"));await v();window.dispatchEvent(new Event("perfmatters-DOMContentLoaded"));await v();document.dispatchEvent(new Event("perfmatters-readystatechange"));await v();if(document.perfmattersonreadystatechange){document.perfmattersonreadystatechange()}await v();window.dispatchEvent(new Event("perfmatters-load"));await v();if(window.perfmattersonload){window.perfmattersonload()}await v();o.forEach(function(e){e(window).trigger("perfmatters-jquery-load")})}async function v(){return new Promise(function(e){requestAnimationFrame(e)})}function h(){window.removeEventListener("touchstart",b,{passive:true});window.removeEventListener("mousedown",b);i.forEach(e=>{if(e.target.outerHTML===a){e.target.dispatchEvent(new MouseEvent("click",{view:e.view,bubbles:true,cancelable:true}))}})}function E(){return new Promise(e=>{window.pmIsClickPending?g=e:e()})}function y(){window.pmIsClickPending=true}function g(){window.pmIsClickPending=false}function L(e){e.target.removeEventListener("click",L);C(e.target,"pm-onclick","onclick");i.push(e),e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();g()}function b(e){if(e.target.tagName!=="HTML"){if(!a){a=e.target.outerHTML}window.addEventListener("touchend",A);window.addEventListener("mouseup",A);window.addEventListener("touchmove",k,{passive:true});window.addEventListener("mousemove",k);e.target.addEventListener("click",L);C(e.target,"onclick","pm-onclick");y()}}function k(e){window.removeEventListener("touchend",A);window.removeEventListener("mouseup",A);window.removeEventListener("touchmove",k,{passive:true});window.removeEventListener("mousemove",k);e.target.removeEventListener("click",L);C(e.target,"pm-onclick","onclick");g()}function A(e){window.removeEventListener("touchend",A);window.removeEventListener("mouseup",A);window.removeEventListener("touchmove",k,{passive:true});window.removeEventListener("mousemove",k)}function C(e,t,n){if(e.hasAttribute&&e.hasAttribute(t)){event.target.setAttribute(n,event.target.getAttribute(t));event.target.removeAttribute(t)}}})();</script></body>
 </html>
 <!--
-	generated in 0.680 seconds
-	299011 bytes batcached for 300 seconds
+	generated in 0.925 seconds
+	300288 bytes batcached for 300 seconds
 -->

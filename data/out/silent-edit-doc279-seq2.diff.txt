@@ -1,0 +1,19 @@
+--- seq1 (2026-12-05T20:35:20Z)
++++ seq2 (2026-12-06T07:41:00Z)
+@@ -1,10 +1,12 @@
+ Laramie County Sheriff’s Office investigating deadly shooting in Burns
+-BURNS, Wyo. — On Saturday, the Laramie County Sheriff’s Office announced that it is investigating a deadly shooting that occurred in Burns, Wyoming.
+-A social media post from the LCSO says that on Friday, Dec. 4 at approximately 10:44 p.m., deputies responded to the 200 block of Cougar Ave. in Burns, following reports of a shooting.
+-The post says that, upon arrival, deputies located an adult male who had been shot multiple times. Emergency personnel responded to the scene, however the male was pronounced dead at the scene.
++BURNS, Wyo. — On Saturday, the Laramie County Sheriff’s Office announced that it is investigating a deadly shooting that occurred in Burns.
++A social media post from the LCSO says that on Friday, Dec. 4 at approximately 10:44 p.m., deputies responded to the 200 block of Cougar Avenue in Burns following reports of a shooting.
++The post says that, upon arrival, deputies located an adult male who had been shot multiple times. Emergency personnel responded to the scene, but the male was ultimately pronounced deceased
+ Deputies secured the area and began investigating. Shortly after the incident, deputies observed a vehicle leaving the area. A traffic stop was conducted, and the occupants were detained for questioning.
+ “At this time, all individuals believed to be involved in the incident have been detained,” the post states. “There is no active or ongoing threat to the community related to this incident.”
+ The post notes that additional information will be released as the investigation continues. The identity of the deceased, as well as the identities of those involved, will be released at the appropriate time and in accordance with the filing of formal charges.
+ Burns Mayor Joe Nicholson took to social media to address the shooting as well.
+-Anyone with information related to the incident is encouraged to contact the Laramie County Sheriff’s Office, Detective Mike Young at 307-640-9012.
++Anyone with information related to the incident is encouraged to contact LCSO Detective Mike Young at
++307-640-9012
++.
+ Related
