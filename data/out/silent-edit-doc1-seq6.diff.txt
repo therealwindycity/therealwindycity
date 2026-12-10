@@ -1,0 +1,10 @@
+--- seq5 (2026-12-09T11:29:59Z)
++++ seq6 (2026-12-10T03:08:56Z)
+@@ -582,6 +582,7 @@
+ Agenda
+ (PDF, 134KB)
+ Minutes
++(PDF, 145KB)
+ Video
+ Substitute #22(d)
+ (PDF, 246KB)
