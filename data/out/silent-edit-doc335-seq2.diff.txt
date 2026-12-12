@@ -1,0 +1,23 @@
+--- seq1 (2026-12-11T15:14:12Z)
++++ seq2 (2026-12-12T09:41:30Z)
+@@ -4,12 +4,12 @@
+ The log does not contain information for juvenile offenders, suspects recommended for charges of a sexual nature, or information for persons arrested in Laramie County who have bonded or bailed out of the detention center before law enforcement releases the information.
+ All of those cited or arrested are presumed innocent until convicted in a court of law. Charges are subject to change following official filings from the Laramie County District Attorney’s Office. Information is provided by the Laramie County Sheriff’s Office.
+ Recent Arrests
+-Erich Peter Applegate — Failure To Pay
+-Michael Roland Gretka — Violate Protection Order
+-Donell Leshawn Harris — Assault: Battery
+-Rachel Virginia Hernandez — Failure To Appear
+-Karen Alicia Madrid — Failure To Pay
+-Angelo Monroe — DUI
+-Javier Ruiz — Aggravated Assault With Injury
+-Duane Douglas Larry Watson — Failure To Appear
++Erich Peter Applegate – Failure to Pay
++Michael Roland Gretka – Violating Protection Order
++Donell Leshawn Harris – Assault: Battery
++Rachel Virginia Hernandez – Failure to Appear
++Karen Alicia Madrid – Failure to Pay
++Angelo Monroe – DUI
++Javier Ruiz – Aggravated Assault with Injury
++Duane Douglas Larry Watson – Failure to Appear
+ Related

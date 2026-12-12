@@ -1,0 +1,18 @@
+--- seq1 (2026-12-11T15:14:15Z)
++++ seq2 (2026-12-12T09:41:32Z)
+@@ -1,9 +1,9 @@
+-Warm Friday will give way to windy, cold weekend in Cheyenne
++Warm Friday to give way to windy, cold weekend in Cheyenne
+ CHEYENNE, Wyo. — A quiet, warm Friday is on tap for Cheyenne, but the warmth won’t last. A Pacific cold front will move in from the west tonight, bringing a chill that will stick around through the weekend.
+-The strong winds Cheyenne has been seeing for a couple of days have calmed and are not expected to cause travel issues today. The National Weather Service in Cheyenne says wind speeds will be around 10–15 mph in the city. Mostly sunny skies are expected with the mercury climbing to 53 degrees.
+-Winds will pick up tonight as that colder air pours into the area. West northwest winds will reach speeds of 25–30 mph, falling to 20–25 mph after midnight. Gusts could reach 50 mph. The forecast low is a chilly 17 degrees under mostly cloudy skies.
+-That cold air will keep a lid on weekend highs, with Saturday and Sunday maxing out around 28 degrees despite sunny skies. Winds will be around 15–25 mph Saturday with gusts reaching 30 before calming Saturday night, then ramping back up Sunday. Gusts could reach 40 mph.
++The strong winds Cheyenne has been seeing for a couple of days have calmed and are not expected to cause travel issues today. The National Weather Service in Cheyenne says wind speeds will be around 10–15 mph in the city. Mostly sunny skies are expected as the mercury climbs to 53 degrees.
++Winds will pick up tonight as that colder air pours into the area. West-northwest winds will reach speeds of 25–30 mph, falling to 20–25 mph after midnight. Gusts could reach 50 mph. The forecast low is a chilly 17 degrees under mostly cloudy skies.
++The cold air will keep a lid on weekend highs, with Saturday and Sunday maxing out around 28 degrees despite sunny skies. Winds will blow at around 15–25 mph Saturday with gusts reaching 30 before they calm Saturday night, then ramp back up Sunday with gusts of up to 40 mph.
+ Saturday night will be the colder of the two, with the low falling to around 10. Sunday’s forecast low is 16.
+-Warmer air returns for the workweek, lifting Monday’s high to 36 and Tuesday’s to 45. There’ll be no break from blustery conditions, even as Wednesday’s high returns to 40 and Thursday’s climbs to 47. Overnight lows will be warmer too as the fall into the low 20s.
+-More on the weather is available at the National Weather Service website.
++Warmer air returns for the workweek, lifting Monday’s high to 36 and Tuesday’s to 45. There’ll be no break from blustery conditions, even as Wednesday’s high returns to 40 and Thursday’s climbs to 47. Overnight lows will be warmer, too, falling into the low 20s.
++More on the weather is available from the NWS in Cheyenne.
+ Related

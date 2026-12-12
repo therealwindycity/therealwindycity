@@ -1,0 +1,12 @@
+--- seq6 (2026-12-10T03:09:00Z)
++++ seq7 (2026-12-12T09:39:13Z)
+@@ -18,6 +18,9 @@
+ City Council Meetings
+ Held the second and fourth Monday of each month at 6 p.m. in the Municipal Building's Council Chambers (2101 O'Neil Ave.)
+ 2026
++12/14/26
++Agenda
++Minutes Video
+ 11/23/26
+ Agenda
+ Minutes
