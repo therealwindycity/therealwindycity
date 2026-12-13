@@ -1,0 +1,170 @@
+{
+  "manifest_version": "5.0.0",
+  "city": "Cheyenne, Wyoming",
+  "generated_utc": "2026-12-13T04:00:00Z",
+  "source_archive": "The Real Windy City Live MCP Audit (1,583 meetings, 190 in 2026, 6,370 docs, 275 ordinances, 2,424 speaker clips)",
+  "priority_doctrine": "P0:CHEYENNE_2026 -> P1:CHEYENNE_HISTORICAL_2008_2025",
+  "live_audit_telemetry": {
+    "unverified_speaker_clips": 2417,
+    "total_speaker_clips": 2424,
+    "parliamentary_events_2026": 31,
+    "repeat_commenter_top1_share_pct": 23.8,
+    "repeat_commenter_top1_introductions": 154,
+    "repeat_commenter_top1_meetings": 31,
+    "nov09_ws_15_1_115_flagged_ordinances": 7,
+    "nov23_large_consent_total_usd": 10895362,
+    "dec14_leads_conveyance_appraised_usd": 39700,
+    "dec14_leads_conveyance_price_usd": 10,
+    "national_data_center_comparator_cities": 23
+  },
+  "future_meeting_redteam_targets": [
+    {
+      "date": "2026-12-14",
+      "body": "City Council",
+      "headline": "Cheyenne LEADS $10 Conveyance of $39,700 Public Parcel + 3rd Reading of Data Center & Power Gen UDC Overhaul + Robert's Rules Rewrite",
+      "statutes": [
+        "W.S. 15-1-112(b)(i)(D)",
+        "W.S. 15-1-115",
+        "CMC 2.04.140",
+        "UDC 1.1.8",
+        "UDC 5.7.1",
+        "UDC 5.7.14"
+      ],
+      "key_redteam_checks": [
+        "Verify notice and public hearing compliance for $10 conveyance of $39,700 appraised city property to Cheyenne LEADS without competitive bidding under W.S. 15-1-112(b)(i)(D).",
+        "Audit UDC 1.1.8 BOPU public-records carve-out and prohibition of NDAs in development agreements (2026-fall-1987039a0b) alongside UDC 5.7.1 Data Centers (2026-fall-c1a89af868).",
+        "Audit CMC 2.04.140 Robert's Rules update (2026-fall-bca742913e) against 31 parliamentary rulings recorded in 2026."
+      ]
+    }
+  ],
+  "long_episodes": [
+    {
+      "episode_id": "ep01_the_rubber_stamp_machine",
+      "lens": "LENS 4 — Long-Form Narrative Audit Episode (22-30 min)",
+      "title": "THE RUBBER STAMP: How 7 Ordinances Skipped Readings & $10.89M Slid Onto Consent",
+      "logline": "A LackLuster-style forensic walkthrough of Cheyenne's Nov 9 and Nov 23, 2026 City Council packets — tracing seven ordinances flagged under W.S. 15-1-115 and a $10M reserve transfer buried on the consent agenda.",
+      "statutes": ["W.S. 15-1-115", "CMC 2.04.160", "CMC 13.32.060", "W.S. 15-1-112(b)(i)(D)"],
+      "ordinance_slugs": [
+        "2026-fall-6450d401ff",
+        "2026-fall-9c71d0da91",
+        "2026-fall-5be278802e",
+        "2026-fall-d557e12c00",
+        "2026-fall-3dd0f0e903"
+      ],
+      "act_bullets": [
+        "COLD OPEN: Nov 9 Item 7 (Westland/Missile Dr annexation) — 0 days from intro to final reading, 2nd reading skipped.",
+        "ACT I: Tate Rd / Commerce Circle BP zoning (2026-fall-9c71d0da91) — 2 readings on Oct 26, 3 readings on Nov 9, no 3/4 suspension vote on record.",
+        "ACT II: Nov 23 Consent Agenda — $10,000,000 General Fund transfer (Item 20), $427,350 Campstool Way (Item 22a), $339,177 Van Buren Ave (Item 24a).",
+        "ACT III: The $10 Deal — Dec 14 conveyance of $39,700 city land to Cheyenne LEADS under W.S. 15-1-112(b)(i)(D).",
+        "ACT IV: Clerk verification demands & verifiable SHA-256 record packet."
+      ]
+    },
+    {
+      "episode_id": "ep02_point_of_order_silencing_the_auditor",
+      "lens": "LENS 4 — Long-Form Narrative Audit Episode (25-35 min)",
+      "title": "POINT OF ORDER: 31 Mic Cuts, Broken Rules, & The Rewrite of CMC 2.04.140",
+      "logline": "Using empirical register scoring across 119 transcripts and 31 parliamentary rulings, this episode tracks how Cheyenne's presiding officers enforced germaneness and time limits — culminating in the Sept 14 debate cap and Nov 23 Robert's Rules overhaul.",
+      "statutes": ["CMC 2.04.140", "RONR 10th Ed.", "W.S. 16-4-403(a)", "U.S. Const. Amend. I"],
+      "key_clip_ids": [335, 336, 367, 368, 369, 397, 398, 404, 416, 420, 459, 460, 494, 532, 650],
+      "act_bullets": [
+        "COLD OPEN: Apr 27 Council (#397/#398) — 'You cannot point of order a physical reality' followed immediately by mic cut.",
+        "ACT I: By the Numbers — 154 introductions across 31 meetings (23.8% of all Cheyenne public comment), 0.34 points of order per 1,000 words vs 0.00 for other repeat speakers.",
+        "ACT II: May 5 Finance (#416/#420) & Apr 21 DDA Budget (#367/#369) — Chairman asserting no vote required on points of order vs RONR appeal rules.",
+        "ACT III: June 22 Standing Attack (#532) — 'He has no standing to make these comments' -> Dr. Aldrich intervening with Point of Order.",
+        "ACT IV: Sept 14 3-Minute Dais Cap & Nov 23 Item 13 rewrite of CMC 2.04.140 + Zoom testimony retaliation audit."
+      ]
+    },
+    {
+      "episode_id": "ep03_data_center_year_power_water_secrecy",
+      "lens": "LENS 4 — Long-Form Narrative Audit Episode (25-40 min)",
+      "title": "DATA CENTER YEAR: The Stalled Moratorium, 660,000 Gallons, & 23 Other Cities",
+      "logline": "Comparing Cheyenne's stalled May 2026 data center moratorium and Nov 2026 UDC 5.7.1/5.7.14 standards against 23 American cities fighting hyperscale water, power, and NDA secrecy.",
+      "statutes": ["UDC 5.7.1", "UDC 5.7.14", "UDC 1.1.8", "UDC 1.1.9", "UDC 4.5.4"],
+      "ordinance_slugs": ["o-2af7d986", "2026-fall-c1a89af868", "2026-fall-395b2cc173", "2026-fall-1987039a0b"],
+      "act_bullets": [
+        "COLD OPEN: May 11 -> May 26 moratorium (o-2af7d986) frozen at 2nd reading while Gaming Center overlay (o-394fa99a) sprinted to 3rd reading on June 23.",
+        "ACT I: The 660,000-gallon claim & BOPU records carve-out hidden inside UDC 1.1.8.",
+        "ACT II: National Comparison (23 cities) — Durham NC (12-mo moratorium), Lansing MI, Scarborough ME, Ottawa KS (hyperscale ban) vs Cheyenne's permissive UDC 5.7.1.",
+        "ACT III: Power Generation UDC 5.7.14 + Hanwha Energy Sept 25 Work Session + diesel backup generator fallback (UDC 1.4.4).",
+        "ACT IV: Pre-vote citizen checklist before 3rd reading."
+      ]
+    },
+    {
+      "episode_id": "ep04_shadow_government_satellite_entities",
+      "lens": "LENS 4 — Long-Form Narrative Audit Episode (20-30 min)",
+      "title": "THE SHADOW LEDGER: LEADS, BOPU, DDA & MPO — Decisions Made Outside Council Chambers",
+      "logline": "Mapping the 10 satellite entities controlling Cheyenne's water, land deals, tax-increment dollars, and roads without appearing on standard council ballots.",
+      "statutes": ["W.S. 15-1-112(b)(i)(D)", "W.S. 16-4-201..205", "40 CFR Part 141 Subpart I"],
+      "act_bullets": [
+        "COLD OPEN: 1 Depot Square — Cheyenne LEADS (43 meetings) + Chamber (7 meetings) + Dec 14 $10 land deal.",
+        "ACT I: Cheyenne BOPU (88 meetings) — 28,255 EPA SDWIS service lines, Sept 2025 lead exceedance, June-July 2026 Cupriavidus gilardii notices, and $500k cap vs decorative projects.",
+        "ACT II: Cheyenne DDA (70 meetings, 18 packet titles) — Apr 21 budget clash & failed-audit questions cut off by Point of Order.",
+        "ACT III: Cheyenne MPO & Laramie County (75 doc titles) — binding TIP decisions made off-agenda.",
+        "ACT IV: Open-records request templates & public accountability roadmap."
+      ]
+    },
+    {
+      "episode_id": "ep05_broken_record_attribution_forensics",
+      "lens": "LENS 3 + LENS 4 — Forensic Fact-Check Special (15-20 min)",
+      "title": "WHO ACTUALLY SAID THAT? Fixing 2,417 Unverified Clips & Machine-Caption Errors",
+      "logline": "How legacy auto-captions misattributed public watchdog testimony on lead pipes and OMA nullity to the Mayor, City Engineer, and Councilmembers — and how GPU WhisperX + SHA-256 provenance fixes the civic record.",
+      "statutes": ["W.S. 16-4-403(a)", "W.S. 16-4-201..205"],
+      "key_clip_ids": [675, 459, 417, 551, 426, 336],
+      "act_bullets": [
+        "PROOF 1: Clip #675 (July 27) — Watchdog lead-pipe critique misfiled under City Engineer Tom Cobb.",
+        "PROOF 2: Clip #459 (May 26) — W.S. 16-4-403 null-and-void warning misfiled under Mayor Patrick Collins.",
+        "PROOF 3: Clip #417 (May 5) — $500k lead-pipe cap critique misfiled under Councilman Mark Moody.",
+        "PROOF 4: GPU WhisperX large-v3-turbo + self-ID verification + cryptographic provenance ledger."
+      ]
+    }
+  ],
+  "montage_packages": [
+    {
+      "montage_id": "mtg01_31_points_of_order_2026",
+      "lens": "LENS 2 — Rapid-Fire Montage (90s + 3m)",
+      "title": "31 Times Cheyenne City Hall Cut the Mic or Called Point of Order (2026 Supercut)",
+      "clip_ids": [335, 336, 367, 369, 397, 398, 404, 416, 420, 459, 494, 532, 650]
+    },
+    {
+      "montage_id": "mtg02_consent_agenda_millions",
+      "lens": "LENS 2 — Rapid-Fire Montage (60s Vertical + 16:9)",
+      "title": "$10.89 Million Passed Without Debate: Inside Cheyenne's Consent Agenda",
+      "items": ["Nov 23 Item 20 ($10,000,000)", "Nov 23 Item 22a ($427,350)", "Nov 23 Item 24a ($339,177)", "Nov 9 Item 28a ($149,800)", "Nov 9 Item 29a ($142,800)"]
+    },
+    {
+      "montage_id": "mtg03_annexation_sprawl_2023_2026",
+      "lens": "LENS 2 — Rapid-Fire Montage (2m)",
+      "title": "1,259 Acres at Roundtop + 7 Skipped-Reading Annexations: Cheyenne's Growth Machine",
+      "clip_ids": [2157, 2346, 2278, 1695, 1879, 1234]
+    }
+  ],
+  "factcheck_shorts": [
+    {
+      "short_id": "fc01_zero_day_annexation",
+      "lens": "LENS 3 — 60s Vertical Fact-Check",
+      "title": "0 Days From Intro to Final Reading? W.S. 15-1-115 Audit of Nov 9 Item 7",
+      "ordinance": "2026-fall-6450d401ff",
+      "statute": "W.S. 15-1-115 (3 separate days + 10-day clock)"
+    },
+    {
+      "short_id": "fc02_ten_dollar_land_deal",
+      "lens": "LENS 3 — 60s Vertical Fact-Check",
+      "title": "$39,700 Public Land Sold for $10 Without Bids: Dec 14 LEADS Conveyance",
+      "statute": "W.S. 15-1-112(b)(i)(D)"
+    },
+    {
+      "short_id": "fc03_bopu_secrecy_carveout",
+      "lens": "LENS 3 — 60s Vertical Fact-Check",
+      "title": "Why Does Cheyenne's Anti-NDA Ordinance Carve Out the Water Utility (BOPU)?",
+      "ordinance": "2026-fall-1987039a0b",
+      "statute": "UDC 1.1.8 & W.S. 16-4-201..205"
+    },
+    {
+      "short_id": "fc04_no_standing_citizen",
+      "lens": "LENS 3 — 60s Vertical Fact-Check",
+      "title": "'He Has No Standing to Speak' — Caught on Tape at Cheyenne City Council",
+      "clip_id": 532,
+      "statute": "CMC 2.04.140 & First Amendment"
+    }
+  ]
+}
