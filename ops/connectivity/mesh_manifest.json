@@ -1,0 +1,30 @@
+{
+  "schema_version": "2.0.0",
+  "updated_utc": "2026-12-12T18:30:00Z",
+  "control_plane": {
+    "primary_bridge_worker": "rwc-win-bridge.therealwindycity.workers.dev",
+    "control_plane_mcp_worker": "rwc-control-plane-mcp.therealwindycity.workers.dev",
+    "wy_shard_worker": "rwc-shard-wy.therealwindycity.workers.dev",
+    "ops_hud_pages": "rwc-ops-hud.pages.dev",
+    "d1_databases": {
+      "master_control": "02b8e4cc-89f1-4982-9408-17132edf96e9",
+      "shard_wy": "75608e75-98d0-4490-bae3-3cf4be5446b0",
+      "swarm_queue": "214648fb-86a9-4b9d-8c61-2ddfc7f7f229"
+    }
+  },
+  "hardening_controls": [
+    "constant_time_bearer_and_header_auth",
+    "automatic_stale_lease_reaper_win_agent_commands_and_work_chunks",
+    "dead_letter_queue_after_3_expired_attempts",
+    "stale_mesh_node_detection_180s",
+    "worker_served_self_updating_edge_agents_v2",
+    "windows_scheduled_task_auto_restart_persistence",
+    "cf_access_service_token_env_passthrough"
+  ],
+  "external_auth_audit": {
+    "cloudflare_workers_d1_pages": "verified_rw",
+    "github_repo_contents": "verified_rw",
+    "github_workflows_scope": "missing_workflows_write_on_pat",
+    "huggingface_spaces_token": "expired_or_invalid_401"
+  }
+}
