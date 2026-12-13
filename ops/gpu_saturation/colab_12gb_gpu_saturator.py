@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-RWC COLAB 12GB GPU SATURATION CONTROLLER & MULTI-PROCESS BATCH RUNNER (v7.4.0)
-================================================================================
-Drives batched GPU workloads on a Colab GPU (Tesla T4 / L4) by spawning separate
+RWC COLAB 12GB/15GB GPU SATURATION CONTROLLER & MULTI-PROCESS BATCH RUNNER (v7.4.1)
+===================================================================================
+Drives batched GPU workloads on a Colab GPU (Tesla T4 15GB / L4) by spawning separate
 OS worker processes (`multiprocessing.get_context("spawn")`):
 
   1. `faster-whisper` (`large-v3-turbo` FP16) batched audio transcription workers
+     (uses `BatchedInferencePipeline` when available, with clean fallback)
   2. RapidOCR (`rapidocr_onnxruntime` + `pypdfium2`) batched PDF/image OCR workers
-  3. `ffmpeg` + `h264_nvenc` hardware video rendering workers
-  4. Real-time VRAM / GPU / NVENC telemetry monitor with automatic OOM backoff
+  3. `ffmpeg -nostdin` + `h264_nvenc` hardware video rendering workers (never reads stdin)
+  4. Real-time VRAM / GPU telemetry monitor that tracks true peak VRAM across the run
 """
 
 import argparse
@@ -21,7 +22,7 @@ import time
 import wave
 from pathlib import Path
 
-GPU_SAT_VERSION = "7.4.0"
+GPU_SAT_VERSION = "7.4.1"
 
 
 def query_vram_mb() -> tuple:
@@ -32,6 +33,7 @@ def query_vram_mb() -> tuple:
                 "--query-gpu=name,memory.used,memory.total,utilization.gpu,utilization.memory",
                 "--format=csv,noheader,nounits",
             ],
+            stdin=subprocess.DEVNULL,
             text=True,
             timeout=5,
         ).strip()
@@ -56,10 +58,10 @@ def recommended_gpu_slots(total_vram_mb: int) -> dict:
             "asr_procs": 2,
             "ocr_procs": 2,
             "nvenc_procs": 2,
-            "asr_batch": 24,
-            "ocr_batch": 32,
+            "asr_batch": 16,
+            "ocr_batch": 24,
             "embed_batch": 256,
-            "target_vram_gb": 13.0,
+            "target_vram_gb": 11.5,
         }
     if gb >= 11:
         return {
@@ -92,7 +94,7 @@ def nvenc_encode_cmd(
     cq: int = 21,
     bitrate: str = "7M",
 ) -> list:
-    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-hwaccel", "cuda"]
+    cmd = ["ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error", "-hwaccel", "cuda"]
     for inp in inputs:
         if isinstance(inp, tuple):
             cmd += list(inp)
@@ -204,31 +206,37 @@ def _whisperx_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, mo
     """Dedicated child process running faster-whisper large-v3-turbo in FP16."""
     out_dir = Path(out_dir_str)
     out_dir.mkdir(parents=True, exist_ok=True)
-    probe_wav = _ensure_probe_wav(out_dir / f"whisper_probe_{proc_idx}.wav", 12.0)
+    probe_wav = _ensure_probe_wav(out_dir / f"whisper_probe_{proc_idx}.wav", 15.0)
 
     engine_used = "fallback_dry_run"
     model = None
+    batched = None
     try:
         import torch
         from faster_whisper import WhisperModel
         device = "cuda" if torch.cuda.is_available() else "cpu"
         ctype = "float16" if device == "cuda" else "int8"
         model = WhisperModel(model_name, device=device, compute_type=ctype)
-        engine_used = f"faster_whisper:{model_name}:{device}:{ctype}"
+        try:
+            from faster_whisper import BatchedInferencePipeline
+            batched = BatchedInferencePipeline(model=model)
+            engine_used = f"faster_whisper_batched:{model_name}:{device}:{ctype}"
+        except Exception:
+            engine_used = f"faster_whisper:{model_name}:{device}:{ctype}"
     except Exception as e:
         engine_used = f"whisper_fallback({str(e)[:80]})"
 
     processed = 0
+    local_peak_mb = 0
     for item in batch_items:
         audio_path = Path(item.get("audio_path", ""))
         target = audio_path if (audio_path.exists() and audio_path.stat().st_size > 1024) else probe_wav
         if model is not None:
             try:
-                segs, _ = model.transcribe(
-                    str(target),
-                    beam_size=5,
-                    vad_filter=True,
-                )
+                if batched is not None:
+                    segs, _ = batched.transcribe(str(target), batch_size=max(1, int(batch_size)))
+                else:
+                    segs, _ = model.transcribe(str(target), beam_size=5, vad_filter=True)
                 _ = [s.text for s in segs]
             except RuntimeError as e:
                 if "out of memory" in str(e).lower():
@@ -237,6 +245,14 @@ def _whisperx_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, mo
                         torch.cuda.empty_cache()
                     except Exception:
                         pass
+            except Exception:
+                try:
+                    segs, _ = model.transcribe(str(target), beam_size=1)
+                    _ = [s.text for s in segs]
+                except Exception:
+                    pass
+        _, used_now, _, _, _ = query_vram_mb()
+        local_peak_mb = max(local_peak_mb, used_now)
         processed += 1
 
     name, used, total, g_util, m_util = query_vram_mb()
@@ -244,7 +260,7 @@ def _whisperx_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, mo
         "worker": f"whisperx_proc_{proc_idx}",
         "engine": engine_used,
         "processed": processed,
-        "vram_used_mb": used,
+        "vram_used_mb": max(used, local_peak_mb),
         "vram_total_mb": total,
         "gpu_util_pct": g_util,
         "mem_util_pct": m_util,
@@ -276,6 +292,7 @@ def _rapidocr_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, ba
         synth_arr = None
 
     processed = 0
+    local_peak_mb = 0
     for item in batch_items:
         img_path = Path(item.get("image_path", ""))
         if ocr is not None and synth_arr is not None:
@@ -287,6 +304,8 @@ def _rapidocr_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, ba
                         ocr(synth_arr)
             except Exception:
                 pass
+        _, used_now, _, _, _ = query_vram_mb()
+        local_peak_mb = max(local_peak_mb, used_now)
         processed += 1
 
     name, used, total, g_util, m_util = query_vram_mb()
@@ -294,7 +313,7 @@ def _rapidocr_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, ba
         "worker": f"rapidocr_proc_{proc_idx}",
         "engine": engine_used,
         "processed": processed,
-        "vram_used_mb": used,
+        "vram_used_mb": max(used, local_peak_mb),
         "vram_total_mb": total,
         "gpu_util_pct": g_util,
         "mem_util_pct": m_util,
@@ -302,10 +321,11 @@ def _rapidocr_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, ba
 
 
 def _nvenc_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, bitrate: str = "8M") -> dict:
-    """Dedicated child process running `ffmpeg` + `h264_nvenc` hardware encoding."""
+    """Dedicated child process running `ffmpeg -nostdin` + `h264_nvenc` hardware encoding."""
     out_dir = Path(out_dir_str)
     out_dir.mkdir(parents=True, exist_ok=True)
     processed = 0
+    local_peak_mb = 0
     rendered_files = []
 
     for idx, item in enumerate(batch_items):
@@ -314,7 +334,7 @@ def _nvenc_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, bitra
         src_mp4 = Path(item.get("src_mp4", ""))
         if src_mp4.exists() and src_mp4.stat().st_size > 10000:
             cmd = [
-                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error",
                 "-hwaccel", "cuda", "-i", str(src_mp4),
                 "-t", str(item.get("duration", 15)),
                 "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,format=yuv420p",
@@ -324,7 +344,7 @@ def _nvenc_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, bitra
             ]
         else:
             cmd = [
-                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error",
                 "-f", "lavfi", "-i", "color=c=0x0a0e1a:s=1920x1080:r=30:d=15",
                 "-f", "lavfi", "-i", "sine=frequency=220:sample_rate=48000:duration=15",
                 "-vf", (
@@ -336,10 +356,12 @@ def _nvenc_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, bitra
                 "-c:a", "aac", "-b:a", "192k",
                 str(out_mp4),
             ]
-        res = subprocess.run(cmd, check=False, timeout=240)
+        res = subprocess.run(cmd, stdin=subprocess.DEVNULL, check=False, timeout=240)
         if res.returncode != 0 and not out_mp4.exists():
             cmd_cpu = [c if c != "h264_nvenc" else "libx264" for c in cmd if c not in ("-hwaccel", "cuda", "-tune", "hq", "-preset", "p5")]
-            subprocess.run(cmd_cpu, check=False, timeout=240)
+            subprocess.run(cmd_cpu, stdin=subprocess.DEVNULL, check=False, timeout=240)
+        _, used_now, _, _, _ = query_vram_mb()
+        local_peak_mb = max(local_peak_mb, used_now)
         processed += 1
         if out_mp4.exists():
             rendered_files.append(str(out_mp4))
@@ -349,7 +371,7 @@ def _nvenc_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, bitra
         "worker": f"nvenc_proc_{proc_idx}",
         "processed": processed,
         "rendered_files": rendered_files,
-        "vram_used_mb": used,
+        "vram_used_mb": max(used, local_peak_mb),
         "vram_total_mb": total,
         "gpu_util_pct": g_util,
         "mem_util_pct": m_util,
@@ -409,10 +431,18 @@ class MultiProcessGpuBatchRunner:
         )
 
         stop_evt = threading.Event()
+        peak_lock = threading.Lock()
+        peak_state = {"mb": used0}
+
+        def _record_peak(val_mb: int):
+            with peak_lock:
+                if val_mb > peak_state["mb"]:
+                    peak_state["mb"] = val_mb
 
         def _monitor():
             while not stop_evt.is_set():
                 n, u, t, gu, mu = query_vram_mb()
+                _record_peak(u)
                 print(
                     f"[LIVE-VRAM] {n}: {u}/{t} MB ({round(u/max(1,t)*100,1)}%) | GPU={gu}% MEM={mu}%",
                     flush=True,
@@ -424,7 +454,6 @@ class MultiProcessGpuBatchRunner:
 
         ctx = mp.get_context("spawn")
         all_results = []
-        peak_used_mb = used0
 
         try:
             for r in range(1, max(1, rounds) + 1):
@@ -469,16 +498,20 @@ class MultiProcessGpuBatchRunner:
                     for fut in concurrent.futures.as_completed(futs):
                         res = fut.result()
                         all_results.append(res)
-                        peak_used_mb = max(peak_used_mb, int(res.get("vram_used_mb", 0)))
+                        _record_peak(int(res.get("vram_used_mb", 0)))
                         print(
                             f"[PROC-DONE] {res.get('worker')} processed={res.get('processed')} "
-                            f"vram={res.get('vram_used_mb')}/{res.get('vram_total_mb')}MB gpu={res.get('gpu_util_pct')}%",
+                            f"vram={res.get('vram_used_mb')}/{res.get('vram_total_mb')}MB gpu={res.get('gpu_util_pct')}% "
+                            f"engine={res.get('engine', 'nvenc')}",
                             flush=True,
                         )
         finally:
             stop_evt.set()
+            mon_t.join(timeout=2.0)
 
         name_end, used_end, tot_end, gu_end, mu_end = query_vram_mb()
+        _record_peak(used_end)
+        peak_used_mb = peak_state["mb"]
         summary = {
             "gpu_sat_version": GPU_SAT_VERSION,
             "gpu": name_end,
@@ -494,7 +527,7 @@ class MultiProcessGpuBatchRunner:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="RWC Colab Multi-Process GPU Batch Runner v7.4.0")
+    ap = argparse.ArgumentParser(description="RWC Colab Multi-Process GPU Batch Runner v7.4.1")
     ap.add_argument("--out-dir", default="./rwc_mp_gpu_12gb")
     ap.add_argument("--asr-procs", type=int, default=1)
     ap.add_argument("--ocr-procs", type=int, default=2)
