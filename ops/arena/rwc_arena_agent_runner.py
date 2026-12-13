@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-RWC ARENA AGENT MODE RUNNER (v7.3.0)
+RWC ARENA AGENT MODE RUNNER (v7.4.0)
 ====================================
 Self-contained runner for Arena.ai Agent Mode / Colab / Linux / ChromeOS terminals.
-Pulls `colab_12gb_gpu_saturator.py` (`MultiProcessGpuBatchRunner`), `cheyenne_master_backlog_v6.json`,
-and the committed P0 Cheyenne deliverables, runs parallel WhisperX (`large-v3-turbo`),
-RapidOCR, and `h264_nvenc` batches, and records checkpoints + VRAM telemetry in SQLite WAL.
+Never reads from `stdin` (avoids interactive `Enter command:` prompts eating later cell lines).
+Pulls `colab_12gb_gpu_saturator.py` (`MultiProcessGpuBatchRunner`) and the committed P0
+Cheyenne deliverables, runs parallel `faster-whisper` (`large-v3-turbo`), RapidOCR, and
+`h264_nvenc` batches, and records checkpoints + VRAM telemetry in SQLite WAL.
 """
 
 import argparse
@@ -19,9 +20,8 @@ import time
 import urllib.request
 from pathlib import Path
 
-ARENA_RUNNER_VERSION = "7.3.0"
+ARENA_RUNNER_VERSION = "7.4.0"
 SAT_RAW_URL = "https://raw.githubusercontent.com/therealwindycity/therealwindycity/main/ops/gpu_saturation/colab_12gb_gpu_saturator.py"
-BACKLOG_RAW_URL = "https://raw.githubusercontent.com/therealwindycity/therealwindycity/main/ops/mcp_work_queue/cheyenne_master_backlog_v6.json"
 DOSSIER_RAW_URL = "https://raw.githubusercontent.com/therealwindycity/therealwindycity/main/ops/deliverables/2026-12-14_cheyenne_redteam_dossier.md"
 EP02_RAW_URL = "https://raw.githubusercontent.com/therealwindycity/therealwindycity/main/ops/deliverables/ep02_point_of_order_script_edl.json"
 FB_PACK_RAW_URL = "https://raw.githubusercontent.com/therealwindycity/therealwindycity/main/ops/deliverables/facebook_launch_pack_master_link_map.md"
@@ -85,7 +85,7 @@ def download_file(url: str, dest: Path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="RWC Arena Agent Mode Runner v7.3.0")
+    ap = argparse.ArgumentParser(description="RWC Arena Agent Mode Runner v7.4.0")
     ap.add_argument("--out-dir", default=os.environ.get("RWC_OUT_DIR", "./rwc_arena_out"))
     ap.add_argument("--asr-procs", type=int, default=int(os.environ.get("RWC_ASR_PROCS", "1")))
     ap.add_argument("--ocr-procs", type=int, default=int(os.environ.get("RWC_OCR_PROCS", "2")))
@@ -100,7 +100,6 @@ def main():
 
     for fname, url in [
         ("colab_12gb_gpu_saturator.py", SAT_RAW_URL),
-        ("cheyenne_master_backlog_v6.json", BACKLOG_RAW_URL),
         ("2026-12-14_cheyenne_redteam_dossier.md", DOSSIER_RAW_URL),
         ("ep02_point_of_order_script_edl.json", EP02_RAW_URL),
         ("facebook_launch_pack_master_link_map.md", FB_PACK_RAW_URL),
