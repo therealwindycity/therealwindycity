@@ -1,0 +1,43 @@
+{
+  "engine_version": "3.0.0",
+  "updated_utc": "2026-12-13T02:40:00Z",
+  "mcp_endpoint": "rwc-win-bridge.therealwindycity.workers.dev/mcp",
+  "rest_saturate_endpoint": "rwc-win-bridge.therealwindycity.workers.dev/api/worker/saturate",
+  "rest_refill_endpoint": "rwc-win-bridge.therealwindycity.workers.dev/api/worker/refill",
+  "live_board_endpoint": "rwc-win-bridge.therealwindycity.workers.dev/api/board",
+  "live_hud_endpoint": "rwc-win-bridge.therealwindycity.workers.dev/hud",
+  "worker_script_endpoint": "rwc-win-bridge.therealwindycity.workers.dev/agent/worker.py",
+  "d1_write_quota_mitigation": {
+    "free_tier_daily_limit_rows": 100000,
+    "root_cause_detected": "72,800 individual file row upserts in corpus_50gb_files + index amplification exhausted daily D1 write quota in 2.5h",
+    "permanent_fixes": [
+      "Local-first SQLite catalog on windows-primary + packed-blob summaries (1,400x fewer D1 writes)",
+      "Quota-shedding edge lease ledger in rwc-win-bridge v3.0.0 so workers never stall on D1 100k limit",
+      "10-minute thrifty heartbeats instead of 45-second heartbeats (13x fewer writes)",
+      "Bulk extraction outputs written to local JSONL / GitHub data shards / Oracle ARM mirror"
+    ]
+  },
+  "worker_saturation_lanes": {
+    "residential": {
+      "target_nodes": ["windows-primary", "termux-lte"],
+      "affinity_queue": "rwc_swarm_queue.units WHERE host LIKE '%civicclerk%' (32 units / 4,373 docs)",
+      "secondary_queue": "100GB dedupe (59.1 GB reclaimable) + rwc_shard_wy seed + local commands",
+      "quota_formula": "min(max_concurrency, max(4, cpu_cores * 2), 10)"
+    },
+    "gpu": {
+      "target_nodes": ["colab-t4-a100", "kaggle-2xt4", "lightning-l4", "local-rtx"],
+      "affinity_queue": "work_chunks (map_ocr, map_asr, map_nvenc) + 1,897 national text_empty scanned PDFs",
+      "quota_formula": "min(max_concurrency, max(2, floor(vram_gb / 4)), 8)"
+    },
+    "cloud_cpu": {
+      "target_nodes": ["oracle-arm-24gb", "chromebook-linux", "github-actions", "arena-vms"],
+      "affinity_queue": "rwc_swarm_queue.units excluding civicclerk and stopped_hosts (26 units / 3,840 docs) + 127 completed_d1 flush units (16,924 docs) + unlocked reduce_* barriers",
+      "quota_formula": "min(max_concurrency, max(4, cpu_cores * 2), 12)"
+    },
+    "llm_agent": {
+      "target_nodes": ["claude-mcp", "gemini-mcp", "perplexity-mcp", "gpt-openapi-agent"],
+      "affinity_queue": "Tier-3/4/5 town_backlog audits + 25-file SEC-03/SEC-07 constellation classification batches + veracity contradiction triage",
+      "quota_formula": "min(max_concurrency, 6)"
+    }
+  }
+}
