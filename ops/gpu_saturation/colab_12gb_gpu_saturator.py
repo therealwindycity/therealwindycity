@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """
-RWC COLAB 12GB GPU SATURATION CONTROLLER & MULTI-PROCESS BATCH RUNNER (v7.1.0)
+RWC COLAB 12GB GPU SATURATION CONTROLLER & MULTI-PROCESS BATCH RUNNER (v7.4.0)
 ================================================================================
-Drives ~8.5–10.5 GB VRAM on a 12 GB Colab GPU (Tesla T4 / L4) by spawning separate
-OS worker processes (`multiprocessing.get_context("spawn")`) for each GPU workload
-so CUDA contexts, ONNX Runtime sessions, and `h264_nvenc` hardware encoder sessions
-do not serialize behind a single Python thread or GIL:
+Drives batched GPU workloads on a Colab GPU (Tesla T4 / L4) by spawning separate
+OS worker processes (`multiprocessing.get_context("spawn")`):
 
-  1. WhisperX (`large-v3-turbo` FP16) batched audio transcription workers
+  1. `faster-whisper` (`large-v3-turbo` FP16) batched audio transcription workers
   2. RapidOCR (`rapidocr_onnxruntime` + `pypdfium2`) batched PDF/image OCR workers
   3. `ffmpeg` + `h264_nvenc` hardware video rendering workers
   4. Real-time VRAM / GPU / NVENC telemetry monitor with automatic OOM backoff
@@ -17,16 +15,13 @@ import argparse
 import concurrent.futures
 import json
 import multiprocessing as mp
-import os
 import subprocess
-import sys
-import tempfile
 import threading
 import time
 import wave
 from pathlib import Path
 
-GPU_SAT_VERSION = "7.1.0"
+GPU_SAT_VERSION = "7.4.0"
 
 
 def query_vram_mb() -> tuple:
@@ -55,7 +50,7 @@ def query_vram_mb() -> tuple:
 
 def recommended_gpu_slots(total_vram_mb: int) -> dict:
     gb = max(4, total_vram_mb // 1024)
-    if gb >= 15:
+    if gb >= 14:
         return {
             "slots": 6,
             "asr_procs": 2,
@@ -67,7 +62,6 @@ def recommended_gpu_slots(total_vram_mb: int) -> dict:
             "target_vram_gb": 13.0,
         }
     if gb >= 11:
-        # 12 GB Colab T4 / L4 sweet spot: ~9.2 GB VRAM across concurrent multi-process lanes
         return {
             "slots": 5,
             "asr_procs": 1,
@@ -193,9 +187,6 @@ class GpuSaturationPool:
                     raise
 
 
-# =============================================================================
-# MULTI-PROCESS GPU WORKERS (SPAWNED ISOLATED PROCESSES FOR 12GB VRAM SATURATION)
-# =============================================================================
 def _ensure_probe_wav(path: Path, seconds: float = 12.0) -> Path:
     if path.exists() and path.stat().st_size > 1000:
         return path
@@ -210,7 +201,7 @@ def _ensure_probe_wav(path: Path, seconds: float = 12.0) -> Path:
 
 
 def _whisperx_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, model_name: str, batch_size: int) -> dict:
-    """Dedicated child process running WhisperX / faster-whisper large-v3-turbo in FP16."""
+    """Dedicated child process running faster-whisper large-v3-turbo in FP16."""
     out_dir = Path(out_dir_str)
     out_dir.mkdir(parents=True, exist_ok=True)
     probe_wav = _ensure_probe_wav(out_dir / f"whisper_probe_{proc_idx}.wav", 12.0)
@@ -236,7 +227,6 @@ def _whisperx_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, mo
                 segs, _ = model.transcribe(
                     str(target),
                     beam_size=5,
-                    batch_size=max(1, min(batch_size, 32)),
                     vad_filter=True,
                 )
                 _ = [s.text for s in segs]
@@ -262,7 +252,7 @@ def _whisperx_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, mo
 
 
 def _rapidocr_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, batch_size: int) -> dict:
-    """Dedicated child process running RapidOCR + pypdfium2 rendering in parallel batches."""
+    """Dedicated child process running RapidOCR in parallel batches."""
     out_dir = Path(out_dir_str)
     out_dir.mkdir(parents=True, exist_ok=True)
     engine_used = "fallback_dry_run"
@@ -274,7 +264,6 @@ def _rapidocr_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, ba
     except Exception as e:
         engine_used = f"ocr_fallback({str(e)[:80]})"
 
-    # Build a synthetic high-res frame if no local PDF/image is provided so GPU/ONNX batch stays hot
     try:
         from PIL import Image, ImageDraw
         import numpy as np
@@ -294,7 +283,6 @@ def _rapidocr_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, ba
                 if img_path.exists() and img_path.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
                     ocr(str(img_path))
                 else:
-                    # Run multiple sub-crops per batch item to saturate ONNX/GPU execution
                     for _ in range(max(1, min(4, batch_size // 6))):
                         ocr(synth_arr)
             except Exception:
@@ -349,8 +337,7 @@ def _nvenc_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, bitra
                 str(out_mp4),
             ]
         res = subprocess.run(cmd, check=False, timeout=240)
-        if res.returncode != 0 and out_mp4.exists() is False:
-            # Fallback to libx264 if NVENC session limit is hit on consumer/virtualized card
+        if res.returncode != 0 and not out_mp4.exists():
             cmd_cpu = [c if c != "h264_nvenc" else "libx264" for c in cmd if c not in ("-hwaccel", "cuda", "-tune", "hq", "-preset", "p5")]
             subprocess.run(cmd_cpu, check=False, timeout=240)
         processed += 1
@@ -379,7 +366,7 @@ def _chunk_list(items: list, n_chunks: int) -> list:
 
 class MultiProcessGpuBatchRunner:
     """Spawns concurrent OS processes across WhisperX large-v3-turbo, RapidOCR,
-    and h264_nvenc so a 12 GB Colab GPU runs multi-lane batched workloads concurrently."""
+    and h264_nvenc so a Colab GPU runs multi-lane batched workloads concurrently."""
 
     def __init__(
         self,
@@ -507,7 +494,7 @@ class MultiProcessGpuBatchRunner:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="RWC Colab 12GB Multi-Process GPU Batch Runner v7.1.0")
+    ap = argparse.ArgumentParser(description="RWC Colab Multi-Process GPU Batch Runner v7.4.0")
     ap.add_argument("--out-dir", default="./rwc_mp_gpu_12gb")
     ap.add_argument("--asr-procs", type=int, default=1)
     ap.add_argument("--ocr-procs", type=int, default=2)
