@@ -1,0 +1,281 @@
+{
+  "schema_version": "6.0.0",
+  "jurisdiction": "Cheyenne, Wyoming",
+  "doctrine": "P0_IMMEDIATE_DELIVERABLES -> P0_CHEYENNE_2026_HYPER_BLITZ -> P1_CHEYENNE_HISTORICAL_2008_2025",
+  "total_estimated_atomic_jobs": 18420,
+  "p0_immediate_mcp_tasks": [
+    {
+      "job_id": "mcp:p0:dec14_redteam_dossier_and_readaloud",
+      "priority": 1000,
+      "lane": "llm_redteam",
+      "requires_gpu": false,
+      "title": "Dec 14, 2026 Cheyenne City Council Red-Team Objection Packet & 3-Min Read-Aloud Script",
+      "scope": [
+        "Audit $10 conveyance of $39,700 appraised city parcel to Cheyenne LEADS under W.S. 15-1-112(b)(i)(D) (notice, appraisal, public hearing, non-competitive findings).",
+        "Audit 3rd readings of UDC 5.7.1 Data Centers (2026-fall-c1a89af868), UDC 5.7.14 Power Generation (2026-fall-395b2cc173), and UDC 1.1.8/1.1.9 anti-NDA & BOPU records carve-out (2026-fall-1987039a0b) vs stalled May 2026 moratorium (o-2af7d986).",
+        "Audit CMC 2.04.140 Robert's Rules edition rewrite (2026-fall-bca742913e) against 31 parliamentary rulings in 2026.",
+        "Produce clerk verification demands, exhibit table, and timed 3-minute (~420 word) dais read-aloud script."
+      ],
+      "deliverable_path": "ops/deliverables/2026-12-14_cheyenne_redteam_dossier.md"
+    },
+    {
+      "job_id": "mcp:p0:ep02_full_4act_script_and_edl",
+      "priority": 999,
+      "lane": "llm_script",
+      "requires_gpu": false,
+      "title": "Episode 2 Full 4-Act LackLuster-Style Narration Script & Shot-by-Shot EDL: POINT OF ORDER",
+      "scope": [
+        "Cold Open: Apr 27 Council (#397/#398) 'You cannot point of order a physical reality' + immediate mic cut.",
+        "Act I: Empirical concentration (154 intros / 23.8% of public comment, 0.34 points of order per 1k words vs 0.00 peers).",
+        "Act II: May 5 Finance (#416/#420) & Apr 21 DDA Budget (#367/#369) procedural rulings vs RONR 10th Ed.",
+        "Act III: June 22 'No Standing' attack (#532) & Dr. Aldrich intervention.",
+        "Act IV: Sept 14 3-minute dais cap & Nov 23 CMC 2.04.140 rewrite.",
+        "Output exact timecoded EDL JSON + voiceover narration script for GPU TTS/NVENC assembly."
+      ],
+      "deliverable_path": "ops/deliverables/ep02_point_of_order_script_edl.json"
+    },
+    {
+      "job_id": "mcp:p0:facebook_launch_pack_and_link_map",
+      "priority": 998,
+      "lane": "llm_social",
+      "requires_gpu": false,
+      "title": "Facebook & Cross-Platform Launch Copy Pack + Master Video Link Map",
+      "scope": [
+        "Draft launch posts for all 20 flagship episodes, 25 montages, and initial fact-check shorts.",
+        "Embed structured cross-post Master Video Link Map in every post showing total video count, exact URL/location, SHA-256 receipt, and topic summary.",
+        "Foreshadow full Cheyenne Gold-Clad public-record archive while keeping claims strictly record-verified (R2PO neutral framing)."
+      ],
+      "deliverable_path": "ops/deliverables/facebook_launch_pack_master_link_map.md"
+    }
+  ],
+  "gpu_workstreams": [
+    {
+      "stream_id": "GPU-01",
+      "lane": "gpu_whisperx_asr",
+      "label": "Full-Corpus WhisperX large-v3-turbo ASR + Word-Level Alignment",
+      "estimated_jobs": 1583,
+      "priority_range": [950, 800],
+      "breakdown": {
+        "cheyenne_2026_meetings": 190,
+        "cheyenne_historical_2008_2025": 1393
+      },
+      "hardware_profile": "CUDA FP16, >=8GB VRAM, faster-whisper large-v3-turbo + VAD"
+    },
+    {
+      "stream_id": "GPU-02",
+      "lane": "gpu_speaker_diarization_repair",
+      "label": "Acoustic Voiceprint Diarization & Attribution Repair (2,417 Unverified Clips)",
+      "estimated_jobs": 2417,
+      "priority_range": [940, 820],
+      "breakdown": {
+        "confirmed_misfile_high_priority": 120,
+        "unverified_2026_clips": 680,
+        "unverified_historical_clips": 1617
+      },
+      "hardware_profile": "CUDA pyannote/ecapa-tdnn speaker embeddings + self-ID cross-check"
+    },
+    {
+      "stream_id": "GPU-03",
+      "lane": "gpu_pdf_ocr_and_zoom_crops",
+      "label": "Full-Corpus PDF RapidOCR + High-DPI Exhibit Zoom Crops",
+      "estimated_jobs": 6370,
+      "priority_range": [930, 750],
+      "breakdown": {
+        "cheyenne_2026_packets_and_minutes": 920,
+        "cheyenne_udc_cmc_zoning_interpretations": 180,
+        "cheyenne_historical_2008_2025_docs": 5270
+      },
+      "hardware_profile": "ONNX Runtime GPU RapidOCR + pypdfium2 2.2x scale highlight crops"
+    },
+    {
+      "stream_id": "GPU-04",
+      "lane": "gpu_video_frame_slide_ocr",
+      "label": "Meeting Video Frame-Level Slide, Vote-Board, Map & Chyron OCR",
+      "estimated_jobs": 190,
+      "priority_range": [910, 810],
+      "breakdown": {
+        "2026_council_psc_finance_planning_frames": 190
+      },
+      "hardware_profile": "h264_cuvid keyframe extraction (1 frame/5s) + RapidOCR to capture unposted slides & roll-call boards"
+    },
+    {
+      "stream_id": "GPU-05",
+      "lane": "gpu_cinema_blitz_long_episodes",
+      "label": "Lens 4: 20 LackLuster-Style 4-Act Documentary Audit Episodes (1080p NVENC)",
+      "estimated_jobs": 20,
+      "priority_range": [960, 880],
+      "episodes": [
+        "ep01_the_rubber_stamp_machine",
+        "ep02_point_of_order_silencing_the_auditor",
+        "ep03_data_center_year_power_water_secrecy",
+        "ep04_shadow_government_satellite_entities",
+        "ep05_broken_record_attribution_forensics",
+        "ep06_wy_fresh_farm_and_cox_ranch_annexations",
+        "ep07_historic_pump_house_ws_15_1_113_procurement",
+        "ep08_bopu_lead_pipes_and_cupriavidus_water_crisis",
+        "ep09_dda_tax_increment_and_failed_audit_clash",
+        "ep10_flock_cameras_and_municipal_surveillance",
+        "ep11_swan_ranch_appendix_k_double_standard",
+        "ep12_executive_session_ws_16_4_405_secrecy_audit",
+        "ep13_optional_1pct_and_specific_purpose_tax_trail",
+        "ep14_planning_commission_vs_council_overrides",
+        "ep15_urban_renewal_authority_and_tif_conveyances",
+        "ep16_special_meeting_ws_16_4_404_notice_audit",
+        "ep17_roundtop_1259_acre_sprawl_and_ag_rezoning",
+        "ep18_consent_agenda_historical_sweep_2008_2026",
+        "ep19_public_comment_chilling_effect_and_zoom_rules",
+        "ep20_cheyenne_vs_591_us_cities_national_benchmark"
+      ]
+    },
+    {
+      "stream_id": "GPU-06",
+      "lane": "gpu_cinema_blitz_montages",
+      "label": "Lens 2: 25 Thematic Rapid-Fire Supercut Montages",
+      "estimated_jobs": 25,
+      "priority_range": [920, 850],
+      "themes": [
+        "31_points_of_order_2026",
+        "consent_agenda_10_89m_no_debate",
+        "annexation_sprawl_boilerplate_2023_2026",
+        "mic_cuts_and_audio_trouble_during_public_comment",
+        "executive_session_motions_without_detail",
+        "bopu_rate_hikes_vs_lead_pipe_cap",
+        "data_center_water_and_power_claims",
+        "unanimous_voice_votes_under_60_seconds",
+        "planning_director_backup_zone_admissions",
+        "no_standing_and_germaneness_interventions",
+        "cheyenne_leads_land_deals_and_mous",
+        "dda_budget_defenses_and_audit_deflections",
+        "emergency_and_suspended_reading_votes",
+        "consultant_change_orders_and_fee_escalations",
+        "police_and_surveillance_equipment_purchases",
+        "roundtop_and_happy_jack_corridor_hearings",
+        "sweetgrass_and_swan_ranch_exceptions",
+        "farm_and_livestock_exemption_debates",
+        "roberts_rules_contradictions_by_chair",
+        "national_cities_passing_data_center_moratoriums",
+        "stormwater_reserve_transfers_and_flooding",
+        "reed_avenue_rail_corridor_spending",
+        "public_comment_3_minute_clock_enforcement",
+        "council_member_dissents_and_split_votes",
+        "historical_2008_2025_greatest_procedural_clashes"
+      ]
+    },
+    {
+      "stream_id": "GPU-07",
+      "lane": "gpu_cinema_blitz_factcheck_shorts",
+      "label": "Lens 3: 100 Forensic PLAY/FREEZE/PROVE/RETURN Fact-Check Shorts (16:9 + 9:16)",
+      "estimated_jobs": 100,
+      "priority_range": [925, 840]
+    },
+    {
+      "stream_id": "GPU-08",
+      "lane": "gpu_cinema_blitz_speaker_clips",
+      "label": "Lens 1 & Lens 6: All 2,424 Individual Speaker Clips (16:9 + 9:16 Vertical Reels)",
+      "estimated_jobs": 4848,
+      "priority_range": [890, 700]
+    },
+    {
+      "stream_id": "GPU-09",
+      "lane": "gpu_semantic_vector_embeddings",
+      "label": "GPU Dense Vector Indexing (BGE-Large) for Gold-Clad SQLite RAG",
+      "estimated_jobs": 320,
+      "priority_range": [900, 780]
+    },
+    {
+      "stream_id": "GPU-10",
+      "lane": "gpu_tts_narration_and_ebur128_master",
+      "label": "Neural Documentary Narration Synthesis & -14 LUFS Dark-Synth Audio Mastering",
+      "estimated_jobs": 165,
+      "priority_range": [915, 830]
+    }
+  ],
+  "non_gpu_workstreams": [
+    {
+      "stream_id": "OPS-01",
+      "lane": "llm_redteam",
+      "label": "Pre-Vote Red-Team Dossiers & 3-Min Read-Aloud Scripts (Every Upcoming & 2026 Agenda)",
+      "estimated_jobs": 60,
+      "priority_range": [1000, 900]
+    },
+    {
+      "stream_id": "OPS-02",
+      "lane": "cpu_statutory_nullity_sweep",
+      "label": "Full Statutory Nullity Automaton Sweep (275 Ordinances + 1,583 Meetings)",
+      "estimated_jobs": 1858,
+      "priority_range": [945, 760],
+      "statutes": [
+        "W.S. 15-1-115 (3 readings / 10-day rule)",
+        "W.S. 15-1-116 (publication)",
+        "W.S. 15-1-112 (property conveyance)",
+        "W.S. 15-1-113 (public bidding)",
+        "W.S. 15-1-402 (annexation conditions)",
+        "W.S. 16-4-403 (OMA null and void)",
+        "W.S. 16-4-404 (special meeting notice)",
+        "W.S. 16-4-405 (executive session grounds)",
+        "CMC 2.04.140 / 2.04.160 (rules & readings)"
+      ]
+    },
+    {
+      "stream_id": "OPS-03",
+      "lane": "llm_script",
+      "label": "4-Act Documentary Scripts & Shot-by-Shot EDLs (20 Episodes + 25 Montages + 100 Shorts)",
+      "estimated_jobs": 145,
+      "priority_range": [999, 860]
+    },
+    {
+      "stream_id": "OPS-04",
+      "lane": "llm_social",
+      "label": "Facebook, YouTube, Reels & Substack Distribution Packs + Master Video Link Maps",
+      "estimated_jobs": 150,
+      "priority_range": [998, 850]
+    },
+    {
+      "stream_id": "OPS-05",
+      "lane": "cpu_satellite_entity_harvest_and_wpra",
+      "label": "10 Satellite Entities Deep Scrape + W.S. 16-4-201..205 Public Records Request Generator",
+      "estimated_jobs": 120,
+      "priority_range": [935, 820],
+      "entities": [
+        "Cheyenne LEADS",
+        "Greater Cheyenne Chamber of Commerce",
+        "Cheyenne Metropolitan Planning Organization (MPO)",
+        "Laramie County School District 1 (LCSD1)",
+        "Cheyenne Board of Public Utilities (BOPU)",
+        "Cheyenne Downtown Development Authority (DDA)",
+        "Visit Cheyenne",
+        "Cheyenne Botanic Gardens",
+        "Laramie County",
+        "Recurring Private Applicants & Developers"
+      ]
+    },
+    {
+      "stream_id": "OPS-06",
+      "lane": "cpu_veracity_contradiction_matrix",
+      "label": "Cross-Modal Veracity Contradiction Matrix (Spoken Claims vs PDF Reports vs EPA/GIS)",
+      "estimated_jobs": 250,
+      "priority_range": [905, 790]
+    },
+    {
+      "stream_id": "OPS-07",
+      "lane": "cpu_vendor_money_graph",
+      "label": "Vendor, Contract Modification, Change-Order & Conflict-of-Interest Graph Extractor",
+      "estimated_jobs": 350,
+      "priority_range": [895, 770]
+    },
+    {
+      "stream_id": "OPS-08",
+      "lane": "cpu_rhetorical_parliamentary_profiler",
+      "label": "Rhetorical Stress & Parliamentary Enforcement Asymmetry Profiler (333+ Speakers)",
+      "estimated_jobs": 333,
+      "priority_range": [885, 760]
+    },
+    {
+      "stream_id": "OPS-09",
+      "lane": "cpu_cryptographic_provenance_packager",
+      "label": "SHA-256 & CASE/UCO Administrative Evidence Packet Compiler",
+      "estimated_jobs": 150,
+      "priority_range": [875, 750]
+    }
+  ]
+}
