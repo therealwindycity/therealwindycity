@@ -1,0 +1,54 @@
+{
+  "episode_id": "ep02_point_of_order_silencing_the_auditor",
+  "title": "POINT OF ORDER: 31 Mic Cuts, Broken Rules, & Rewrite of CMC 2.04.140",
+  "format": "4-Act LackLuster-Style Forensic Audit Documentary",
+  "target_lufs": -14.0,
+  "audio_bed": "dark_pulse_sidechain_ducked_-22dB",
+  "statutes_and_rules": [
+    "CMC § 2.04.140",
+    "Robert's Rules of Order Newly Revised (RONR)",
+    "W.S. § 16-4-403(a)",
+    "U.S. Const. Amend. I"
+  ],
+  "acts": [
+    {
+      "act": "COLD_OPEN",
+      "timecode": "00:00 - 02:15",
+      "narration": "On April 27, 2026, during Cheyenne City Council public comment, a speaker pushed back on a procedural objection—stating you cannot point of order a physical reality—moments before the microphone cut out. Across 2026, Cheyenne's meeting record logs 31 parliamentary events and a sweeping rewrite of Municipal Code 2.04.140.",
+      "visuals": ["cold_open_title_card", "clip_397_apr27_council", "clip_398_apr27_council_mic_cut", "statute_callout_cmc_2_04_140"]
+    },
+    {
+      "act": "ACT_I_CONCENTRATION_AND_ASYMMETRY",
+      "timecode": "02:15 - 08:30",
+      "narration": "Across 119 analyzed transcripts and 648 self-introductions in 2026, public comment is heavily concentrated: repeat speaker P-f25489dc accounts for 23.8% of introductions (154 instances across 31 meetings and 59,450 words), with 0.34 points of order and 0.20 out-of-order rulings per 1,000 words compared to 0.00 across other frequent commenters.",
+      "visuals": ["chart_comment_concentration_23_8_pct", "table_point_of_order_rate_per_1k_words", "clip_650_jul13_budget_audit"]
+    },
+    {
+      "act": "ACT_II_RULINGS_AND_RONR_FRICTION",
+      "timecode": "08:30 - 15:45",
+      "narration": "In Finance Committee on May 5 (#416/#420) and Downtown Development Authority budget review on April 21 (#367/#369), clashes erupted over whether a point of order requires a council vote or can be overruled without putting an appeal to the body.",
+      "visuals": ["clip_416_may5_finance", "clip_420_may5_no_vote_point_of_order", "clip_367_apr21_dda_budget", "ronr_appeal_vs_chair_ruling_card"]
+    },
+    {
+      "act": "ACT_III_STANDING_AND_INTERVENTION",
+      "timecode": "15:45 - 21:30",
+      "narration": "On June 22 (#532), a challenge claimed a speaker had no standing to make comments before Council, prompting Dr. Aldrich to raise a point of order. Meanwhile, 2,417 of 2,424 clips in the legacy archive remain unverified, including public comments misfiled under officials in #459, #460, and #675.",
+      "visuals": ["clip_532_jun22_no_standing", "clip_459_may26_ws_16_4_403_nullity", "clip_460_may26_null_and_void", "attribution_audit_2417_unverified_card"]
+    },
+    {
+      "act": "ACT_IV_THREE_MINUTE_CAP_AND_REWRITE",
+      "timecode": "21:30 - 27:00",
+      "narration": "On September 14, Council capped its own debate at three minutes, followed on November 23 by Item 13 (2026-fall-bca742913e) amending CMC 2.04.140. Every rule change should be audited against open-meeting transparency and clear appeal procedures.",
+      "visuals": ["ordinance_2026_fall_bca742913e_card", "ws_16_4_403_checklist_card", "end_card_facebook_link_map"]
+    }
+  ],
+  "edl_entries": [
+    {"seq": 1, "source_ref": "card:ep02_cold_open", "in_sec": 0, "out_sec": 12, "layer": "V1_CARD"},
+    {"seq": 2, "source_ref": "clip:397", "in_sec": 11498, "out_sec": 11568, "layer": "V1_CLIP"},
+    {"seq": 3, "source_ref": "clip:398", "in_sec": 11545, "out_sec": 11633, "layer": "V1_CLIP"},
+    {"seq": 4, "source_ref": "clip:420", "in_sec": 4882, "out_sec": 4946, "layer": "V1_CLIP"},
+    {"seq": 5, "source_ref": "clip:460", "in_sec": 23955, "out_sec": 24092, "layer": "V1_CLIP"},
+    {"seq": 6, "source_ref": "clip:532", "in_sec": 905, "out_sec": 1007, "layer": "V1_CLIP"},
+    {"seq": 7, "source_ref": "clip:650", "in_sec": 27581, "out_sec": 27671, "layer": "V1_CLIP"}
+  ]
+}
