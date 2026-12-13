@@ -1,0 +1,25 @@
+{
+  "engine_version": "4.0.0",
+  "updated_utc": "2026-12-13T03:52:00Z",
+  "priority_doctrine": [
+    "P0: CHEYENNE 2026 (190 meetings, 2026 Granicus/cheyennecity.org PDFs, UDC/ZI amendments, WhisperX diarization, NVENC proof reels, red-team nullity dossiers)",
+    "P1: CHEYENNE HISTORICAL 2008-2025 (1,393 meetings, 626+ Archive.org cochwy videos, 6,370 historical documents, 275 ordinances, 2,417 unverified speaker clips)",
+    "P2: WYOMING STATEWIDE SHARD (Casper, Green River, Laramie, Jackson, Saratoga)",
+    "P3: NATIONAL 591-CITY SWARM"
+  ],
+  "gold_clad_relational_layers": [
+    "meetings (1,583 Cheyenne meetings 2008-2026)",
+    "documents (6,370 Cheyenne agendas, minutes, packets, UDC, Zoning Interpretations)",
+    "speakers & speaker_clips (2,424 clips -> GPU WhisperX diarization + self-ID verification)",
+    "ordinances & ordinance_readings & votes (275 ordinances, W.S. 15-1-115 three-reading & 10-day clock checks)",
+    "laws & legal_links (22 Cheyenne CMC/UDC/ZI + 34 Wyoming Statutes/Const + Federal 40 CFR 141)",
+    "redteam_findings (Statutory nullity cascades, veracity contradiction matrix, OMA defects)",
+    "media_clips & provenance_ledger (GPU NVENC PLAY/FREEZE/PROVE/ZOOM reels + SHA-256 chain of custody)"
+  ],
+  "gpu_worker_pipeline": {
+    "asr_engine": "faster-whisper large-v3-turbo (CUDA float16) + word timestamps + speaker self-ID regex",
+    "ocr_engine": "pypdf native + RapidOCR GPU/ONNX + pypdfium2",
+    "video_engine": "FFmpeg h264_nvenc (libx264 fallback) PLAY/FREEZE/PROVE/ZOOM lower-third provenance reels",
+    "local_gold_db": "./rwc_cheyenne_gold_out/cheyenne_gold_clad.sqlite"
+  }
+}
