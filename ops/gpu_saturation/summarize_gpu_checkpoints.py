@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RWC GPU SATURATION & CHECKPOINT SUMMARY CLI (v1.0.0)
+RWC GPU SATURATION & CHECKPOINT SUMMARY CLI (v1.0.1)
 =======================================================
 Reads `mp_gpu_saturation_report.json` and `worker_checkpoint.sqlite` (WAL/standard)
 to summarize:
@@ -70,16 +70,18 @@ def summarize_sqlite(db_path: Path, history_limit: int = 25) -> dict:
         if _table_exists(conn, "completed_jobs"):
             cols = _columns(conn, "completed_jobs")
             rep_col = "reported_to_bridge" if "reported_to_bridge" in cols else ("reported" if "reported" in cols else None)
+            lane_expr = "COALESCE(lane, 'unknown')" if "lane" in cols else "'unknown'"
+            done_expr = "MAX(completed_at)" if "completed_at" in cols else "NULL"
             if rep_col:
                 rows = conn.execute(
                     f"""
                     SELECT
-                        COALESCE(lane, 'unknown') AS lane,
+                        {lane_expr} AS lane,
                         COUNT(*) AS total,
                         SUM(CASE WHEN COALESCE({rep_col}, 0) = 0 THEN 1 ELSE 0 END) AS unreported,
-                        MAX(completed_at) AS last_ts
+                        {done_expr} AS last_ts
                     FROM completed_jobs
-                    GROUP BY COALESCE(lane, 'unknown')
+                    GROUP BY {lane_expr}
                     ORDER BY total DESC, lane ASC
                     """
                 ).fetchall()
@@ -97,13 +99,13 @@ def summarize_sqlite(db_path: Path, history_limit: int = 25) -> dict:
                     result["unreported_count"] += u_int
             else:
                 rows = conn.execute(
-                    """
+                    f"""
                     SELECT
-                        COALESCE(lane, 'unknown') AS lane,
+                        {lane_expr} AS lane,
                         COUNT(*) AS total,
-                        MAX(completed_at) AS last_ts
+                        {done_expr} AS last_ts
                     FROM completed_jobs
-                    GROUP BY COALESCE(lane, 'unknown')
+                    GROUP BY {lane_expr}
                     ORDER BY total DESC, lane ASC
                     """
                 ).fetchall()
@@ -121,9 +123,12 @@ def summarize_sqlite(db_path: Path, history_limit: int = 25) -> dict:
         telem_table = "vram_telemetry" if _table_exists(conn, "vram_telemetry") else ("telemetry_log" if _table_exists(conn, "telemetry_log") else None)
         if telem_table:
             t_cols = _columns(conn, telem_table)
-            ts_col = "recorded_at" if "recorded_at" in t_cols else "ts"
+            ts_col = "recorded_at" if "recorded_at" in t_cols else ("ts" if "ts" in t_cols else "NULL")
+            used_col = "vram_used_mb" if "vram_used_mb" in t_cols else "NULL"
+            cycle_col = "cycle" if "cycle" in t_cols else "0"
+            order_col = "id" if "id" in t_cols else "rowid"
             gpu_col = "gpu_name" if "gpu_name" in t_cols else "NULL"
-            peak_expr = "MAX(COALESCE(peak_vram_mb, vram_used_mb, 0))" if "peak_vram_mb" in t_cols else "MAX(COALESCE(vram_used_mb, 0))"
+            peak_expr = f"MAX(COALESCE(peak_vram_mb, {used_col}, 0))" if "peak_vram_mb" in t_cols else f"MAX(COALESCE({used_col}, 0))"
             tot_expr = "MAX(COALESCE(vram_total_mb, 0))" if "vram_total_mb" in t_cols else "0"
             agg = conn.execute(f"SELECT {peak_expr}, {tot_expr} FROM {telem_table}").fetchone()
             if agg:
@@ -133,23 +138,23 @@ def summarize_sqlite(db_path: Path, history_limit: int = 25) -> dict:
             has_peak = "peak_vram_mb" in t_cols
             has_tot = "vram_total_mb" in t_cols
             has_gpu_u = "gpu_util_pct" in t_cols
-            sel_peak = "COALESCE(peak_vram_mb, vram_used_mb, 0)" if has_peak else "COALESCE(vram_used_mb, 0)"
+            sel_peak = f"COALESCE(peak_vram_mb, {used_col}, 0)" if has_peak else f"COALESCE({used_col}, 0)"
             sel_tot = "COALESCE(vram_total_mb, 0)" if has_tot else "0"
             sel_gu = "COALESCE(gpu_util_pct, -1)" if has_gpu_u else "-1"
 
             s_rows = conn.execute(
                 f"""
-                SELECT {ts_col}, cycle, COALESCE({gpu_col}, 'gpu'),
-                       COALESCE(vram_used_mb, 0), {sel_tot}, {sel_peak}, {sel_gu}
+                SELECT {ts_col}, {cycle_col}, COALESCE({gpu_col}, 'gpu'),
+                       COALESCE({used_col}, 0), {sel_tot}, {sel_peak}, {sel_gu}
                 FROM {telem_table}
-                ORDER BY id DESC
+                ORDER BY {order_col} DESC
                 LIMIT ?
                 """,
                 (max(1, int(history_limit)),),
             ).fetchall()
             for ts_v, cyc, gname, used_v, tot_v, pk_v, gu_v in reversed(s_rows):
                 result["telemetry_samples"].append({
-                    "time_utc": _fmt_ts(ts_v),
+                    "time_utc": _fmt_ts(ts_v) if ts_v is not None else "n/a",
                     "cycle": int(cyc or 0),
                     "gpu": gname,
                     "vram_used_mb": int(used_v or 0),
