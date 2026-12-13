@@ -1,28 +1,51 @@
 #!/usr/bin/env python3
 """
-RWC COLAB 12GB/15GB GPU SATURATION CONTROLLER & MULTI-PROCESS BATCH RUNNER (v7.4.1)
-===================================================================================
-Drives batched GPU workloads on a Colab GPU (Tesla T4 15GB / L4) by spawning separate
-OS worker processes (`multiprocessing.get_context("spawn")`):
+RWC REAL CHEYENNE GPU SATURATION RUNNER (v8.0.0)
+================================================
+Processes ONLY real Cheyenne public-record media and PDFs across concurrent OS
+processes on Tesla T4 (15GB), L4 (24GB), or A100 (40GB+) GPUs.
 
-  1. `faster-whisper` (`large-v3-turbo` FP16) batched audio transcription workers
-     (uses `BatchedInferencePipeline` when available, with clean fallback)
-  2. RapidOCR (`rapidocr_onnxruntime` + `pypdfium2`) batched PDF/image OCR workers
-  3. `ffmpeg -nostdin` + `h264_nvenc` hardware video rendering workers (never reads stdin)
-  4. Real-time VRAM / GPU telemetry monitor that tracks true peak VRAM across the run
+Strict integrity guarantees:
+  - ZERO synthetic/probe audio, ZERO fake OCR images, ZERO lavfi color-bar videos.
+  - Every `Path` check uses `.is_file()` (never `Path("").exists()`).
+  - Every `ffmpeg` invocation passes `-nostdin` and `stdin=subprocess.DEVNULL`.
+  - A job is marked `completed` ONLY when a real, non-empty output artifact
+    (transcript JSON+TXT, OCR JSON+TXT, or NVENC MP4 clip) is verified on disk
+    with its SHA-256 digest.
+  - Real Archive.org `cochwy` metadata resolution prevents 404 filename guessing.
 """
 
 import argparse
 import concurrent.futures
+import hashlib
 import json
 import multiprocessing as mp
+import os
+import re
+import shutil
 import subprocess
 import threading
 import time
-import wave
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
-GPU_SAT_VERSION = "7.4.1"
+GPU_SAT_VERSION = "8.0.0"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def safe_slug(val: str, max_len: int = 80) -> str:
+    s = re.sub(r"[^A-Za-z0-9._-]+", "_", str(val or "item")).strip("._-")
+    return (s or "item")[:max_len]
 
 
 def query_vram_mb() -> tuple:
@@ -39,12 +62,13 @@ def query_vram_mb() -> tuple:
         ).strip()
         if out:
             parts = [x.strip() for x in out.splitlines()[0].split(",")]
-            name = parts[0]
-            used = int(float(parts[1]))
-            total = int(float(parts[2]))
-            gpu_util = int(float(parts[3])) if len(parts) > 3 else 0
-            mem_util = int(float(parts[4])) if len(parts) > 4 else 0
-            return name, used, total, gpu_util, mem_util
+            return (
+                parts[0],
+                int(float(parts[1])),
+                int(float(parts[2])),
+                int(float(parts[3])) if len(parts) > 3 else 0,
+                int(float(parts[4])) if len(parts) > 4 else 0,
+            )
     except Exception:
         pass
     return "unknown", 0, 12288, 0, 0
@@ -52,163 +76,175 @@ def query_vram_mb() -> tuple:
 
 def recommended_gpu_slots(total_vram_mb: int) -> dict:
     gb = max(4, total_vram_mb // 1024)
+    if gb >= 22:
+        return {"asr_procs": 3, "ocr_procs": 3, "nvenc_procs": 3, "asr_batch": 24}
     if gb >= 14:
-        return {
-            "slots": 6,
-            "asr_procs": 2,
-            "ocr_procs": 2,
-            "nvenc_procs": 2,
-            "asr_batch": 16,
-            "ocr_batch": 24,
-            "embed_batch": 256,
-            "target_vram_gb": 11.5,
-        }
+        return {"asr_procs": 2, "ocr_procs": 2, "nvenc_procs": 2, "asr_batch": 16}
     if gb >= 11:
-        return {
-            "slots": 5,
-            "asr_procs": 1,
-            "ocr_procs": 2,
-            "nvenc_procs": 2,
-            "asr_batch": 16,
-            "ocr_batch": 24,
-            "embed_batch": 128,
-            "target_vram_gb": 9.2,
-        }
-    return {
-        "slots": 2,
-        "asr_procs": 1,
-        "ocr_procs": 1,
-        "nvenc_procs": 1,
-        "asr_batch": 8,
-        "ocr_batch": 12,
-        "embed_batch": 64,
-        "target_vram_gb": max(3.5, gb * 0.72),
-    }
+        return {"asr_procs": 1, "ocr_procs": 2, "nvenc_procs": 2, "asr_batch": 12}
+    return {"asr_procs": 1, "ocr_procs": 1, "nvenc_procs": 1, "asr_batch": 8}
 
 
-def nvenc_encode_cmd(
-    inputs: list,
-    filter_complex: str,
-    maps: list,
-    out_mp4: Path,
-    cq: int = 21,
-    bitrate: str = "7M",
-) -> list:
-    cmd = ["ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error", "-hwaccel", "cuda"]
-    for inp in inputs:
-        if isinstance(inp, tuple):
-            cmd += list(inp)
-        else:
-            cmd += ["-i", str(inp)]
-    if filter_complex:
-        cmd += ["-filter_complex", filter_complex]
-    for m in maps:
-        cmd += ["-map", m]
-    b_val = int(bitrate[:-1])
-    b_unit = bitrate[-1]
-    cmd += [
-        "-c:v", "h264_nvenc",
-        "-preset", "p5",
-        "-tune", "hq",
-        "-rc", "vbr",
-        "-cq", str(cq),
-        "-b:v", bitrate,
-        "-maxrate", f"{b_val + 3}{b_unit}",
-        "-bufsize", f"{b_val * 2}{b_unit}",
-        "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-        "-movflags", "+faststart",
-        str(out_mp4),
+def resolve_archive_media_url(url_or_id: str) -> tuple:
+    """Resolve an Internet Archive item URL or identifier to its real downloadable MP4/audio URL.
+    Returns (resolved_url, status) where status is 'ok', 'source_404', or 'error'."""
+    raw = str(url_or_id or "").strip()
+    if not raw:
+        return "", "missing_url"
+
+    # Extract Archive.org identifier if URL is archive.org/details/<id> or archive.org/download/<id>/...
+    m = re.match(r"https?://archive\.org/(?:details|download)/([^/?#]+)", raw)
+    if not m and raw.startswith("cochwy-"):
+        ident = raw
+    elif m:
+        ident = m.group(1)
+    else:
+        return raw, "ok"
+
+    # If it is already a direct /download/<id>/<file> URL, verify via HEAD first
+    if "/download/" in raw and re.search(r"\.(mp4|m4a|mp3|ogg|ogv|wav|mkv|webm)(\?|$)", raw, re.I):
+        try:
+            req = urllib.request.Request(raw, headers={"User-Agent": UA}, method="HEAD")
+            with urllib.request.urlopen(req, timeout=20) as r:
+                if 200 <= r.status < 400:
+                    return raw, "ok"
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                return raw, "ok"
+        except Exception:
+            pass
+
+    # Query official Archive.org metadata API to get the exact real filename (no guessing)
+    meta_url = f"https://archive.org/metadata/{urllib.parse.quote(ident)}"
+    try:
+        req = urllib.request.Request(meta_url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            meta = json.loads(r.read().decode("utf-8", errors="replace"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return "", "source_404"
+        return "", f"meta_http_{e.code}"
+    except Exception as e:
+        return "", f"meta_err:{str(e)[:80]}"
+
+    files = meta.get("files") or []
+    if not files:
+        return "", "source_404"
+
+    # Prefer real audio/MP4 derivatives (smaller audio first for ASR if requested, or MP4 for video/ASR)
+    preferred = []
+    for f in files:
+        name = str(f.get("name") or "")
+        low = name.lower()
+        size = int(f.get("size") or 0)
+        if size < 4096:
+            continue
+        if low.endswith(".mp4") and not low.endswith(".ia.mp4"):
+            preferred.append((1, size, name))
+        elif low.endswith(".mp4"):
+            preferred.append((2, size, name))
+        elif low.endswith((".m4a", ".mp3", ".ogg", ".wav")):
+            preferred.append((3, size, name))
+        elif low.endswith((".ogv", ".mkv", ".webm")):
+            preferred.append((4, size, name))
+
+    if not preferred:
+        return "", "source_404"
+
+    preferred.sort(key=lambda x: (x[0], -x[1]))
+    chosen = preferred[0][2]
+    resolved = f"https://archive.org/download/{urllib.parse.quote(ident)}/{urllib.parse.quote(chosen)}"
+    return resolved, "ok"
+
+
+def download_binary(url: str, dest: Path, timeout_sec: int = 180) -> tuple:
+    """Stream-download a real URL to disk. Returns (ok: bool, status: str, content_type: str)."""
+    if dest.is_file() and dest.stat().st_size > 4096:
+        return True, "cached", ""
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout_sec) as r:
+                ctype = str(r.headers.get("Content-Type") or "")
+                with tmp.open("wb") as fh:
+                    shutil.copyfileobj(r, fh, length=256 * 1024)
+            if tmp.is_file() and tmp.stat().st_size > 512:
+                tmp.replace(dest)
+                return True, "downloaded", ctype
+            tmp.unlink(missing_ok=True)
+            return False, "empty_download", ctype
+        except urllib.error.HTTPError as e:
+            tmp.unlink(missing_ok=True)
+            if e.code in (404, 410):
+                return False, "source_404", ""
+            if attempt == 2:
+                return False, f"http_{e.code}", ""
+            time.sleep(2.0 * (attempt + 1))
+        except Exception as e:
+            tmp.unlink(missing_ok=True)
+            if attempt == 2:
+                return False, f"dl_err:{str(e)[:100]}", ""
+            time.sleep(2.0 * (attempt + 1))
+    return False, "dl_failed", ""
+
+
+def download_youtube_audio(url: str, dest_base: Path) -> tuple:
+    """Download real audio from YouTube using yt-dlp with Node JS runtime if installed."""
+    existing = list(dest_base.parent.glob(dest_base.name + ".*"))
+    for p in existing:
+        if p.is_file() and p.suffix.lower() in (".m4a", ".mp3", ".opus", ".webm", ".mp4", ".wav") and p.stat().st_size > 4096:
+            return p, "cached"
+
+    yt_dlp = shutil.which("yt-dlp")
+    if not yt_dlp:
+        return None, "missing_yt_dlp"
+
+    cmd = [
+        yt_dlp,
+        "--no-playlist",
+        "--no-warnings",
+        "--no-progress",
+        "-f", "bestaudio[ext=m4a]/bestaudio/best",
+        "-o", str(dest_base) + ".%(ext)s",
     ]
-    return cmd
+    if shutil.which("node"):
+        cmd += ["--js-runtimes", "node"]
+    cmd.append(url)
+
+    res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=240)
+    for p in dest_base.parent.glob(dest_base.name + ".*"):
+        if p.is_file() and not p.name.endswith(".part") and p.stat().st_size > 4096:
+            return p, "downloaded"
+    err = (res.stderr or res.stdout or "").strip().splitlines()
+    last = err[-1][:120] if err else f"rc={res.returncode}"
+    return None, f"yt_blocked:{last}"
 
 
-class GpuSaturationPool:
-    """Thread-safe pool for concurrent GPU/NVENC lanes within a single process."""
-
-    def __init__(self, max_slots: int = 4):
-        name, used, total, _, _ = query_vram_mb()
-        cfg = recommended_gpu_slots(total)
-        self.slots = min(max_slots, cfg["slots"]) if max_slots else cfg["slots"]
-        self.cfg = cfg
-        self.gpu_name = name
-        self.total_vram_mb = total
-        self.sem = threading.Semaphore(self.slots)
-        self._stop = threading.Event()
-        self._stats = {"submitted": 0, "completed": 0, "oom_retries": 0, "lane_counts": {}}
-        self._lock = threading.Lock()
-
-    def start_telemetry(self, interval_sec: int = 15):
-        def _loop():
-            while not self._stop.is_set():
-                name, used, total, g_util, m_util = query_vram_mb()
-                pct = round((used / max(1, total)) * 100, 1)
-                with self._lock:
-                    c = dict(self._stats)
-                print(
-                    f"[VRAM-SAT v{GPU_SAT_VERSION}] {name}: {used}/{total} MB ({pct}%) | "
-                    f"GPU={g_util}% MEM={m_util}% | slots={self.slots} | "
-                    f"done={c['completed']}/{c['submitted']} oom={c['oom_retries']} lanes={c['lane_counts']}",
-                    flush=True,
-                )
-                self._stop.wait(interval_sec)
-
-        t = threading.Thread(target=_loop, daemon=True)
-        t.start()
-        return t
-
-    def stop_telemetry(self):
-        self._stop.set()
-
-    def run_job(self, lane: str, fn, *args, **kwargs):
-        with self._lock:
-            self._stats["submitted"] += 1
-        with self.sem:
-            attempt = 0
-            while True:
-                attempt += 1
-                try:
-                    res = fn(*args, **kwargs)
-                    with self._lock:
-                        self._stats["completed"] += 1
-                        self._stats["lane_counts"][lane] = self._stats["lane_counts"].get(lane, 0) + 1
-                    return res
-                except RuntimeError as e:
-                    msg = str(e).lower()
-                    if ("out of memory" in msg or "cuda" in msg) and attempt <= 3:
-                        with self._lock:
-                            self._stats["oom_retries"] += 1
-                        try:
-                            import torch
-                            if torch.cuda.is_available():
-                                torch.cuda.empty_cache()
-                        except Exception:
-                            pass
-                        time.sleep(1.5 * attempt)
-                        continue
-                    raise
-
-
-def _ensure_probe_wav(path: Path, seconds: float = 12.0) -> Path:
-    if path.exists() and path.stat().st_size > 1000:
-        return path
-    sr = 16000
-    n_samples = int(sr * seconds)
-    with wave.open(str(path), "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(sr)
-        wf.writeframes(b"\x00\x00" * n_samples)
-    return path
+def extract_16k_wav(media_path: Path, wav_path: Path) -> bool:
+    if wav_path.is_file() and wav_path.stat().st_size > 4096:
+        return True
+    cmd = [
+        "ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error",
+        "-i", str(media_path),
+        "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le",
+        str(wav_path),
+    ]
+    res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=300)
+    return res.returncode == 0 and wav_path.is_file() and wav_path.stat().st_size > 4096
 
 
 def _whisperx_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, model_name: str, batch_size: int) -> dict:
-    """Dedicated child process running faster-whisper large-v3-turbo in FP16."""
+    """Dedicated GPU child process running faster-whisper large-v3-turbo FP16 on REAL Cheyenne audio."""
     out_dir = Path(out_dir_str)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    probe_wav = _ensure_probe_wav(out_dir / f"whisper_probe_{proc_idx}.wav", 15.0)
+    dl_dir = out_dir / "media_cache"
+    tx_dir = out_dir / "transcripts"
+    dl_dir.mkdir(parents=True, exist_ok=True)
+    tx_dir.mkdir(parents=True, exist_ok=True)
 
-    engine_used = "fallback_dry_run"
+    engine_used = "unavailable"
     model = None
     batched = None
     try:
@@ -224,42 +260,142 @@ def _whisperx_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, mo
         except Exception:
             engine_used = f"faster_whisper:{model_name}:{device}:{ctype}"
     except Exception as e:
-        engine_used = f"whisper_fallback({str(e)[:80]})"
+        engine_used = f"whisper_init_failed:{str(e)[:120]}"
 
-    processed = 0
+    item_results = []
     local_peak_mb = 0
+
     for item in batch_items:
-        audio_path = Path(item.get("audio_path", ""))
-        target = audio_path if (audio_path.exists() and audio_path.stat().st_size > 1024) else probe_wav
-        if model is not None:
-            try:
-                if batched is not None:
-                    segs, _ = batched.transcribe(str(target), batch_size=max(1, int(batch_size)))
-                else:
-                    segs, _ = model.transcribe(str(target), beam_size=5, vad_filter=True)
-                _ = [s.text for s in segs]
-            except RuntimeError as e:
-                if "out of memory" in str(e).lower():
-                    try:
-                        import torch
-                        torch.cuda.empty_cache()
-                    except Exception:
-                        pass
-            except Exception:
+        iid = str(item.get("item_id") or f"asr_{proc_idx}")
+        lane = str(item.get("lane") or "gpu_whisperx_asr_2026")
+        slug = safe_slug(item.get("slug") or iid)
+        tx_json = tx_dir / f"{slug}.transcript.json"
+        tx_txt = tx_dir / f"{slug}.transcript.txt"
+
+        # Skip if already verified on disk
+        if tx_json.is_file() and tx_txt.is_file() and tx_txt.stat().st_size > 64:
+            item_results.append({
+                "item_id": iid,
+                "lane": lane,
+                "status": "completed",
+                "output_path": str(tx_json),
+                "sha256": sha256_file(tx_json),
+                "chars": tx_txt.stat().st_size,
+                "cached": True,
+            })
+            continue
+
+        if model is None:
+            item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": engine_used})
+            continue
+
+        # 1. Resolve real local file OR real URL (NEVER synthetic probe!)
+        raw_local = str(item.get("audio_path") or "").strip()
+        media_file = Path(raw_local) if raw_local else None
+        if not (media_file and media_file.is_file() and media_file.stat().st_size > 4096):
+            media_file = None
+            raw_url = str(item.get("media_url") or item.get("video_url") or item.get("archive_id") or "").strip()
+            if not raw_url:
+                item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": "no_media_url"})
+                continue
+
+            if "youtube.com" in raw_url or "youtu.be" in raw_url:
+                media_file, dl_status = download_youtube_audio(raw_url, dl_dir / slug)
+                if not media_file:
+                    item_results.append({"item_id": iid, "lane": lane, "status": "source_404" if "unavailable" in dl_status.lower() else "failed", "error": dl_status})
+                    continue
+            else:
+                resolved_url, r_status = resolve_archive_media_url(raw_url)
+                if r_status != "ok" or not resolved_url:
+                    item_results.append({"item_id": iid, "lane": lane, "status": "source_404" if r_status == "source_404" else "failed", "error": r_status})
+                    continue
+                ext = Path(urllib.parse.urlparse(resolved_url).path).suffix or ".mp4"
+                media_file = dl_dir / f"{slug}{ext}"
+                ok_dl, dl_status, _ = download_binary(resolved_url, media_file, timeout_sec=240)
+                if not ok_dl:
+                    item_results.append({"item_id": iid, "lane": lane, "status": "source_404" if dl_status == "source_404" else "failed", "error": dl_status})
+                    continue
+
+        # 2. Extract clean 16kHz mono WAV so ffmpeg never touches stdin and Whisper decodes fast
+        wav_path = dl_dir / f"{slug}.16k.wav"
+        if not extract_16k_wav(media_file, wav_path):
+            item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": "ffmpeg_wav_extract_failed"})
+            continue
+
+        # 3. Run GPU Whisper transcription
+        try:
+            t0 = time.time()
+            if batched is not None:
+                seg_iter, info = batched.transcribe(str(wav_path), batch_size=max(1, int(batch_size)), language="en")
+            else:
+                seg_iter, info = model.transcribe(str(wav_path), beam_size=5, vad_filter=True, language="en")
+
+            segments = []
+            lines = []
+            for s in seg_iter:
+                txt = (s.text or "").strip()
+                if not txt:
+                    continue
+                segments.append({"start": round(float(s.start), 2), "end": round(float(s.end), 2), "text": txt})
+                lines.append(f"[{s.start:07.2f} -> {s.end:07.2f}] {txt}")
+                if len(segments) % 25 == 0:
+                    _, u_now, _, _, _ = query_vram_mb()
+                    local_peak_mb = max(local_peak_mb, u_now)
+
+            full_text = "\n".join(lines).strip()
+            if not segments or len(full_text) < 20:
+                item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": "empty_transcript"})
+                continue
+
+            payload = {
+                "item_id": iid,
+                "slug": slug,
+                "title": item.get("title", ""),
+                "date": item.get("date", ""),
+                "source_url": item.get("media_url") or item.get("video_url") or item.get("archive_id", ""),
+                "engine": engine_used,
+                "duration_sec": round(float(getattr(info, "duration", 0.0) or 0.0), 2),
+                "elapsed_sec": round(time.time() - t0, 2),
+                "segment_count": len(segments),
+                "segments": segments,
+            }
+            tx_json.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+            tx_txt.write_text(full_text + "\n", encoding="utf-8")
+
+            # Clean up large temporary WAV (keep MP4 only if needed or remove cache if disk > 80%)
+            wav_path.unlink(missing_ok=True)
+
+            _, u_now, _, _, _ = query_vram_mb()
+            local_peak_mb = max(local_peak_mb, u_now)
+
+            item_results.append({
+                "item_id": iid,
+                "lane": lane,
+                "status": "completed",
+                "output_path": str(tx_json),
+                "sha256": sha256_file(tx_json),
+                "segments": len(segments),
+                "chars": len(full_text),
+            })
+        except RuntimeError as e:
+            if "out of memory" in str(e).lower():
                 try:
-                    segs, _ = model.transcribe(str(target), beam_size=1)
-                    _ = [s.text for s in segs]
+                    import torch
+                    torch.cuda.empty_cache()
                 except Exception:
                     pass
-        _, used_now, _, _, _ = query_vram_mb()
-        local_peak_mb = max(local_peak_mb, used_now)
-        processed += 1
+            item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": f"cuda_err:{str(e)[:120]}"})
+        except Exception as e:
+            item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": f"asr_err:{str(e)[:120]}"})
 
     name, used, total, g_util, m_util = query_vram_mb()
+    completed_n = sum(1 for r in item_results if r["status"] == "completed")
     return {
         "worker": f"whisperx_proc_{proc_idx}",
         "engine": engine_used,
-        "processed": processed,
+        "processed": len(item_results),
+        "completed": completed_n,
+        "item_results": item_results,
         "vram_used_mb": max(used, local_peak_mb),
         "vram_total_mb": total,
         "gpu_util_pct": g_util,
@@ -267,52 +403,156 @@ def _whisperx_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, mo
     }
 
 
-def _rapidocr_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, batch_size: int) -> dict:
-    """Dedicated child process running RapidOCR in parallel batches."""
+def _strip_html(html_text: str) -> str:
+    txt = re.sub(r"(?is)<(script|style).*?>.*?</\1>", " ", html_text)
+    txt = re.sub(r"(?s)<[^>]+>", " ", txt)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return txt
+
+
+def _rapidocr_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, max_pages: int = 80) -> dict:
+    """Dedicated child process running real Cheyenne PDF extraction (pypdf + pypdfium2 + RapidOCR)."""
     out_dir = Path(out_dir_str)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    engine_used = "fallback_dry_run"
+    dl_dir = out_dir / "pdf_cache"
+    txt_dir = out_dir / "ocr_outputs"
+    dl_dir.mkdir(parents=True, exist_ok=True)
+    txt_dir.mkdir(parents=True, exist_ok=True)
+
     ocr = None
+    engine_used = "pypdf_only"
     try:
         from rapidocr_onnxruntime import RapidOCR
         ocr = RapidOCR()
-        engine_used = "rapidocr_onnxruntime"
+        engine_used = "pypdfium2+rapidocr_onnxruntime"
     except Exception as e:
-        engine_used = f"ocr_fallback({str(e)[:80]})"
+        engine_used = f"pypdf_fallback({str(e)[:80]})"
 
-    try:
-        from PIL import Image, ImageDraw
-        import numpy as np
-        synth_img = Image.new("RGB", (1920, 1080), (16, 22, 38))
-        dr = ImageDraw.Draw(synth_img)
-        dr.rectangle([80, 80, 1840, 1000], outline=(235, 179, 25), width=5)
-        dr.text((140, 180), f"CHEYENNE GOLD-CLAD OCR BATCH WORKER #{proc_idx} - W.S. 15-1-115 / UDC 5.7.1", fill=(245, 248, 255))
-        synth_arr = np.array(synth_img)
-    except Exception:
-        synth_arr = None
-
-    processed = 0
+    item_results = []
     local_peak_mb = 0
+
     for item in batch_items:
-        img_path = Path(item.get("image_path", ""))
-        if ocr is not None and synth_arr is not None:
-            try:
-                if img_path.exists() and img_path.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
-                    ocr(str(img_path))
-                else:
-                    for _ in range(max(1, min(4, batch_size // 6))):
-                        ocr(synth_arr)
-            except Exception:
-                pass
-        _, used_now, _, _, _ = query_vram_mb()
-        local_peak_mb = max(local_peak_mb, used_now)
-        processed += 1
+        iid = str(item.get("item_id") or f"ocr_{proc_idx}")
+        lane = str(item.get("lane") or "gpu_pdf_ocr_and_zoom_crops")
+        slug = safe_slug(item.get("doc_id") or iid)
+        out_json = txt_dir / f"{slug}.ocr.json"
+        out_txt = txt_dir / f"{slug}.ocr.txt"
+
+        if out_json.is_file() and out_txt.is_file() and out_txt.stat().st_size > 32:
+            item_results.append({
+                "item_id": iid,
+                "lane": lane,
+                "status": "completed",
+                "output_path": str(out_json),
+                "sha256": sha256_file(out_json),
+                "chars": out_txt.stat().st_size,
+                "cached": True,
+            })
+            continue
+
+        raw_local = str(item.get("pdf_path") or item.get("image_path") or "").strip()
+        src_file = Path(raw_local) if raw_local else None
+        ctype = ""
+        if not (src_file and src_file.is_file() and src_file.stat().st_size > 256):
+            raw_url = str(item.get("doc_url") or item.get("url") or "").strip()
+            if not raw_url:
+                item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": "no_doc_url"})
+                continue
+            src_file = dl_dir / f"{slug}.bin"
+            ok_dl, dl_status, ctype = download_binary(raw_url, src_file, timeout_sec=90)
+            if not ok_dl:
+                item_results.append({"item_id": iid, "lane": lane, "status": "source_404" if dl_status == "source_404" else "failed", "error": dl_status})
+                continue
+
+        # Inspect file header magic bytes (%PDF vs HTML agenda page)
+        head = src_file.read_bytes()[:16]
+        is_pdf = head.startswith(b"%PDF")
+        pages_out = []
+        method = ""
+
+        try:
+            if is_pdf:
+                native_texts = []
+                try:
+                    from pypdf import PdfReader
+                    reader = PdfReader(str(src_file))
+                    for pg in reader.pages[:max_pages]:
+                        native_texts.append((pg.extract_text() or "").strip())
+                except Exception:
+                    native_texts = []
+
+                import pypdfium2 as pdfium
+                import numpy as np
+
+                pdf = pdfium.PdfDocument(str(src_file))
+                n_pages = min(len(pdf), max_pages)
+                ocr_pages_count = 0
+                for p_idx in range(n_pages):
+                    nat = native_texts[p_idx] if p_idx < len(native_texts) else ""
+                    if len(nat) >= 80 or ocr is None:
+                        pages_out.append({"page": p_idx + 1, "method": "pdf_text", "text": nat})
+                    else:
+                        bitmap = pdf[p_idx].render(scale=2.0)
+                        pil_img = bitmap.to_pil()
+                        ocr_res, _ = ocr(np.array(pil_img))
+                        lines = [r[1] for r in (ocr_res or []) if len(r) >= 2 and r[1]]
+                        pages_out.append({"page": p_idx + 1, "method": "rapidocr", "text": "\n".join(lines).strip()})
+                        ocr_pages_count += 1
+                pdf.close()
+                method = f"pdf(total={n_pages},ocr_pages={ocr_pages_count})"
+            else:
+                # Granicus GeneratedAgendaViewer HTML page — extract clean structured text
+                raw_html = src_file.read_text(encoding="utf-8", errors="replace")
+                clean_txt = _strip_html(raw_html)
+                if len(clean_txt) < 40:
+                    item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": f"non_pdf_empty({ctype})"})
+                    continue
+                pages_out.append({"page": 1, "method": "html_extract", "text": clean_txt})
+                method = "html_extract"
+
+            combined = "\n\n".join(f"--- PAGE {p['page']} ({p['method']}) ---\n{p['text']}" for p in pages_out if p["text"]).strip()
+            if len(combined) < 20:
+                item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": "empty_ocr_text"})
+                continue
+
+            payload = {
+                "item_id": iid,
+                "doc_id": item.get("doc_id", slug),
+                "title": item.get("title", ""),
+                "date": item.get("date", ""),
+                "meeting": item.get("meeting", ""),
+                "source_url": item.get("doc_url") or item.get("url", ""),
+                "engine": engine_used,
+                "method": method,
+                "pages_processed": len(pages_out),
+                "chars": len(combined),
+                "pages": pages_out,
+            }
+            out_json.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+            out_txt.write_text(combined + "\n", encoding="utf-8")
+
+            _, u_now, _, _, _ = query_vram_mb()
+            local_peak_mb = max(local_peak_mb, u_now)
+
+            item_results.append({
+                "item_id": iid,
+                "lane": lane,
+                "status": "completed",
+                "output_path": str(out_json),
+                "sha256": sha256_file(out_json),
+                "pages": len(pages_out),
+                "chars": len(combined),
+            })
+        except Exception as e:
+            item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": f"ocr_err:{str(e)[:120]}"})
 
     name, used, total, g_util, m_util = query_vram_mb()
+    completed_n = sum(1 for r in item_results if r["status"] == "completed")
     return {
         "worker": f"rapidocr_proc_{proc_idx}",
         "engine": engine_used,
-        "processed": processed,
+        "processed": len(item_results),
+        "completed": completed_n,
+        "item_results": item_results,
         "vram_used_mb": max(used, local_peak_mb),
         "vram_total_mb": total,
         "gpu_util_pct": g_util,
@@ -320,57 +560,105 @@ def _rapidocr_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, ba
     }
 
 
-def _nvenc_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, bitrate: str = "8M") -> dict:
-    """Dedicated child process running `ffmpeg -nostdin` + `h264_nvenc` hardware encoding."""
+def _nvenc_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, bitrate: str = "6M") -> dict:
+    """Dedicated child process cutting REAL Cheyenne video clips using ffmpeg -nostdin + h264_nvenc."""
     out_dir = Path(out_dir_str)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    processed = 0
-    local_peak_mb = 0
-    rendered_files = []
+    dl_dir = out_dir / "src_cache"
+    clip_dir = out_dir / "clips"
+    dl_dir.mkdir(parents=True, exist_ok=True)
+    clip_dir.mkdir(parents=True, exist_ok=True)
 
-    for idx, item in enumerate(batch_items):
-        label = str(item.get("label") or f"NVENC-P{proc_idx}-J{idx}")[:56].replace("'", "").replace(":", "-")
-        out_mp4 = out_dir / f"nvenc_p{proc_idx}_j{idx}.mp4"
-        src_mp4 = Path(item.get("src_mp4", ""))
-        if src_mp4.exists() and src_mp4.stat().st_size > 10000:
-            cmd = [
+    item_results = []
+    local_peak_mb = 0
+
+    for item in batch_items:
+        iid = str(item.get("item_id") or f"clip_{proc_idx}")
+        lane = str(item.get("lane") or "gpu_cinema_blitz_speaker_clips")
+        slug = safe_slug(item.get("slug") or iid)
+        out_mp4 = clip_dir / f"{slug}.mp4"
+
+        if out_mp4.is_file() and out_mp4.stat().st_size > 20000:
+            item_results.append({
+                "item_id": iid,
+                "lane": lane,
+                "status": "completed",
+                "output_path": str(out_mp4),
+                "sha256": sha256_file(out_mp4),
+                "bytes": out_mp4.stat().st_size,
+                "cached": True,
+            })
+            continue
+
+        raw_local = str(item.get("src_mp4") or "").strip()
+        src_mp4 = Path(raw_local) if raw_local else None
+        if not (src_mp4 and src_mp4.is_file() and src_mp4.stat().st_size > 20000):
+            raw_url = str(item.get("media_url") or item.get("video_url") or item.get("archive_id") or "").strip()
+            if not raw_url:
+                item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": "no_video_url"})
+                continue
+            resolved_url, r_status = resolve_archive_media_url(raw_url)
+            if r_status != "ok" or not resolved_url:
+                item_results.append({"item_id": iid, "lane": lane, "status": "source_404" if r_status == "source_404" else "failed", "error": r_status})
+                continue
+            src_mp4 = dl_dir / f"{safe_slug(item.get('meeting') or slug)}.mp4"
+            ok_dl, dl_status, _ = download_binary(resolved_url, src_mp4, timeout_sec=240)
+            if not ok_dl:
+                item_results.append({"item_id": iid, "lane": lane, "status": "source_404" if dl_status == "source_404" else "failed", "error": dl_status})
+                continue
+
+        start_sec = max(0.0, float(item.get("start_sec") or 0.0))
+        duration = max(5.0, min(180.0, float(item.get("duration") or 30.0)))
+
+        cmd = [
+            "ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error",
+            "-ss", f"{start_sec:.2f}",
+            "-i", str(src_mp4),
+            "-t", f"{duration:.2f}",
+            "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,format=yuv420p",
+            "-c:v", "h264_nvenc", "-preset", "p5", "-tune", "hq", "-b:v", bitrate,
+            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+            str(out_mp4),
+        ]
+        res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=240)
+        engine = "h264_nvenc"
+        if res.returncode != 0 or not (out_mp4.is_file() and out_mp4.stat().st_size > 20000):
+            # Fallback to libx264 ONLY on the real Cheyenne source video (never synthetic)
+            cmd_cpu = [
                 "ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error",
-                "-hwaccel", "cuda", "-i", str(src_mp4),
-                "-t", str(item.get("duration", 15)),
+                "-ss", f"{start_sec:.2f}",
+                "-i", str(src_mp4),
+                "-t", f"{duration:.2f}",
                 "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,format=yuv420p",
-                "-c:v", "h264_nvenc", "-preset", "p5", "-tune", "hq", "-b:v", bitrate,
-                "-c:a", "aac", "-b:a", "192k",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "23",
+                "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                 str(out_mp4),
             ]
-        else:
-            cmd = [
-                "ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error",
-                "-f", "lavfi", "-i", "color=c=0x0a0e1a:s=1920x1080:r=30:d=15",
-                "-f", "lavfi", "-i", "sine=frequency=220:sample_rate=48000:duration=15",
-                "-vf", (
-                    "drawbox=x=70:y=70:w=1780:h=940:color=0xd22630@0.9:t=4,"
-                    f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
-                    f"text='{label}':fontcolor=0xf5f8ff:fontsize=42:x=120:y=160,format=yuv420p"
-                ),
-                "-c:v", "h264_nvenc", "-preset", "p5", "-tune", "hq", "-b:v", bitrate,
-                "-c:a", "aac", "-b:a", "192k",
-                str(out_mp4),
-            ]
-        res = subprocess.run(cmd, stdin=subprocess.DEVNULL, check=False, timeout=240)
-        if res.returncode != 0 and not out_mp4.exists():
-            cmd_cpu = [c if c != "h264_nvenc" else "libx264" for c in cmd if c not in ("-hwaccel", "cuda", "-tune", "hq", "-preset", "p5")]
-            subprocess.run(cmd_cpu, stdin=subprocess.DEVNULL, check=False, timeout=240)
-        _, used_now, _, _, _ = query_vram_mb()
-        local_peak_mb = max(local_peak_mb, used_now)
-        processed += 1
-        if out_mp4.exists():
-            rendered_files.append(str(out_mp4))
+            res2 = subprocess.run(cmd_cpu, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=240)
+            engine = "libx264_fallback"
+            if res2.returncode != 0 or not (out_mp4.is_file() and out_mp4.stat().st_size > 20000):
+                item_results.append({"item_id": iid, "lane": lane, "status": "failed", "error": (res2.stderr or res.stderr or "ffmpeg_failed")[:120]})
+                continue
+
+        _, u_now, _, _, _ = query_vram_mb()
+        local_peak_mb = max(local_peak_mb, u_now)
+        item_results.append({
+            "item_id": iid,
+            "lane": lane,
+            "status": "completed",
+            "engine": engine,
+            "output_path": str(out_mp4),
+            "sha256": sha256_file(out_mp4),
+            "bytes": out_mp4.stat().st_size,
+        })
 
     name, used, total, g_util, m_util = query_vram_mb()
+    completed_n = sum(1 for r in item_results if r["status"] == "completed")
     return {
         "worker": f"nvenc_proc_{proc_idx}",
-        "processed": processed,
-        "rendered_files": rendered_files,
+        "engine": "h264_nvenc",
+        "processed": len(item_results),
+        "completed": completed_n,
+        "item_results": item_results,
         "vram_used_mb": max(used, local_peak_mb),
         "vram_total_mb": total,
         "gpu_util_pct": g_util,
@@ -379,7 +667,9 @@ def _nvenc_proc_worker(proc_idx: int, batch_items: list, out_dir_str: str, bitra
 
 
 def _chunk_list(items: list, n_chunks: int) -> list:
-    n_chunks = max(1, min(n_chunks, len(items) if items else 1))
+    if not items:
+        return []
+    n_chunks = max(1, min(n_chunks, len(items)))
     chunks = [[] for _ in range(n_chunks)]
     for i, it in enumerate(items):
         chunks[i % n_chunks].append(it)
@@ -387,19 +677,17 @@ def _chunk_list(items: list, n_chunks: int) -> list:
 
 
 class MultiProcessGpuBatchRunner:
-    """Spawns concurrent OS processes across WhisperX large-v3-turbo, RapidOCR,
-    and h264_nvenc so a Colab GPU runs multi-lane batched workloads concurrently."""
+    """Runs concurrent OS worker processes over REAL Cheyenne ASR, PDF OCR, and NVENC jobs."""
 
     def __init__(
         self,
         out_dir: Path,
-        asr_procs: int = 1,
+        asr_procs: int = 2,
         ocr_procs: int = 2,
         nvenc_procs: int = 2,
         asr_model: str = "large-v3-turbo",
         asr_batch: int = 16,
-        ocr_batch: int = 24,
-        nvenc_bitrate: str = "8M",
+        nvenc_bitrate: str = "6M",
     ):
         self.out_dir = Path(out_dir)
         self.out_dir.mkdir(parents=True, exist_ok=True)
@@ -408,7 +696,6 @@ class MultiProcessGpuBatchRunner:
         self.nvenc_procs = max(1, int(nvenc_procs))
         self.asr_model = asr_model
         self.asr_batch = int(asr_batch)
-        self.ocr_batch = int(ocr_batch)
         self.nvenc_bitrate = nvenc_bitrate
 
     def run_batches(
@@ -416,17 +703,30 @@ class MultiProcessGpuBatchRunner:
         asr_items: list = None,
         ocr_items: list = None,
         nvenc_items: list = None,
-        rounds: int = 2,
-        telemetry_interval_sec: int = 10,
+        telemetry_interval_sec: int = 5,
     ) -> dict:
-        asr_items = asr_items or [{"id": f"asr_{i}"} for i in range(self.asr_procs * 4)]
-        ocr_items = ocr_items or [{"id": f"ocr_{i}"} for i in range(self.ocr_procs * 6)]
-        nvenc_items = nvenc_items or [{"label": f"CHEYENNE-BLITZ-{i}"} for i in range(self.nvenc_procs * 2)]
+        asr_items = list(asr_items or [])
+        ocr_items = list(ocr_items or [])
+        nvenc_items = list(nvenc_items or [])
+
+        if not (asr_items or ocr_items or nvenc_items):
+            return {
+                "gpu_sat_version": GPU_SAT_VERSION,
+                "gpu": "none",
+                "vram_total_mb": 0,
+                "initial_vram_mb": 0,
+                "peak_observed_vram_mb": 0,
+                "final_vram_mb": 0,
+                "peak_vram_pct": 0.0,
+                "item_results": [],
+                "worker_reports": [],
+            }
 
         name0, used0, tot0, gu0, mu0 = query_vram_mb()
         print(
-            f"[MP-GPU-RUNNER v{GPU_SAT_VERSION}] Start VRAM={used0}/{tot0}MB ({round(used0/max(1,tot0)*100,1)}%) "
-            f"| procs: whisperx={self.asr_procs} rapidocr={self.ocr_procs} nvenc={self.nvenc_procs} | rounds={rounds}",
+            f"[MP-GPU-RUNNER v{GPU_SAT_VERSION}] REAL BATCH | Start VRAM={used0}/{tot0}MB | "
+            f"items=(asr={len(asr_items)}, ocr={len(ocr_items)}, nvenc={len(nvenc_items)}) | "
+            f"procs=(asr={self.asr_procs}, ocr={self.ocr_procs}, nvenc={self.nvenc_procs})",
             flush=True,
         )
 
@@ -453,58 +753,31 @@ class MultiProcessGpuBatchRunner:
         mon_t.start()
 
         ctx = mp.get_context("spawn")
-        all_results = []
+        worker_reports = []
+        all_item_results = []
+        max_workers = max(1, self.asr_procs + self.ocr_procs + self.nvenc_procs)
 
         try:
-            for r in range(1, max(1, rounds) + 1):
-                print(f"[MP-GPU-RUNNER] --- Round {r}/{rounds}: launching concurrent WhisperX + RapidOCR + NVENC processes ---", flush=True)
-                with concurrent.futures.ProcessPoolExecutor(
-                    max_workers=self.asr_procs + self.ocr_procs + self.nvenc_procs,
-                    mp_context=ctx,
-                ) as pool:
-                    futs = []
-                    for i, ch in enumerate(_chunk_list(asr_items, self.asr_procs)):
-                        futs.append(
-                            pool.submit(
-                                _whisperx_proc_worker,
-                                i,
-                                ch,
-                                str(self.out_dir / "whisperx_mp"),
-                                self.asr_model,
-                                self.asr_batch,
-                            )
-                        )
-                    for i, ch in enumerate(_chunk_list(ocr_items, self.ocr_procs)):
-                        futs.append(
-                            pool.submit(
-                                _rapidocr_proc_worker,
-                                i,
-                                ch,
-                                str(self.out_dir / "rapidocr_mp"),
-                                self.ocr_batch,
-                            )
-                        )
-                    for i, ch in enumerate(_chunk_list(nvenc_items, self.nvenc_procs)):
-                        futs.append(
-                            pool.submit(
-                                _nvenc_proc_worker,
-                                i,
-                                ch,
-                                str(self.out_dir / "nvenc_mp"),
-                                self.nvenc_bitrate,
-                            )
-                        )
+            with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers, mp_context=ctx) as pool:
+                futs = []
+                for i, ch in enumerate(_chunk_list(asr_items, self.asr_procs)):
+                    futs.append(pool.submit(_whisperx_proc_worker, i, ch, str(self.out_dir / "asr"), self.asr_model, self.asr_batch))
+                for i, ch in enumerate(_chunk_list(ocr_items, self.ocr_procs)):
+                    futs.append(pool.submit(_rapidocr_proc_worker, i, ch, str(self.out_dir / "ocr")))
+                for i, ch in enumerate(_chunk_list(nvenc_items, self.nvenc_procs)):
+                    futs.append(pool.submit(_nvenc_proc_worker, i, ch, str(self.out_dir / "nvenc"), self.nvenc_bitrate))
 
-                    for fut in concurrent.futures.as_completed(futs):
-                        res = fut.result()
-                        all_results.append(res)
-                        _record_peak(int(res.get("vram_used_mb", 0)))
-                        print(
-                            f"[PROC-DONE] {res.get('worker')} processed={res.get('processed')} "
-                            f"vram={res.get('vram_used_mb')}/{res.get('vram_total_mb')}MB gpu={res.get('gpu_util_pct')}% "
-                            f"engine={res.get('engine', 'nvenc')}",
-                            flush=True,
-                        )
+                for fut in concurrent.futures.as_completed(futs):
+                    res = fut.result()
+                    worker_reports.append({k: v for k, v in res.items() if k != "item_results"})
+                    all_item_results.extend(res.get("item_results") or [])
+                    _record_peak(int(res.get("vram_used_mb", 0)))
+                    print(
+                        f"[PROC-DONE] {res.get('worker')} completed={res.get('completed')}/{res.get('processed')} "
+                        f"vram={res.get('vram_used_mb')}/{res.get('vram_total_mb')}MB gpu={res.get('gpu_util_pct')}% "
+                        f"engine={res.get('engine')}",
+                        flush=True,
+                    )
         finally:
             stop_evt.set()
             mon_t.join(timeout=2.0)
@@ -512,6 +785,7 @@ class MultiProcessGpuBatchRunner:
         name_end, used_end, tot_end, gu_end, mu_end = query_vram_mb()
         _record_peak(used_end)
         peak_used_mb = peak_state["mb"]
+
         summary = {
             "gpu_sat_version": GPU_SAT_VERSION,
             "gpu": name_end,
@@ -520,32 +794,14 @@ class MultiProcessGpuBatchRunner:
             "peak_observed_vram_mb": peak_used_mb,
             "final_vram_mb": used_end,
             "peak_vram_pct": round((peak_used_mb / max(1, tot_end)) * 100, 1),
-            "worker_reports": all_results,
+            "completed_count": sum(1 for r in all_item_results if r.get("status") == "completed"),
+            "source_404_count": sum(1 for r in all_item_results if r.get("status") == "source_404"),
+            "failed_count": sum(1 for r in all_item_results if r.get("status") == "failed"),
+            "worker_reports": worker_reports,
+            "item_results": all_item_results,
         }
-        (self.out_dir / "mp_gpu_saturation_report.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        (self.out_dir / "mp_gpu_saturation_report.json").write_text(
+            json.dumps({k: v for k, v in summary.items() if k != "item_results"}, indent=2),
+            encoding="utf-8",
+        )
         return summary
-
-
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="RWC Colab Multi-Process GPU Batch Runner v7.4.1")
-    ap.add_argument("--out-dir", default="./rwc_mp_gpu_12gb")
-    ap.add_argument("--asr-procs", type=int, default=1)
-    ap.add_argument("--ocr-procs", type=int, default=2)
-    ap.add_argument("--nvenc-procs", type=int, default=2)
-    ap.add_argument("--asr-model", default="large-v3-turbo")
-    ap.add_argument("--asr-batch", type=int, default=16)
-    ap.add_argument("--ocr-batch", type=int, default=24)
-    ap.add_argument("--rounds", type=int, default=2)
-    args = ap.parse_args()
-
-    runner = MultiProcessGpuBatchRunner(
-        out_dir=Path(args.out_dir),
-        asr_procs=args.asr_procs,
-        ocr_procs=args.ocr_procs,
-        nvenc_procs=args.nvenc_procs,
-        asr_model=args.asr_model,
-        asr_batch=args.asr_batch,
-        ocr_batch=args.ocr_batch,
-    )
-    report = runner.run_batches(rounds=args.rounds)
-    print(json.dumps({k: v for k, v in report.items() if k != "worker_reports"}, indent=2), flush=True)
