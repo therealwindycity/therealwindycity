@@ -1,0 +1,11 @@
+--- seq7 (2026-12-12T09:39:09Z)
++++ seq8 (2026-12-15T13:58:57Z)
+@@ -2316,6 +2316,8 @@
+ Agenda
+ (PDF, 344KB)
+ Video
++Presentation
++(PDF, 2MB)
+ Hanwha Energy Presentation
+ 09/25/26
+ Agenda
