@@ -104,8 +104,8 @@ var related_posts_js_options = {"post_heading":"h4"};
 <script async data-wp-strategy="async" id="broadstreet-analytics-js" src="//flux.broadstreet.ai/emit/6324.js?ver=1.0.0"></script>
 <script async data-cfasync='false' id="broadstreet-init-js" src="//cdn.broadstreetads.com/init-2.min.js?v=1.53.4&#038;ver=7.2"></script>
 <script async data-cfasync='false' id="broadstreet-init-js-after">
-window.broadstreetKeywords = ['not_home_page','not_landing_page','is_article_page','city','community','community','latest-news','general','local-2','news','cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight','post']
-window.broadstreetTargets = {"pagetype":["post","not_home_page"],"category":["city","community","community","latest-news","general","local-2","news","cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight","post"],"url":"cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight"};
+window.broadstreetKeywords = ['not_home_page','not_landing_page','is_article_page','city','community','community','general','latest-news','local-2','news','cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight','post']
+window.broadstreetTargets = {"pagetype":["post","not_home_page"],"category":["city","community","community","general","latest-news","local-2","news","cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight","post"],"url":"cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight"};
 
 window.broadstreet = window.broadstreet || { run: [] };window.broadstreet.run.push(function () {
 window.broadstreet.loadNetworkJS(6324, {});
@@ -363,10 +363,10 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 
 			<div class="header-widget above-header-widgets">
 			<div class="wrapper">
-				<section id="block-29" class="below-content widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit alignnone" style="text-align:inherit">		<div class='newspack_global_ad block_6b212083ee8f5 fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="82907" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias="cc_billboard_reveal"></broadstreet-zone></div>		</div>
-		</div></section><section id="block-31" class="below-content widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit alignnone" style="text-align:inherit">		<div class='newspack_global_ad block_6b212083efcc7 fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="190771" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+				<section id="block-29" class="below-content widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit alignnone" style="text-align:inherit">		<div class='newspack_global_ad block_6b21482b7b3e5 fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="82907" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias="cc_billboard_reveal"></broadstreet-zone></div>		</div>
+		</div></section><section id="block-31" class="below-content widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit alignnone" style="text-align:inherit">		<div class='newspack_global_ad block_6b21482b7c841 fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="190771" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		</div></section>			</div><!-- .wrapper -->
 		</div><!-- .above-header-widgets -->
 	
@@ -495,7 +495,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 			<span class="byline">
 				<span>by</span>
 				<span class="author vcard"><a class="url fn n" href="https://capcity.news/author/garrett/">Garrett Grochowski</a></span> 			</span><!-- .byline -->
-			<span class="posted-on"><time class="entry-date published" datetime="2026-12-14T14:16:56-07:00">14 hours ago</time><time class="updated" datetime="2026-12-14T18:38:51-07:00">December 14, 2026</time></span>				</div><!-- .meta-info -->
+			<span class="posted-on"><time class="entry-date published" datetime="2026-12-14T14:16:56-07:00">17 hours ago</time><time class="updated" datetime="2026-12-14T18:38:51-07:00">December 14, 2026</time></span>				</div><!-- .meta-info -->
 							<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon-text sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-facebook"><a rel="nofollow noopener noreferrer"
 				data-shared="sharing-facebook-181947"
 				class="share-facebook sd-button share-icon"
@@ -511,7 +511,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 				href="mailto:?subject=%5BShared%20Post%5D%20Cheyenne%20construction%20site%2C%20data%20center%20rule%20changes%20up%20for%20final%20city%20council%20vote%20tonight&#038;body=https%3A%2F%2Fcapcity.news%2Fcommunity%2Fcity%2F2026%2F12%2F14%2Fcheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight%2F&#038;share=email"
 				target="_blank"
 				aria-labelledby="sharing-email-181947"
-				data-email-share-error-title="Do you have email set up?" data-email-share-error-text="If you&#039;re having problems sharing via email, you might not have email set up for your browser. You may need to create a new email yourself." data-email-share-nonce="ccd0f8eb2b" data-email-share-track-url="https://capcity.news/community/city/2026/12/14/cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight/?share=email&amp;_newspack_share_token=f80bcd456bc08bc75ac9fce95ff5a38b">
+				data-email-share-error-title="Do you have email set up?" data-email-share-error-text="If you&#039;re having problems sharing via email, you might not have email set up for your browser. You may need to create a new email yourself." data-email-share-nonce="0ca7597054" data-email-share-track-url="https://capcity.news/community/city/2026/12/14/cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight/?share=email&amp;_newspack_share_token=f80bcd456bc08bc75ac9fce95ff5a38b">
 				<span id="sharing-email-181947" hidden>Email a link to a friend (Opens in new window)</span>
 				<span>Email</span>
 			</a></li><li class="share-print"><a rel="nofollow noopener noreferrer"
@@ -668,7 +668,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 				
 <aside id="secondary" class="widget-area">
 			<div class='newspack_global_ad sidebar_sidebar-1 sidebar_sidebar-1-before hook-before stick-to-top fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176796" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176796" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		<section id="jetpack-search-filters-4" class="widget jetpack-filters widget_search">			<div id="jetpack-search-filters-4-wrapper" class="jetpack-instant-search-wrapper">
 		<div class="jetpack-search-form">
 <form role="search" method="get" class="search-form" action="https://capcity.news/">
@@ -699,12 +699,12 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 							</div>
 							</li></ul>
 </div></p>
-</section><section id="block-24" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b212084111d4 fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176793" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
-		</div></section><section id="block-25" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b212084120da fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
-		</div></section><section id="block-26" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b21208412f26 fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+</section><section id="block-24" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b21482b93616 fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176793" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+		</div></section><section id="block-25" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b21482b94775 fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+		</div></section><section id="block-26" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b21482b9576c fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		</div></section><section id="block-20" class="widget widget_block">	<div
 		class="wp-block-newspack-blocks-homepage-articles is-style-borders wpnbha show-image image-alignleft ts-2 is-1 is-square is-style-borders"
 		style=""
@@ -714,6 +714,25 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 					<span>Latest News</span>
 				</h2>
 						
+	<article data-post-id="181923"
+		class="category-government category-general category-latest-news category-legislature-community category-legislature category-news category-state category-statewide category-wyofile category-wyoming-community-2 category-wyoming-news type-post post-has-image"
+				>
+							<figure class="post-thumbnail">
+								<a href="https://capcity.news/government/state/2026/12/15/official-describes-culture-shift-at-wyoming-boys-school-lawmakers-dont-ask-questions/" rel="bookmark" tabindex="-1" aria-hidden="true">
+												<img loading="lazy" decoding="async" width="800" height="800" src="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?resize=800%2C800&amp;ssl=1" class="attachment-newspack-article-block-square-medium size-newspack-article-block-square-medium wp-post-image" alt="Official describes ‘culture shift’ at Wyoming Boys’ School. Lawmakers don’t ask questions." data-hero-candidate="1" srcset="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?resize=150%2C150&amp;ssl=1 150w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?resize=900%2C900&amp;ssl=1 900w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?resize=800%2C800&amp;ssl=1 800w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?resize=600%2C600&amp;ssl=1 600w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?resize=400%2C400&amp;ssl=1 400w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?resize=200%2C200&amp;ssl=1 200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?resize=300%2C300&amp;ssl=1 300w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?resize=100%2C100&amp;ssl=1 100w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?resize=800%2C800&amp;ssl=1&amp;w=370 370w" sizes="auto, (min-width: 782px) 300px, (min-width: 600px) 22.5vw, 22.5vw" data-attachment-id="181925" data-permalink="https://capcity.news/government/state/2026/12/15/official-describes-culture-shift-at-wyoming-boys-school-lawmakers-dont-ask-questions/attachment/capitolboysschool/" data-orig-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?fit=1200%2C900&amp;ssl=1" data-orig-size="1200,900" data-comments-opened="0" data-image-title="capitolboysschool" data-image-description="" data-image-caption="&lt;p&gt;Illustration by Tennessee Watson/WyoFile. Photo of Wyoming Capitol by Mike Vanata for WyoFile. Photo of Wyoming Boys&amp;#8217; School water tower by Lauren Miller for WyoFile.&lt;/p&gt;
+" data-large-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/capitolboysschool.jpg?fit=780%2C585&amp;ssl=1" />												</a>
+				
+							</figure><!-- .featured-image -->
+		
+		<div class="entry-wrapper">
+						<h3 class="entry-title"><a href="https://capcity.news/government/state/2026/12/15/official-describes-culture-shift-at-wyoming-boys-school-lawmakers-dont-ask-questions/" rel="bookmark">Official describes ‘culture shift’ at Wyoming Boys’ School. Lawmakers don’t ask questions.</a></h3>										<div class="entry-meta">
+											<span class="byline">
+							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/wyofile/">Wyofile</a></span>						</span><!-- .author-name -->
+						<time class="entry-date published updated" datetime="2026-12-15T06:51:00-07:00">10 minutes ago</time>				</div><!-- .entry-meta -->
+								</div><!-- .entry-wrapper -->
+	</article>
+
+		
 	<article data-post-id="181983"
 		class="category-arts category-arts-2 category-arts-wyoming category-arts-culture-feature category-community category-latest-news category-general category-local-2 category-news type-post post-has-image"
 				>
@@ -728,7 +747,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 						<h3 class="entry-title"><a href="https://capcity.news/community/2026/12/14/new-art-classes-for-all-ages-to-be-introduced-by-cheyenne-recreation-in-january/" rel="bookmark">New art classes for all ages to be introduced by Cheyenne Recreation in January</a></h3>										<div class="entry-meta">
 											<span class="byline">
 							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/adbay/">Cap City Staff</a></span>						</span><!-- .author-name -->
-						<time class="entry-date published" datetime="2026-12-14T22:15:21-07:00">6 hours ago</time><time class="updated" datetime="2026-12-14T23:56:11-07:00">December 14, 2026</time>				</div><!-- .entry-meta -->
+						<time class="entry-date published" datetime="2026-12-14T22:15:21-07:00">9 hours ago</time><time class="updated" datetime="2026-12-14T23:56:11-07:00">December 14, 2026</time>				</div><!-- .entry-meta -->
 								</div><!-- .entry-wrapper -->
 	</article>
 
@@ -747,7 +766,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 						<h3 class="entry-title"><a href="https://capcity.news/community/events/2026/12/14/wyoming-international-film-fest-moving-downtown-rescheduling-to-oct-in-2027/" rel="bookmark">Wyoming International Film Fest moving downtown, rescheduling to fall 2027</a></h3>										<div class="entry-meta">
 											<span class="byline">
 							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/garrett/">Garrett Grochowski</a></span>						</span><!-- .author-name -->
-						<time class="entry-date published" datetime="2026-12-14T20:32:33-07:00">8 hours ago</time><time class="updated" datetime="2026-12-14T21:32:40-07:00">December 14, 2026</time>				</div><!-- .entry-meta -->
+						<time class="entry-date published" datetime="2026-12-14T20:32:33-07:00">10 hours ago</time><time class="updated" datetime="2026-12-14T21:32:40-07:00">December 14, 2026</time>				</div><!-- .entry-meta -->
 								</div><!-- .entry-wrapper -->
 	</article>
 
@@ -766,7 +785,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 						<h3 class="entry-title"><a href="https://capcity.news/community/city/2026/12/14/amid-flurry-of-newly-proposed-amendments-city-council-postpones-approval-of-construction-rule-changes/" rel="bookmark">Amid &#8216;flurry&#8217; of newly proposed amendments, City Council postpones approval of construction rule changes</a></h3>										<div class="entry-meta">
 											<span class="byline">
 							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/garrett/">Garrett Grochowski</a></span>						</span><!-- .author-name -->
-						<time class="entry-date published" datetime="2026-12-14T19:40:23-07:00">9 hours ago</time><time class="updated" datetime="2026-12-14T21:29:18-07:00">December 14, 2026</time>				</div><!-- .entry-meta -->
+						<time class="entry-date published" datetime="2026-12-14T19:40:23-07:00">11 hours ago</time><time class="updated" datetime="2026-12-14T21:29:18-07:00">December 14, 2026</time>				</div><!-- .entry-meta -->
 								</div><!-- .entry-wrapper -->
 	</article>
 
@@ -784,38 +803,19 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 						<h3 class="entry-title"><a href="https://capcity.news/latest-news/2026/12/14/driver-injured-in-semi-rollover-on-wyoming-highway-220/" rel="bookmark">Driver injured in semi rollover on Wyoming Highway 220</a></h3>										<div class="entry-meta">
 											<span class="byline">
 							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://oilcity.news">Nick Perkins</a></span>						</span><!-- .author-name -->
-						<time class="entry-date published" datetime="2026-12-14T18:34:15-07:00">10 hours ago</time><time class="updated" datetime="2026-12-14T18:52:10-07:00">December 14, 2026</time>				</div><!-- .entry-meta -->
-								</div><!-- .entry-wrapper -->
-	</article>
-
-		
-	<article data-post-id="181955"
-		class="category-community category-general category-latest-news category-news category-sports category-sports-wyoming category-wyoming-news type-post post-has-image"
-				>
-							<figure class="post-thumbnail">
-								<a href="https://capcity.news/community/sports/2026/12/14/were-just-not-seen-basketball-platform-wyohoops-wants-to-bring-exposure-to-high-school-hoopers/" rel="bookmark" tabindex="-1" aria-hidden="true">
-												<img loading="lazy" decoding="async" width="1200" height="1200" src="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?resize=1200%2C1200&amp;ssl=1" class="attachment-newspack-article-block-square-large size-newspack-article-block-square-large wp-post-image" alt="&#8216;We&#8217;re just not seen&#8217;: basketball platform WyoHoops wants to bring exposure to high school hoopers" data-hero-candidate="1" srcset="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?resize=150%2C150&amp;ssl=1 150w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?resize=1200%2C1200&amp;ssl=1 1200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?resize=800%2C800&amp;ssl=1 800w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?resize=600%2C600&amp;ssl=1 600w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?resize=400%2C400&amp;ssl=1 400w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?resize=200%2C200&amp;ssl=1 200w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?resize=300%2C300&amp;ssl=1 300w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?resize=100%2C100&amp;ssl=1 100w, https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?resize=1200%2C1200&amp;ssl=1&amp;w=370 370w" sizes="auto, (min-width: 782px) 300px, (min-width: 600px) 22.5vw, 22.5vw" data-attachment-id="181961" data-permalink="https://capcity.news/community/sports/2026/12/14/were-just-not-seen-basketball-platform-wyohoops-wants-to-bring-exposure-to-high-school-hoopers/attachment/untitled-41-5/" data-orig-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?fit=1800%2C1200&amp;ssl=1" data-orig-size="1800,1200" data-comments-opened="0" data-image-title="Untitled (41)" data-image-description="" data-image-caption="&lt;p&gt;Composite image featuring WyoHoops co-owners Dylan Wood and James Johnson as well as a Kelly Walsh High School basketball player (headshots courtesy of WyoHoops)&lt;/p&gt;
-" data-large-file="https://i0.wp.com/capcity.news/wp-content/uploads/2026/12/Untitled-41.png?fit=780%2C520&amp;ssl=1" />												</a>
-				
-							</figure><!-- .featured-image -->
-		
-		<div class="entry-wrapper">
-						<h3 class="entry-title"><a href="https://capcity.news/community/sports/2026/12/14/were-just-not-seen-basketball-platform-wyohoops-wants-to-bring-exposure-to-high-school-hoopers/" rel="bookmark">&#8216;We&#8217;re just not seen&#8217;: basketball platform WyoHoops wants to bring exposure to high school hoopers</a></h3>										<div class="entry-meta">
-											<span class="byline">
-							<span class="author-prefix">by</span> <span class="author vcard"><a class="url fn n" href="https://capcity.news/author/garrett/">Garrett Grochowski</a></span>						</span><!-- .author-name -->
-						<time class="entry-date published" datetime="2026-12-14T18:12:57-07:00">10 hours ago</time><time class="updated" datetime="2026-12-14T21:25:00-07:00">December 14, 2026</time>				</div><!-- .entry-meta -->
+						<time class="entry-date published" datetime="2026-12-14T18:34:15-07:00">12 hours ago</time><time class="updated" datetime="2026-12-14T18:52:10-07:00">December 14, 2026</time>				</div><!-- .entry-meta -->
 								</div><!-- .entry-wrapper -->
 	</article>
 
 				</div>
 		
 	</div>
-	</section><section id="block-27" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b2120842302c fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176795" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
-		</div></section><section id="block-28" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b212084240d2 fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+	</section><section id="block-27" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b21482ba61aa fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176795" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+		</div></section><section id="block-28" class="widget widget_block"><div class="wp-block-newspack-blocks-wp-block-newspack-ads-blocks-ad-unit aligncenter" style="text-align:center">		<div class='newspack_global_ad block_6b21482ba71e6 fixed-height'>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176794" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		</div></section>		<div class='newspack_global_ad sidebar_sidebar-1 sidebar_sidebar-1-after hook-after stick-to-top fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176796" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="176796" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		</aside><!-- #secondary -->
 
 		</main><!-- #main -->
@@ -824,7 +824,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 
 	
 			<div class='newspack_global_ad global_above_footer fixed-height'>
-						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="156123" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
+						<div class="newspack-broadstreet-ad" style='flex: 1 1 100%; width: 100%; height: auto;'><broadstreet-zone zone-id="156123" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div>		</div>
 		
 	</div><!-- #content -->
 
@@ -849,7 +849,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 <li id="menu-item-51454" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-51454"><a href="https://publisher713175.typeform.com/to/Ac34FmwU">News Tip</a></li>
 <li id="menu-item-51453" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51453"><a href="https://capcity.news/oil-city-opinions-submit-your-letters-to-our-editors/">Submit Letters</a></li>
 <li id="menu-item-51450" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51450"><a href="https://capcity.news/corrections-and-clarifications/">Corrections and Clarifications</a></li>
-</ul></div></section><section id="bs_zones-36" class="widget bs_zones"><div><broadstreet-zone place="" zone-id="190771" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,latest-news,general,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div></section>		</div><!-- .wrapper -->
+</ul></div></section><section id="bs_zones-36" class="widget bs_zones"><div><broadstreet-zone place="" zone-id="190771" keywords="not_home_page,not_landing_page,is_article_page,city,community,community,general,latest-news,local-2,news,cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight,post" soft-keywords="true" zone-alias=""></broadstreet-zone></div></section>		</div><!-- .wrapper -->
 	</aside><!-- .widget-area -->
 
 
@@ -942,6 +942,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 			</div>
 			<form method="post" target="_top" data-newspack-recaptcha="newspack_register">
 				<input type="hidden" name="reader-activation-auth-form" value="1" />
+									<input type="hidden" name="referer" value="/" />
 								<input type="hidden" name="action" />
 				<p id="newspack-reader-auth-1-otp-lead" class="newspack-ui__auth-lead newspack-ui__color-text-gray newspack-ui__spacing-bottom--4" data-action="otp">
 					Enter the code we sent to <strong class="email-address"></strong>, or tap the link in the email to sign in on any device.				</p>
@@ -1102,6 +1103,8 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 			<div style="display:none">
 			<div class="grofile-hash-map-b36a5a12695c57e24f9926931480d1bc">
 		</div>
+		<div class="grofile-hash-map-3784a8952b912e9952756eaf52e58448">
+		</div>
 		<div class="grofile-hash-map-403edec10fda9fbdf34052e63c3541fd">
 		</div>
 		<div class="grofile-hash-map-0cbdf923253837f386cc17247ebe9bf6">
@@ -1113,7 +1116,7 @@ gtag("config", "G-VBQ06BGDLM", {"logged_in":"no","post_id":181947,"author":"Garr
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/file/view-js-module" src="https://capcity.news/wp-includes/js/dist/script-modules/block-library/file/view.min.js?ver=a9114a756e418400594c" type="module"></script>
 <link rel="modulepreload" href="https://capcity.news/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=0c838873c424e941c437" id="@wordpress/interactivity-js-modulepreload" fetchpriority="low">
 <script id="wp-script-module-data-@wordpress/interactivity" type="application/json">
-{"state":{"jetpack-search":{"siteId":172831762,"apiRoot":"https://capcity.news/wp-json/","nonce":"0813f94330","isPrivateSite":false,"isWpcom":false,"isPhotonEnabled":true,"disableTracking":false,"isWooCommerceBlocksEnabled":true,"homeUrl":"https://capcity.news","locale":"en-US","dateFormat":"F j, Y","searchQuery":"","hasSearchParam":false,"searchParamName":"q","sortOrder":"relevance","activeFilters":[],"filterLogic":[],"priceRange":null,"staticFilterSelections":{},"filterConfigs":[],"results":[],"aggregations":{},"retainedFilterOptions":{},"totalResults":0,"pageHandle":null,"isLoading":false,"isLoadingMore":false,"hasError":false,"resultsCountText":"","strings":{"searching":"Searching…","resultsCountSingle":"Found %d result","resultsCountPlural":"Found %d results","removeFilter":"Remove %s","ratingStarsTop":"5 stars","ratingStarsAndUpSingle":"%d star and up","ratingStarsAndUpPlural":"%d stars and up","priceRangeFromTo":"%1$s – %2$s","priceRangeFrom":"%s+","priceRangeUpTo":"Under %s","priceLabel":"Price","suggestionLabelQuery":"Suggestions","suggestionLabelTaxonomy":"Popular Filters","suggestionLabelPost":"Articles","aiErrorMessage":"Sorry, an error occurred while generating an answer.","aiErrorCode":"Error code: %s"},"priceCurrencySymbol":"$","aiExtendedLoadingHints":["Searching harder","Looking deeper into this","Finding a more complete answer","Analyzing additional sources","Gathering more details","Pulling in more context","Expanding the search","Rolling up my virtual sleeves","Digging through the archives","Putting on my reading glasses","Checking under the digital couch cushions","Consulting the oracle","Asking a smarter algorithm","Brewing a fresh batch of insights","Unleashing the full power of search"],"wcStockStatusLabels":{"instock":"In stock"},"highlightPhraseOnly":false,"highlightFilterStopwords":[],"highlightFields":null,"additionalBlogIds":[],"adminQueryFilter":null,"customResults":[]}}}
+{"state":{"jetpack-search":{"siteId":172831762,"apiRoot":"https://capcity.news/wp-json/","nonce":"af3bb04874","isPrivateSite":false,"isWpcom":false,"isPhotonEnabled":true,"disableTracking":false,"isWooCommerceBlocksEnabled":true,"homeUrl":"https://capcity.news","locale":"en-US","dateFormat":"F j, Y","searchQuery":"","hasSearchParam":false,"searchParamName":"q","sortOrder":"relevance","activeFilters":[],"filterLogic":[],"priceRange":null,"staticFilterSelections":{},"filterConfigs":[],"results":[],"aggregations":{},"retainedFilterOptions":{},"totalResults":0,"pageHandle":null,"isLoading":false,"isLoadingMore":false,"hasError":false,"resultsCountText":"","strings":{"searching":"Searching…","resultsCountSingle":"Found %d result","resultsCountPlural":"Found %d results","removeFilter":"Remove %s","ratingStarsTop":"5 stars","ratingStarsAndUpSingle":"%d star and up","ratingStarsAndUpPlural":"%d stars and up","priceRangeFromTo":"%1$s – %2$s","priceRangeFrom":"%s+","priceRangeUpTo":"Under %s","priceLabel":"Price","suggestionLabelQuery":"Suggestions","suggestionLabelTaxonomy":"Popular Filters","suggestionLabelPost":"Articles","aiErrorMessage":"Sorry, an error occurred while generating an answer.","aiErrorCode":"Error code: %s"},"priceCurrencySymbol":"$","aiExtendedLoadingHints":["Searching harder","Looking deeper into this","Finding a more complete answer","Analyzing additional sources","Gathering more details","Pulling in more context","Expanding the search","Rolling up my virtual sleeves","Digging through the archives","Putting on my reading glasses","Checking under the digital couch cushions","Consulting the oracle","Asking a smarter algorithm","Brewing a fresh batch of insights","Unleashing the full power of search"],"wcStockStatusLabels":{"instock":"In stock"},"highlightPhraseOnly":false,"highlightFilterStopwords":[],"highlightFields":null,"additionalBlogIds":[],"adminQueryFilter":null,"customResults":[]}}}
 </script>
 
 	<script type="text/javascript">
@@ -1148,7 +1151,7 @@ var newspack_recaptcha_data = {"site_key":"6LeSzx8rAAAAAAn0Kq90nt6tLLh4wzU47WJ3l
 <script data-wp-strategy="async" defer id="newspack-recaptcha-js" src="https://capcity.news/wp-content/plugins/newspack-plugin/dist/other-scripts/recaptcha.js?ver=d02b4f7a1833c0b643e5" type="pmdelayedscript" data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-no-minify="1"></script>
 <script id="newspack-reader-activation-js-extra">
 var newspack_ras_config = {"auth_intention_cookie":"np_auth_intention","cid_cookie":"newspack-cid","is_logged_in":"","authenticated_email":"","otp_auth_action":"np_otp_auth","otp_rate_interval":"60","auth_action_result":"np_auth_link_result","account_url":"https://capcity.news/shop/my-account/","is_ras_enabled":"1","verify_new_reader_accounts":"1","verification_url":"https://capcity.news/wp-admin/admin-ajax.php","check_email_url":"https://capcity.news/wp-json/newspack/v1/reader-activation/check-email","captcha_site_key":"6LeSzx8rAAAAAAn0Kq90nt6tLLh4wzU47WJ3lUYg","captcha_version":"v3"};
-var newspack_reader_data = {"store_prefix":"np_reader_1_","is_temporary":"","is_switched_session":"","reader_activity":[{"action":"article_view","data":{"post_id":181947,"permalink":"https://capcity.news/community/city/2026/12/14/cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight/","categories":[96,154,67,24827,24937,24926],"tags":[],"author":"59"}}],"read_only_keys":["active_memberships","active_subscriptions","is_former_donor","newsletter_subscribed_lists","is_donor","accessible_gates","available_deals"],"local_keys":["pageviews","referrer"],"api_url":"https://capcity.news/wp-json/newspack/v1/reader-data","session_url":"https://capcity.news/wp-json/newspack/v1/reader/session","nonce_url":"https://capcity.news/wp-admin/admin-ajax.php?action=newspack_reader_nonce"};
+var newspack_reader_data = {"store_prefix":"np_reader_1_","is_temporary":"","is_switched_session":"","reader_activity":[{"action":"article_view","data":{"post_id":181947,"permalink":"https://capcity.news/community/city/2026/12/14/cheyenne-construction-site-data-center-rule-changes-up-for-final-city-council-vote-tonight/","categories":[96,154,24827,67,24937,24926],"tags":[],"author":"59"}}],"read_only_keys":["active_memberships","active_subscriptions","is_former_donor","newsletter_subscribed_lists","is_donor","accessible_gates","available_deals"],"local_keys":["pageviews","referrer"],"api_url":"https://capcity.news/wp-json/newspack/v1/reader-data","session_url":"https://capcity.news/wp-json/newspack/v1/reader/session","nonce_url":"https://capcity.news/wp-admin/admin-ajax.php?action=newspack_reader_nonce"};
 //# sourceURL=newspack-reader-activation-js-extra
 </script>
 <script data-wp-strategy="defer" defer id="newspack-reader-activation-js" src="https://capcity.news/wp-content/plugins/newspack-plugin/dist/reader-activation.js?ver=5761b02a1b8c268d21a9" data-amp-plus-allowed></script>
@@ -1159,7 +1162,7 @@ var newspack_reader_activation_labels = {"title":"Sign in or register","invalid_
 <script data-wp-strategy="defer" defer id="newspack-reader-auth-js" src="https://capcity.news/wp-content/plugins/newspack-plugin/dist/reader-auth.js?ver=238faed25b3a9b5e85f3" data-amp-plus-allowed></script>
 <script id="wp-polyfill-js" src="https://c0.wp.com/c/7.2/wp-includes/js/dist/vendor/wp-polyfill.min.js"></script>
 <script id="newspack-reader-registration-block-js-extra">
-var reader_registration_block_config = {"verification_url":"https://capcity.news/wp-admin/admin-ajax.php","verification_nonce":"8cef5bf84b","verification_error":"Something went wrong. Please try again."};
+var reader_registration_block_config = {"verification_url":"https://capcity.news/wp-admin/admin-ajax.php","verification_nonce":"d794367456","verification_error":"Something went wrong. Please try again."};
 //# sourceURL=newspack-reader-registration-block-js-extra
 </script>
 <script data-wp-strategy="defer" defer id="newspack-reader-registration-block-js" src="https://capcity.news/wp-content/plugins/newspack-plugin/dist/reader-registration-block.js?ver=cbb58905d6cd0f5956c1" data-amp-plus-allowed></script>
@@ -1185,7 +1188,7 @@ wp.jpI18nLoader.state = {"baseUrl":"https://capcity.news/wp-content/languages/",
 //# sourceURL=wp-jp-i18n-loader-js-after
 </script>
 <script id="jetpack-instant-search-js-before">
-var JetpackInstantSearchOptions={"overlayOptions":{"colorTheme":"light","enableInfScroll":true,"enableFilteringOpensOverlay":true,"enablePostDate":true,"enableProductPrice":true,"enableSort":true,"highlightColor":"#FFC","overlayTrigger":"submit","resultFormat":"expanded","showPoweredBy":true,"defaultSort":"newest","excludedPostTypes":[],"fallbackImageUrl":"","enableFallbackImage":false},"homeUrl":"https://capcity.news","locale":"en-US","postsPerPage":20,"siteId":172831762,"searchSuggestionsEnabled":false,"postTypes":{"post":{"singular_name":"Post","name":"Posts"},"page":{"singular_name":"Page","name":"Pages"},"attachment":{"singular_name":"Media","name":"Media"},"product":{"singular_name":"Product","name":"Products"},"newspack_lst_event":{"singular_name":"Event","name":"Events"},"newspack_lst_mktplce":{"singular_name":"Marketplace Listing","name":"Marketplace"},"newspack_lst_generic":{"singular_name":"Generic Listing","name":"Generic Listings"},"newspack_lst_place":{"singular_name":"Place","name":"Places"},"newspack_nl_cpt":{"singular_name":"Newsletter","name":"Newsletters"},"newspack_nl_list":{"singular_name":"Subscription List","name":"Subscription Lists"}},"webpackPublicPath":"https://capcity.news/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-search/build/instant-search/","isPhotonEnabled":true,"isFreePlan":false,"apiRoot":"https://capcity.news/wp-json/","apiNonce":"0813f94330","isPrivateSite":false,"isWpcom":false,"hasOverlayWidgets":false,"widgets":[],"widgetsOutsideOverlay":[],"hasNonSearchWidgets":false,"preventTrackingCookiesReset":false,"disableTracking":false,"aiAnswersEnabled":false,"aiMasterEnabled":false};
+var JetpackInstantSearchOptions={"overlayOptions":{"colorTheme":"light","enableInfScroll":true,"enableFilteringOpensOverlay":true,"enablePostDate":true,"enableProductPrice":true,"enableSort":true,"highlightColor":"#FFC","overlayTrigger":"submit","resultFormat":"expanded","showPoweredBy":true,"defaultSort":"newest","excludedPostTypes":[],"fallbackImageUrl":"","enableFallbackImage":false},"homeUrl":"https://capcity.news","locale":"en-US","postsPerPage":20,"siteId":172831762,"searchSuggestionsEnabled":false,"postTypes":{"post":{"singular_name":"Post","name":"Posts"},"page":{"singular_name":"Page","name":"Pages"},"attachment":{"singular_name":"Media","name":"Media"},"product":{"singular_name":"Product","name":"Products"},"newspack_lst_event":{"singular_name":"Event","name":"Events"},"newspack_lst_mktplce":{"singular_name":"Marketplace Listing","name":"Marketplace"},"newspack_lst_generic":{"singular_name":"Generic Listing","name":"Generic Listings"},"newspack_lst_place":{"singular_name":"Place","name":"Places"},"newspack_nl_cpt":{"singular_name":"Newsletter","name":"Newsletters"},"newspack_nl_list":{"singular_name":"Subscription List","name":"Subscription Lists"}},"webpackPublicPath":"https://capcity.news/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-search/build/instant-search/","isPhotonEnabled":true,"isFreePlan":false,"apiRoot":"https://capcity.news/wp-json/","apiNonce":"af3bb04874","isPrivateSite":false,"isWpcom":false,"hasOverlayWidgets":false,"widgets":[],"widgetsOutsideOverlay":[],"hasNonSearchWidgets":false,"preventTrackingCookiesReset":false,"disableTracking":false,"aiAnswersEnabled":false,"aiMasterEnabled":false};
 //# sourceURL=jetpack-instant-search-js-before
 </script>
 <script id="jetpack-instant-search-js" src="https://capcity.news/wp-content/plugins/jetpack/jetpack_vendor/automattic/jetpack-search/build/instant-search/jp-search.js?minify=false&amp;ver=836fa27cab12bc1484f3" async type="pmdelayedscript" data-cfasync="false" data-no-optimize="1" data-no-defer="1" data-no-minify="1"></script>
@@ -1225,7 +1228,7 @@ var wc_order_attribution = {"params":{"lifetime":1.0e-5,"session":30,"base64":fa
 </script>
 <script id="wc-order-attribution-js" src="https://c0.wp.com/p/woocommerce/11.3.2/assets/js/frontend/order-attribution.min.js" defer></script>
 <script id="newspack-account-frontend-js-extra">
-var newspackMyAccountV1 = {"myAccountUrl":"https://capcity.news/shop/my-account/","labels":{"resubscribe_title":"Renew subscription","renewal_early_title":"Renew subscription early","change_payment_method_title":"Change payment method","switch_subscription_title":"Change subscription","invite_link_copied":"Invite link copied.","invite_link_regenerated":"New invite link copied. Any older link no longer works.","invite_link_copy_failed":"Couldn't copy the invite link to your clipboard. Copy it manually:","invite_link_disabled":"Invite link disabled. You can create a new link any time.","group_name_updated":"Name updated."},"rest":{"base_url":"https://capcity.news/wp-json/","nonce":"0813f94330","namespaces":{"group":"newspack-group-subscription/v1"}}};
+var newspackMyAccountV1 = {"myAccountUrl":"https://capcity.news/shop/my-account/","labels":{"resubscribe_title":"Renew subscription","renewal_early_title":"Renew subscription early","change_payment_method_title":"Change payment method","switch_subscription_title":"Change subscription","invite_link_copied":"Invite link copied.","invite_link_regenerated":"New invite link copied. Any older link no longer works.","invite_link_copy_failed":"Couldn't copy the invite link to your clipboard. Copy it manually:","invite_link_disabled":"Invite link disabled. You can create a new link any time.","group_name_updated":"Name updated."},"rest":{"base_url":"https://capcity.news/wp-json/","nonce":"af3bb04874","namespaces":{"group":"newspack-group-subscription/v1"}}};
 //# sourceURL=newspack-account-frontend-js-extra
 </script>
 <script data-wp-strategy="defer" defer id="newspack-account-frontend-js" src="https://capcity.news/wp-content/plugins/newspack-plugin/dist/account-frontend.js?ver=5a136dcf97018b223691"></script>
@@ -1266,7 +1269,7 @@ window.WPCOM_sharing_popups[ "facebook" ] = "menubar=1,resizable=1,width=600,hei
 </html>
 <!--
 	generated 5 seconds ago
-	generated in 1.023 seconds
-	served from batcache in 0.004 seconds
+	generated in 0.968 seconds
+	served from batcache in 0.007 seconds
 	expires in 295 seconds
 -->

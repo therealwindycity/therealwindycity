@@ -1,0 +1,30 @@
+--- seq8 (2026-12-15T14:00:56Z)
++++ seq9 (2026-12-15T19:50:01Z)
+@@ -580,6 +580,7 @@
+ Video
+ Finance Committee Meetings
+ Held the first and third Tuesday of each month at 12 p.m. in the Municipal Building's Council Chambers (2101 O'Neil Ave.)
++2027
+ 2026
+ 12/08/26
+ Agenda
+@@ -1357,6 +1358,7 @@
+ (PDF, 87KB)
+ Public Services Committee Meetings
+ Held the first and third Monday of each month at 12 p.m. in the Municipal Building's Council Chambers (2101 O'Neil Ave.)
++2027
+ 2026
+ 12/07/26
+ Agenda
+@@ -2310,6 +2312,11 @@
+ Ordinance
+ Work Sessions
+ Scheduled at the discretion of the Governing Body. Typically held on Fridays at 12 p.m. in the Municipal Building's Council Chambers (2101 O'Neil Ave.)
++2027
++Unified Development Code Annual Review
++01/29/27 Agenda Video
++Fiscal Year 2026 Audit Review
++01/15/27 Agenda Video
+ 2026
+ American Fertilizer Presentation
+ 12/11/26
