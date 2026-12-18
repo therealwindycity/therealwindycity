@@ -1,0 +1,51 @@
+Cyberattack will delay payments to Wyoming vendors and contractors — but not state workers
+By
+Maggie Mullen
+,
+WyoFile
+, and Geoff Mulvihill,
+The Associated Press
+Wyoming’s state employees will receive their December paychecks on time despite a cybersecurity incident last week that has delayed payments to some of the state’s vendors and contractors, according to State Auditor Kristi Racines.
+Meanwhile, the state is preparing an “extensive post-mortem” to prepare for future incidents, Racines said.
+The cyberattack is “not the reason it’s taking so long to get us back up,” Racines told WyoFile on Tuesday. “It’s that we have to make sure we’re bringing these systems and processes back on and in the right order to not create a bigger mess than we already have.”
+Recent cyberattacks have affected government payroll and unemployment insurance benefit systems in many states, prompting a federal investigation. The impacts vary by state, and cybersecurity experts see it as a wake-up call for governments in a time when bad actors can do damage on a larger and faster scale than ever with the help of artificial intelligence, which officials believe was used in some of the recent breaches.
+Like a handful of other states, Wyoming’s payment processing system was taken offline last week by CGI, the IT company the state relies on for payroll services. When CGI detected a cyberattack last Monday, it “proactively brought all systems down without warning,” Racines said, adding that there’s no indication that Wyoming data was stolen or compromised.
+Kristi Racines (Mike Vanata for WyoFile)
+“I’m thankful that they did that because nobody got up in our business,” she said.
+To begin the process of rebooting the system, CGI restored it to 9 a.m. Monday because it was a point in time where the integrity of the system was still in place, Racines said. But because some payments were successfully processed Monday night, Racines said her staff needed to work to ensure those were properly logged into the system before bringing it completely back online.
+“We should have everything up and flowing eminently,” Racines said, adding that payments to vendors and contractors are expected to be delayed by about a week.
+“This is people’s livelihoods,” she said. “So it’s critical that we get back up and running.”
+Unlike other states, Wyoming’s unemployment insurance system has not been affected by the CGI outage or other cybersecurity incidents. Plus, Wyoming lucked out because it pays its employees on a monthly basis. Other places that pay state employees twice a month “are in a worse situation than we are because of this incident,” Racines said.
+“Not because we were smarter or better. It’s just sort of the way it shook out,” she said.
+But there is a contingency plan in place in case Wyoming’s payroll system faces a significant outage that would allow the state to “push through” the prior month’s payroll, Racines said.
+“That’s not a perfect solution, of course, because people who are paid hourly, their pay changes a bit from month to month,” she said. “But it is a good and proven fail safe to get money in bank accounts if we did ever have that issue.”
+Going forward, Racines said, “there will be an extensive post-mortem on this to see what happened, and then how the response was, what we did well, what we could do better next time. Because there will be a next time.”
+The CGI outage is not to be confused with other recent cybersecurity incidents, including
+a phishing attack
+on the University of Wyoming’s employee pay system, or an attack on the state’s web servers through a
+Microsoft system flaw
+affecting more than 80 federal, state and local government agencies.
+The episodes across the country are reminders of vulnerabilities in a changing tech world.
+Michele Evermore, a former U.S. Department of Labor official who helped lead the modernization of unemployment compensation systems, said the attack on state jobless benefits systems appears to be the broadest one so far.
+Attacking unemployment benefits became popular with international crime rings in 2020 because there were extra benefits from the federal government to cushion the blow of job losses during the COVID-19 pandemic, and getting them didn’t require the usual amount of identification and verification.
+“Now that’s over, but the way I look at it, the ants have found the picnic,” said Evermore, who is now a senior policy fellow for the National Employment Law Project.
+AI-assisted attacks are increasingly common across industries and do not require significant sophistication to implement at a sweeping scale, said Samantha Lewis, the director of threat intelligence at Armadin, a cybersecurity company.
+“In a world where agentic operations are what’s taking over, in a world where agentic operations are allowing people to scan more quickly, to pivot more quickly, where it doesn’t necessarily require skills and hands on keyboard to target a thing, it allows people to get into systems much more robustly,” she said.
+The use of AI to create more efficient attacks increased 89% in 2025, according to CrowdStrike’s 2026 global threat report.
+In a span of several days last month, word emerged of cyberattacks on the
+Canadian government
+, Britain’s
+pensions department
+and an
+unclassified CIA system
+.
+The ability of new, powerful AI models to detect vulnerabilities has set off a scramble to patch software before organizations can be hacked. Updates pushed onto sometimes brittle software, in turn, can lead to a
+different set of glitches
+.
+Mulvihill reported from Haddonfield, New Jersey. Associated Press journalists Scott Bauer in Madison, Wisconsin; Kelvin Chan in London; Hannah Fingerhut in Des Moines, Iowa; Mead Gruver in Fort Collins, Colorado; John Hanna in Topeka, Kansas; Christopher L. Keller in Albuquerque, New Mexico; Marc Levy in Harrisburg, Pennsylvania; David A. Lieb in Jefferson City, Missouri; Sarah Rankin in Richmond, Virginia; R.J. Rico in Atlanta; Eric Tucker in Washington; and Christopher Weber in Los Angeles contributed to this article.
+This article was originally published by
+WyoFile
+and is republished here with permission.
+WyoFile
+is an independent nonprofit news organization focused on Wyoming people, places and policy.
+Related
