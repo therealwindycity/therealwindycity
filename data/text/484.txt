@@ -1,0 +1,34 @@
+Wyoming takes state websites offline amid additional cyberattack
+by
+Maggie Mullen
+,
+WyoFile
+Less than two weeks after Wyoming’s payroll system suffered an outage due to a
+broader cyberattack,
+the state’s cybersecurity teams took its web servers offline Sunday morning in a precautionary measure after detecting “unauthorized activity,” the governor’s office says.
+“State teams are working around the clock with security partners to investigate and to restore services safely,” a governor’s press release states. “At this time, there is no indication that personal information was taken. The investigation is ongoing.”
+In the meantime, some state websites, including the governor’s and several online services within the secretary of state’s office, are temporarily unavailable. Other state websites and services remain available, but may be taken down “out of an abundance of caution.”
+“Government organizations across the country have faced similar cyberattacks in recent weeks,” the release states. “We thank the public for their patience and will share updates as services return.”
+According to a Monday release, several Department of Environmental Quality applications and services are either currently unavailable or have limited functionality, including reporting portals and data systems for spills, air quality, water quality, solid and hazardous waste, wastewater, land quality and storage tanks.
+A cybersecurity incident earlier this month delayed payments to some of the state’s vendors and contractors after Wyoming’s payment processing system was taken offline by CGI, the IT company the state relies on for payroll services. The company works with several states, some of which faced paycheck delays for government employees on account of the incident. Wyoming state workers are expected to get paid on time at the end of this month.
+State Auditor Kristi Racines previously told WyoFile the state is planning an “extensive post-mortem” to prepare for future incidents.
+The CGI outage is not to be confused with other recent cybersecurity incidents, including
+a phishing attack
+on the University of Wyoming’s employee pay system, or an attack on the state’s web servers through a
+Microsoft system flaw
+affecting more than 80 federal, state and local government agencies.
+As WyoFile
+previously reported
+, recent cyberattacks have affected government payroll and unemployment insurance benefit systems in many states, prompting a federal investigation. The impacts vary by state, and cybersecurity experts see it as a wake-up call for governments in a time when bad actors can do damage on a larger scale, faster than ever with the help of artificial intelligence, which officials believe was used in some of the recent breaches across the country.
+As Wyoming Gov.-Elect Eric Barlow prepares to take office, his administration has been in communication with Gov. Mark Gordon’s office regarding the cyberattacks
+“We will continue the work the state has been doing to protect the systems and people in our databases and servers,” Barlow told WyoFile in a statement Monday.
+“Part of that work involves addressing how artificial intelligence is changing the threats Wyoming needs to prepare for. It’s too early to say whether we’ll need a new plan or a separate team,” Barlow said. “That decision should come from a clear understanding of what’s working and where additional support would make a difference.”
+The
+State of Wyoming Office of Cybersecurity
+— which is housed within the state’s centralized IT organization — leads cyber risk management, security training and incident response across state agencies.
+This article was originally published by
+WyoFile
+and is republished here with permission.
+WyoFile
+is an independent nonprofit news organization focused on Wyoming people, places and policy.
+Related
