@@ -1,0 +1,11 @@
+--- seq1 (2026-12-23T06:07:32Z)
++++ seq2 (2026-12-23T23:02:43Z)
+@@ -7,7 +7,7 @@
+ potential mayoral salary increase
+ , the committee spent Tuesday discussing a potential franchise fee increase for the Cheyenne Light, Fuel and Power Company for electric and natural gas lines.
+ The fee is levied against the company for access to city rights-of-way, which the company needs to get power and heat to the homes of ratepayers in the city. The agreement between the company and the city that currently gives the company that right, executed in 2013, gives the city multiple opportunities to tweak how much it charges throughout the contract life.
+-As it stands, Cheyenne Light, Fuel and Power must pay 2% of its gross revenue to the city. If the city increases that to 2.5%, Collins said, the city would generate an extra $2.375 million every year. Franchise fee increases are usually passed on to ratepayers, but, according to Collins, an increase of this size would constitute a power bill increase of less than a dollar for anyone paying more than $100 per month.
++As it stands, Cheyenne Light, Fuel and Power must pay 2% of its gross revenue to the city. If the city increases that to 2.5%, Collins said, the city would generate an extra $2.375 million every year. Franchise fee increases are passed on to ratepayers, but, according to Collins, an increase of this size would constitute a power bill increase of less than a dollar for anyone paying more than $100 per month.
+ What ratepayers in Cheyenne get in return, Collins continued, is more investments in community recreation.
+ Wyoming exports young people at one of the highest rates in the country, Collins said. They are worried about their financial opportunities, affordable housing and community amenities like indoor recreation, parks and cultural venues.
+ “I think for a lot of them, they’re asking, ‘Are there enough things for our families to do?’ You know, these last few days have been really cold and windy. Do we have enough variety of indoor venues? Do we have enough parks, sports complexes and cultural venues — those types of things? I think if we were to be honest, I don’t think our constituents would say yes,” Collins said. “They’re wanting more of those types of facilities.”

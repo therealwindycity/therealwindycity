@@ -1,0 +1,47 @@
+--- seq10 (2026-12-16T21:06:58Z)
++++ seq11 (2026-12-23T23:00:14Z)
+@@ -18,6 +18,9 @@
+ City Council Meetings
+ Held the second and fourth Monday of each month at 6 p.m. in the Municipal Building's Council Chambers (2101 O'Neil Ave.)
+ 2026
++12/28/26
++Agenda
++Minutes Video
+ 12/14/26
+ Agenda
+ Minutes
+@@ -586,7 +589,11 @@
+ 12/22/26
+ Agenda
+ (PDF, 125KB)
+-Minutes Video
++Minutes
++(PDF, 103KB)
++Video
++Substitute #10
++(PDF, 175KB)
+ 12/08/26
+ Agenda
+ (PDF, 134KB)
+@@ -1368,7 +1375,11 @@
+ 12/21/26
+ Agenda
+ (PDF, 128KB)
+-Minutes Video
++Minutes
++(PDF, 121KB)
++Video
++Substitute #7
++(PDF, 2MB)
+ 12/07/26
+ Agenda
+ (PDF, 122KB)
+@@ -2322,6 +2333,8 @@
+ Work Sessions
+ Scheduled at the discretion of the Governing Body. Typically held on Fridays at 12 p.m. in the Municipal Building's Council Chambers (2101 O'Neil Ave.)
+ 2027
++Fire Rescue Department Annual Report
++02/05/27 Agenda Video
+ Unified Development Code Annual Review
+ 01/29/27 Agenda Video
+ Fiscal Year 2026 Audit Review
