@@ -1,0 +1,24 @@
+name = "rwc-query-engine-mcp"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "MASTER_DB"
+database_name = "rwc_master_control"
+database_id = "02b8e4cc-89f1-4982-9408-17132edf96e9"
+
+[[d1_databases]]
+binding = "WY_DB"
+database_name = "rwc_shard_wy"
+database_id = "75608e75-98d0-4490-bae3-3cf4be5446b0"
+
+[[d1_databases]]
+binding = "CIVIC_DB"
+database_name = "windy-city-civic-db"
+database_id = "cb293006-4c20-45c3-94c4-66995f9c68cb"
+
+[[d1_databases]]
+binding = "SWARM_DB"
+database_name = "rwc_swarm_queue"
+database_id = "214648fb-86a9-4b9d-8c61-2ddfc7f7f229"
