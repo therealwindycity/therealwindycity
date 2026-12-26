@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-rwc_tech_radar_scanner.py — Automated Bleeding-Edge Tech Radar & RWC Mashup Scanner
-Runs on windows-primary (Windows Scheduled Task every 12h) or OCI E2.1.Micro (systemd timer).
-Polls HN Algolia, Hugging Face Daily Papers, GitHub Search, and arXiv, scores against RWC's
-stack fingerprint, and ingests into Cloudflare Worker rwc-tech-radar -> D1 tech_radar_intel.
+rwc_tech_radar_scanner.py v1.1.0 — Automated Bleeding-Edge Tech Radar & RWC Mashup Scanner
+Runs on windows-primary (Windows Scheduled Task RWC-TechRadar-AutoScan every 12h as SYSTEM)
+or OCI E2.1.Micro (systemd timer).
+Polls HN Algolia, Hugging Face Daily Papers, GitHub Search, and arXiv, scores strictly against
+RWC's stack fingerprint (title-only on HN to eliminate query-echo false positives), and ingests
+into Cloudflare Worker rwc-tech-radar -> D1 tech_radar_intel.
 """
 
 import datetime
@@ -21,7 +23,7 @@ KEYWORDS = [
      "Compile Cheyenne + 45-state captions/votes into Zstd Parquet on Cloudflare R2 for $0 DuckDB-WASM browser SQL."),
     (re.compile(r"transformers\.js|webgpu|onnx.*web|client[- ]?side.*rag|hnsw", re.I), "edge_ai", 13,
      "Layer browser WebGPU embeddings + sharded HNSW over Cheyenne transcripts for zero-API-cost offline civic RAG."),
-    (re.compile(r"c2pa|tlog|sunlight|merkle|transparency log|provenance|rfc\s*3161", re.I), "cryptographic_provenance", 14,
+    (re.compile(r"c2pa|tlog|tessera|sunlight|merkle|transparency log|provenance|rfc\s*3161", re.I), "cryptographic_provenance", 14,
      "Anchor nightly Cheyenne agenda PDFs and clipped meeting videos in C2SP tlog-tiles static Merkle logs + C2PA manifests."),
     (re.compile(r"catala|z3|smt solver|formal.*law|neuro[- ]?symbolic.*legal|deontic|statut", re.I), "computational_law", 13,
      "Formalize W.S. 15-1-115, 15-1-401, and 16-4-405 constraints into executable SMT checks against 1st-reading ordinances."),
@@ -39,26 +41,30 @@ KEYWORDS = [
      "Drop into Colab/Kaggle T4 council transcription pipeline to cut diarization errors and attribution drift."),
 ]
 
+NOISE_RE = re.compile(r"doom|remove[- ]?ai[- ]?watermark|kicad|gameboy|minecraft", re.I)
+
 
 def load_bridge_config():
     token = os.environ.get("RWC_RADAR_TOKEN", "")
     host = os.environ.get("RWC_RADAR_HOST", "")
-    bridge_path = r"C:\rwc_core\win_cloud_bridge_v2.py"
-    if (not token or not host) and os.path.exists(bridge_path):
-        txt = open(bridge_path, "r", encoding="utf-8", errors="ignore").read()
-        if not token:
-            m = re.search(r"rwc_br_[0-9a-f]{24,64}", txt)
-            if m:
-                token = m.group(0)
-        if not host:
-            m = re.search(r"rwc-win-bridge\.([a-z0-9\-]+\.workers\.dev)", txt)
-            if m:
-                host = f"rwc-tech-radar.{m.group(1)}"
+    for bridge_path in (r"C:\rwc_core\win_cloud_bridge_v2.py", r"C:\rwc_core\win_cloud_bridge_v3.py"):
+        if (not token or not host) and os.path.exists(bridge_path):
+            txt = open(bridge_path, "r", encoding="utf-8", errors="ignore").read()
+            if not token:
+                m = re.search(r"rwc_br_[0-9a-f]{24,64}", txt)
+                if m:
+                    token = m.group(0)
+            if not host:
+                m = re.search(r"rwc-win-bridge\.([a-z0-9\-]+\.workers\.dev)", txt)
+                if m:
+                    host = f"rwc-tech-radar.{m.group(1)}"
     return token, host
 
 
 def classify_and_score(title, summary, base_score=70):
     hay = f"{title} {summary}"
+    if NOISE_RE.search(hay):
+        return None
     best = None
     score = base_score
     matched = set()
@@ -82,7 +88,7 @@ def slug_id(prefix, raw):
 
 
 def http_get(url, headers=None, timeout=18):
-    req = urllib.request.Request(url, headers={"User-Agent": "RWC-Tech-Radar/1.0", **(headers or {})})
+    req = urllib.request.Request(url, headers={"User-Agent": "RWC-Tech-Radar/1.1", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
@@ -115,7 +121,8 @@ def scan_hn():
             pts = int(h.get("points") or 0)
             cmts = int(h.get("num_comments") or 0)
             link = h.get("url") or f"https://news.ycombinator.com/item?id={oid}"
-            cls = classify_and_score(title, q, 72 + min(10, pts // 50))
+            # Score strictly against title to avoid query-echo false positives
+            cls = classify_and_score(title, "", 72 + min(10, pts // 50))
             if not cls:
                 continue
             items.append({
@@ -199,7 +206,7 @@ def scan_github():
 
 
 def scan_arxiv():
-    q = '(ti:Catala OR ti:neuro-symbolic OR ti:WebGPU OR ti:OCR OR ti:"Model Context Protocol" OR ti:C2PA) AND (cat:cs.AI OR cat:cs.IR OR cat:cs.CR OR cat:cs.PL)'
+    q = 'all:(Catala OR "neuro-symbolic" OR WebGPU OR "Model Context Protocol" OR C2PA OR "transparency log") AND (cat:cs.AI OR cat:cs.IR OR cat:cs.CR OR cat:cs.PL)'
     qs = urllib.parse.urlencode({
         "search_query": q,
         "sortBy": "submittedDate",
@@ -280,7 +287,7 @@ def main():
         headers={
             "Content-Type": "application/json",
             "X-RWC-Token": token,
-            "User-Agent": "RWC-Tech-Radar/1.0",
+            "User-Agent": "RWC-Tech-Radar/1.1",
         },
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
