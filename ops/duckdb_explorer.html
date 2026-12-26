@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Real Windy City — DuckDB-WASM Edge SQL Explorer</title>
+  <style>
+    :root { --bg:#0b0f17; --card:#131a27; --border:#243047; --fg:#e6edf7; --muted:#93a4bf; --accent:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); padding:20px; }
+    h1 { margin:0 0 6px; font-size:1.35rem; }
+    .sub { color:var(--muted); margin:0 0 18px; font-size:0.9rem; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; }
+    label { display:block; font-size:0.8rem; color:var(--muted); margin-bottom:6px; }
+    input, textarea { width:100%; background:#080c12; color:var(--fg); border:1px solid var(--border); border-radius:6px; padding:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.85rem; }
+    textarea { min-height:110px; resize:vertical; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+    button { background:var(--accent); color:#04111d; border:none; border-radius:6px; padding:9px 14px; font-weight:700; cursor:pointer; }
+    button.sec { background:#1e293b; color:var(--fg); border:1px solid var(--border); font-weight:500; }
+    .status { font-family:ui-monospace,monospace; font-size:0.8rem; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+    th, td { border-bottom:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top; }
+    th { color:var(--accent); position:sticky; top:0; background:var(--card); }
+    .tbl-wrap { max-height:460px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <h1>The Real Windy City — Zero-Server DuckDB-WASM SQL Explorer</h1>
+  <p class="sub">Runs 100% inside your browser via HTTP 206 byte-range Parquet reads from Cloudflare R2 or local file drop. Zero backend compute, zero API keys.</p>
+
+  <div class="panel">
+    <label for="parquetUrl">Cloudflare R2 Zstd Parquet URL (supports HTTP 206 Range) or relative path</label>
+    <input id="parquetUrl" value="./parquet/meetings.parquet" placeholder="Paste Cloudflare R2 public Parquet URL..." />
+    <div class="row">
+      <button class="sec" data-q="SELECT state, COUNT(*) AS meetings, SUM(CASE WHEN has_exec_session THEN 1 ELSE 0 END) AS exec_sessions, ROUND(100.0 * SUM(CASE WHEN has_exec_session THEN 1 ELSE 0 END) / COUNT(*), 2) AS exec_pct FROM read_parquet('__URL__') GROUP BY state ORDER BY exec_pct DESC LIMIT 25;">Preset: Exec-Session Rate by State</button>
+      <button class="sec" data-q="SELECT city, state, COUNT(*) AS hearings, AVG(public_speakers) AS avg_speakers FROM read_parquet('__URL__') WHERE LOWER(title) LIKE '%data center%' OR LOWER(title) LIKE '%annex%' GROUP BY city, state ORDER BY hearings DESC LIMIT 30;">Preset: Data Center &amp; Annexation Hearings</button>
+      <button class="sec" data-q="DESCRIBE SELECT * FROM read_parquet('__URL__');">Preset: Inspect Parquet Schema</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <label for="sql">SQL Query (use read_parquet('__URL__') or any CORS-enabled R2 Parquet URL)</label>
+    <textarea id="sql">DESCRIBE SELECT * FROM read_parquet('__URL__');</textarea>
+    <div class="row">
+      <button id="runBtn">Run Browser SQL</button>
+      <span id="status" class="status">Booting DuckDB-WASM...</span>
+    </div>
+  </div>
+
+  <div class="panel tbl-wrap" id="results">No query run yet.</div>
+
+  <script type="module">
+    import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm';
+
+    const statusEl = document.getElementById('status');
+    const resultsEl = document.getElementById('results');
+    const urlEl = document.getElementById('parquetUrl');
+    const sqlEl = document.getElementById('sql');
+    let conn = null;
+
+    async function boot() {
+      try {
+        const JSDELIVR_BUNDLES = duckdb.getJsDelivrBundles();
+        const bundle = await duckdb.selectBundle(JSDELIVR_BUNDLES);
+        const workerUrl = URL.createObjectURL(new Blob([`importScripts("${bundle.mainWorker}");`], { type: 'text/javascript' }));
+        const worker = new Worker(workerUrl);
+        const logger = new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING);
+        const db = new duckdb.AsyncDuckDB(logger, worker);
+        await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+        conn = await db.connect();
+        statusEl.textContent = 'Ready (DuckDB-WASM initialized in Web Worker).';
+      } catch (e) {
+        statusEl.textContent = 'Init error: ' + e.message;
+      }
+    }
+
+    async function runQuery() {
+      if (!conn) return;
+      const t0 = performance.now();
+      const target = new URL(urlEl.value.trim(), window.location.href).href;
+      const rawSql = sqlEl.value.replaceAll('__URL__', target);
+      statusEl.textContent = 'Executing HTTP 206 byte-range query...';
+      try {
+        const table = await conn.query(rawSql);
+        const rows = table.toArray().map(r => r.toJSON());
+        const ms = Math.round(performance.now() - t0);
+        statusEl.textContent = `Done: ${rows.length} row(s) in ${ms} ms.`;
+        if (!rows.length) { resultsEl.textContent = 'Query returned 0 rows.'; return; }
+        const cols = Object.keys(rows[0]);
+        const thead = '<thead><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead>';
+        const tbody = '<tbody>' + rows.slice(0, 500).map(r => '<tr>' + cols.map(c => `<td>${String(r[c] ?? '')}</td>`).join('') + '</tr>').join('') + '</tbody>';
+        resultsEl.innerHTML = `<table>${thead}${tbody}</table>`;
+      } catch (e) {
+        statusEl.textContent = 'Query error: ' + e.message;
+      }
+    }
+
+    document.getElementById('runBtn').addEventListener('click', runQuery);
+    document.querySelectorAll('button[data-q]').forEach(btn => {
+      btn.addEventListener('click', () => { sqlEl.value = btn.getAttribute('data-q'); });
+    });
+    boot();
+  </script>
+</body>
+</html>
