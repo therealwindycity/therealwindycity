@@ -1,0 +1,43 @@
+{
+  "protocolVersion": "1.0.0",
+  "name": "The Real Windy City Civic Audit Agent",
+  "description": "Cheyenne, Wyoming and 45-state municipal meeting, ordinance, statutory clock, and cryptographic transparency intelligence agent.",
+  "url": "./",
+  "provider": {
+    "organization": "The Real Windy City",
+    "repo": "therealwindycity/therealwindycity"
+  },
+  "version": "3.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "skills": [
+    {
+      "id": "cheyenne-pre-vote-redteam",
+      "name": "Pre-Council Statutory Red-Team Audit",
+      "description": "Verifies Cheyenne City Council ordinances against W.S. 15-1-115 (three readings / 10-day span), W.S. 15-1-405 (annexation notice), and W.S. 16-4-404/405 (open meetings & executive sessions).",
+      "tags": ["wyoming", "cheyenne", "statutes", "ordinances", "audit"]
+    },
+    {
+      "id": "cross-city-statutory-diff",
+      "name": "45-State Model Ordinance & Clause Diffing",
+      "description": "Aligns municipal ordinance language across 400+ U.S. cities to detect recycled developer/data-center boilerplate and compare public pushback outcomes.",
+      "tags": ["national", "ordinance-diffusion", "parquet", "sql"]
+    },
+    {
+      "id": "tlog-cryptographic-provenance",
+      "name": "C2SP tlog-tiles Artifact Provenance Verification",
+      "description": "Checks municipal agenda packets and transcripts against append-only RFC 6962 Merkle transparency tiles to detect silent post-meeting modifications.",
+      "tags": ["c2sp", "tlog-tiles", "merkle", "provenance", "c2pa"]
+    }
+  ],
+  "interfaces": {
+    "mcp_worker": "rwc-query-engine-mcp",
+    "tech_radar_worker": "rwc-tech-radar",
+    "duckdb_explorer_path": "/ops/duckdb_explorer.html"
+  }
+}
