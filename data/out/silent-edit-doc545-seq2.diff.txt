@@ -1,0 +1,19 @@
+--- seq1 (2026-12-26T21:55:47Z)
++++ seq2 (2026-12-27T05:52:30Z)
+@@ -1,10 +1,9 @@
+ Sunny, breezy Saturday in Cheyenne
+ CHEYENNE, Wyo. — Saturday will be relatively calm and bright in Laramie County, according to the National Weather Service in Cheyenne.
+-The NWS says that Saturday will be sunny, with a high near 39 degrees. It will also be breezy, with a west northwest wind of 20 to 25 mph, which will decrease to 15 to 20 mph in the afternoon. Winds could gust as high as 40 mph, the NWS says.
+-Saturday night will be partly cloudy, with a steady temperature of around 28 degrees and a south southwest wind of 5 to 10 mph.
+-Sunday will also be mostly sunny, with a high near 44 degrees. It will be windy, with a west wind of 15 to 20 mph increasing to 25 to 30 mph in the afternoon. The NWS says that winds could gust as high as 50 mph.
+-Sunday night will be mostly clear, with a low around 23 degrees. It will be blustery, with a west northwest wind of 15 to 25 mph and gusts as high as 35 mph.
+-Monday will be sunny, with a high near 44 degrees. It will see a west northwest wind of 5 to 10 mph.
+-Monday night will be mostly clear, with a low around 24 degrees.
+-More on the weather is available at the National Weather Service website.
++The NWS in Cheyenne says that Saturday will be sunny, with a high near 39 degrees. It will also be breezy, with a west-northwest wind at 20–25 mph decreasing to 15–20 mph in the afternoon. Winds could gust as high as 40 mph.
++Saturday night will be partly cloudy, with a steady temperature of around 28 degrees and a south-southwest wind at 5–10 mph.
++Sunday will also be mostly sunny, with a high near 44 degrees. A west wind will blow at 15–20 mph, increasing to 25–30 mph in the afternoon. The NWS in Cheyenne says that winds could gust as high as 50 mph.
++Sunday night will be mostly clear, with a low around 23 degrees. Blustery conditions will prevail, with a west-northwest wind at 15–25 mph and gusts as high as 35 mph.
++Monday will be sunny, with a high near 44 degrees. The day will see a west-northwest wind at 5–10 mph. Monday night will be mostly clear, with a low around 24 degrees.
++More on the weather is available from the NWS in Cheyenne.
+ Related

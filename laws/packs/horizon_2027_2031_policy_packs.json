@@ -1,0 +1,49 @@
+{
+  "schema_version": "11.0.0-public-layer0",
+  "copyright": "Copyright (c) 2026 Charles Walter Diaz Miller / The Real Windy City. Licensed under GNU AGPL-3.0. Commercial pricing, arbitrage, and proprietary policy modules are excluded.",
+  "packs": [
+    {
+      "pack_id": "ada_title2_wcag_2027",
+      "citation": "28 CFR §§ 35.200-35.205 (91 FR 20902)",
+      "jurisdiction": "federal",
+      "deadlines": {
+        "wave_1_pop_50k_plus": "2027-04-26",
+        "wave_2_pop_under_50k_and_special_districts": "2028-04-26"
+      },
+      "statutory_minimum": "WCAG 2.1 Level AA",
+      "target_superstandard": ["WCAG 2.2 Level AA", "PDF/UA-2 (ISO 14289-2:2024)", "WebVTT"]
+    },
+    {
+      "pack_id": "hhs_section_504_2027",
+      "citation": "45 CFR Part 84",
+      "jurisdiction": "federal",
+      "deadlines": {
+        "recipients_15_plus_employees": "2027-05-11",
+        "recipients_under_15_employees": "2028-05-10"
+      }
+    },
+    {
+      "pack_id": "fdta_municipal_data_2026_2028",
+      "citation": "15 U.S.C. § 78o-4; 91 FR 38246",
+      "jurisdiction": "federal",
+      "deadlines": {
+        "joint_standards_effective": "2026-10-01",
+        "sec_msrb_muni_rule_window": "2028-07-01"
+      }
+    },
+    {
+      "pack_id": "epa_lcri_pfas_water_2027",
+      "citation": "40 CFR Part 141, Subpart I (LCRI) & PFAS NPDWR",
+      "jurisdiction": "federal",
+      "deadlines": {
+        "pfas_initial_monitoring": "2027-04-26",
+        "lcri_compliance_10ppb": "2027-11-01"
+      }
+    },
+    {
+      "pack_id": "wy_municipal_enactment_and_oma",
+      "citation": "W.S. §§ 15-1-115, 15-1-402 to 410, 16-4-201 to 205, 16-4-403 to 406; CMC §§ 2.04.140-160",
+      "jurisdiction": "wyoming"
+    }
+  ]
+}
