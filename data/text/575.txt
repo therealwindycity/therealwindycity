@@ -1,0 +1,70 @@
+How advances in medical technology are changing the brain cancer treatment landscape
+According to the National Cancer Institute, in 2026, there are
+an estimated 24,740
+new cases of brain and other nervous system cancers. From 2016 to 2022, the 5-year relative survival rate was 32.9%, according to the National Cancer Institute. There's a real need for medical innovation to get more accurate diagnoses and to provide more effective treatment for patients.
+As cancer research improves, medical technology is changing the approaches to brain cancer treatment. Below,
+Neurosurgery One
+, a Colorado neurosurgery practice, provides an overview of these diagnostic and treatment advances.
+Neurosurgery One
+Molecular Profiling Is Making Brain Cancer Treatment More Precise
+Precision medicine is opening a new frontier in brain cancer treatment, with advances in genetic sequencing and molecular testing. Medical specialists no longer have to solely rely on a tumor's location and appearance by looking under a microscope; instead, they can now identify genetic alterations that can impact how cancer develops and then responds to therapy.
+For example,
+there are markers
+such as IDH1, IDH2, and MGMT promoter methylation, which assist in decisions regarding gliomas. This is of great aid, as brain cancers may physically look similar but have different molecular characteristics. Having such markers allows medical professionals to develop targeted medications for specific tumor subtypes.
+AI and Advanced Imaging Are Improving Brain Tumor Detection
+AI has reached
+the diagnostic imaging field, as it can help:
+Analyze MRI scans
+Identify suspicious tissue
+Help clinicians distinguish between different types of brain tumors
+There are also advanced imaging techniques such as functional MRI, magnetic resonance spectroscopy, and diffusion tensor imaging. These go beyond determining the size and location of a tumor, informing medical professionals of nearby brain structures and tissue characteristics.
+In addition, it can be challenging to distinguish between tumor recurrence and treatment-related changes on post-treatment scans. AI can assist in this area, but won't replace radiologists or pathological testing, as it's complementary to medical expertise.
+Precision Neurosurgery Is Helping Surgeons Remove Tumors More Safely
+A groundbreaking technique is fluorescence-guided surgery that utilizes 5-aminolevulinic acid (5-ALA). This causes tumor cells to fluoresce under specialized lighting, resulting in better separation of tumor tissue from surrounding structures in surgery. A 2019 study by Hadjipanayis and Stummer found that complete tumor removal was achieved in
+65% of patients
+during this type of surgery, compared to 36% for patients who underwent conventional surgery.
+Another development in brain tumor neurosurgery is the use of implanted radiation seeds. During resection surgery to remove a brain tumor, the neurosurgeon places these seeds into the space where the tumor is removed. They begin emitting low-dose radiation immediately, which becomes undetectable in about 100 days. The collagen tile containing the seeds naturally dissolves on its own and does not need to be removed. A new study by Weinberg et al. in the Journal of Clinical Oncology found that implanted cesium-131 collagen tiles in patients who had resection to remove brain metastases reduced the combined risk of tumor recurrence or death
+by more than 50%
+compared to standard-of-care stereotactic radiosurgery following resection.
+Additionally, an active
+clinical trial
+led by GT Medical Technologies is testing whether placing radiation implants during brain tumor surgery, followed by a shorter course of external radiation and temozolomide chemotherapy, improves outcomes for adults with newly diagnosed glioblastoma compared to standard treatment.
+Targeted Drugs Are Changing Treatment Options for Certain Brain Tumors
+Today's targeted therapies can interfere with brain cancer cell growth. An example is vorasidenib, which targets mutant IDH1 and IDH2 enzymes in some gliomas. A 2023 study by Mellinghoff et al. found that in a phase III INDIGO trial, the median progression-free survival rate was
+27.7 months
+(11.1 months with placebo).
+Pinpointing genetic changes is proving effective in customizing brain cancer treatments, and this is opening up treatment opportunities for brain cancers that were not treatable before. Do note that not all brain cancers are suitable for targeted therapies, as it depends on the tumor's molecular profile.
+Focused Ultrasound Could Help Drugs Cross the Blood-Brain Barrier
+The blood-brain barrier exists as a natural way for bodies to protect themselves, but it presents a challenge for drug treatments. Scientists are currently exploring
+focused ultrasound
+as a way to temporarily and locally increase permeability. This technique uses concentrated sound waves and microscopic gas-filled bubbles to create temporary openings, allowing medications to push past the blood-brain barrier.
+This treatment option is in early stages, so not much is currently known about long-term safety and effects on survival. If approved later on, then it can be a viable option for the delivery of chemotherapy and other treatments.
+Tumor-Treating Fields Are Introducing a Different Approach to Cancer Therapy
+Tumor-treating fields (TTFields) offer a middle ground between surgery and medications; the technology uses alternating electrical fields to prevent cancer cells from dividing and multiplying. This technology has been used for glioblastoma treatment, where patients wear a device that delivers the fields to the brain through the scalp.
+A 2020 study by Ghiaseddin et al. found that in a phase III EF-14 trial, the use of TTFields in addition to maintenance temozolomide chemotherapy resulted in a median overall survival rate of
+20.9 months
+(compared to 16 months with chemotherapy alone). This shows that alternative treatments can augment conventional cancer therapies.
+Liquid Biopsies Could Make It Easier to Monitor Brain Cancer
+Brain cancer is traditionally diagnosed and monitored through a biopsy, which requires invasive surgery. This is why scientists are currently investigating liquid biopsies, which are less invasive.
+A 2025 study by Perez-Alfayate et al. found that cerebrospinal fluid (CSF) analysis showed promise for cancer detection through circulating tumor DNA (ctDNA). The study found that ctDNA was detectable in the CSF of
+82% of patients
+(16% in blood plasma).
+While liquid biopsies aren't currently a replacement for traditional biopsies, scientists are conducting more research into whether they can help detect molecular changes and recurrence.
+Immunotherapy and Viral Treatments Are Expanding Experimental Treatment Strategies
+Another innovation in this field is the use of the immune system to recognize and attack brain cancer cells. Approaches include:
+Immune checkpoint inhibitors
+Cancer vaccines
+Engineered immune cells (e.g., CAR T-cell therapies)
+Scientists are also looking into oncolytic viruses, or modified viruses. These can infect and destroy cancer cells.
+The issue is that there are specific challenges associated with brain tumors, such as an immunosuppressive environment. In addition, each cancer cell can be considerably different.
+The Society for Neuro-Oncology and the European Association of Neuro-Oncology have said that
+immunotherapies and viral therapies
+are main areas of focus.
+More Effective Treatments Are Emerging for Brain Cancer
+As medical technology gets better and more research is done into the brain, patients can expect earlier diagnoses and more efficient treatment. The right research and equipment can then lead to extended lifespans and higher survivability rates for those who have been diagnosed, especially when combined with traditional treatment routes.
+This story
+was produced by
+Neurosurgery One
+and reviewed and distributed by
+Stacker
+.
