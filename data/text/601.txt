@@ -1,0 +1,41 @@
+Personal data compromised in recent cyberattacks on Wyoming’s state servers
+by
+Maggie Mullen
+,
+WyoFile
+Wyoming Gov. Mark Gordon announced Monday that he has declared a state of emergency following a series of cybersecurity incidents in December that impacted several state agencies and servers, and compromised some personal information. The extent of the breach is unknown and under investigation, but includes state employees and members of the public.
+Gordon’s
+executive order
+describes four cyberattacks with the most recent happening on Christmas, which “exploited web servers and application vulnerabilities.” One incident earlier this month impacted the state’s payroll system and
+delayed payments
+to state vendors and contractors, while
+a later attack
+led the state to take several of its websites and online services offline.
+“Since the first wave of attacks in early December, we can now confirm that some personal information has been taken,” Gordon said at a Monday press conference at the Capitol. “This is an ongoing investigation, still in the discovery phase, which means we do not yet have a full understanding of everything that has happened.”
+In the meantime, Enterprise Technology Services — the state’s centralized IT organization — “has been working around the clock,” Gordon said, “including over [the] Christmas holiday, to contain these incidents, secure our systems and restore affected services.”
+The state has launched a website,
+linked here
+, that will be updated with information in the interim. Gordon asked that residents also remain alert.
+“While that work continues, we recommend staying alert for unusual activity across your accounts, and being cautious of unexpected emails, text messages, or phone calls asking for personal information,” Gordon said. “Unhappily, individual vigilance in this regard is now a sign of our times.”
+The Dec. 25 attack was “very sophisticated,” and assisted by artificial intelligence, ETS Director Jeff Clines said at the press conference. Like the Dec. 20 incident, Clines said the more recent attack targeted the state’s web infrastructure and websites, and attempted to steal machine keys, which are used to protect sensitive web traffic.
+Gordon’s executive order charges the Wyoming Office of Homeland Security’s director to coordinate state and federal resources, and gives the Wyoming National Guard the ability to “provide cybersecurity support, along with necessary associated equipment, facilities and resources,” among other things.
+Five guard personnel had been mobilized as of Monday to support the response, Adjutant Gen. Gregory Porter said at the press conference.
+The order also directs Enterprise Technology Services to “conduct a comprehensive assessment of all state technology infrastructure, systems, and associated vulnerabilities and work with respective state agencies to develop and implement remediation plans for any technology at risk of cyber intrusion.”
+The order goes into effect immediately.
+“The realities before all of us regarding cybersecurity and enhanced hacking capabilities have shifted significantly in the last few months,” Gordon said in a statement. “Wyoming must analyze, prioritize, and strengthen the security of our digital infrastructure.
+“With the rapid advancement of artificial intelligence and its use by bad actors, lawmakers must now reevaluate the tools we have and acquire the tools we will need for the future.”
+If it sees fit, the Legislature will have the opportunity to appropriate additional funds through the supplemental budget process as part of the 2027 session, which convenes Jan. 12.
+As
+WyoFile previously reported
+, Wyoming is not alone in facing increasing cyberattacks. The impacts vary by state, and cybersecurity experts see the ongoing attacks as a wake-up call for governments in a time when bad actors can do damage on a larger scale than ever with the help of artificial intelligence.
+Gordon held the press conference Monday alongside Gov.-elect Eric Barlow, as well as other state leaders, including Secretary of State Chuck Gray, Superintendent of Public Instruction Megan Degenfelder, State Treasurer Curt Meier and State Auditor Kristi Racines.
+“We have an assemblage here, as you note, and it is to point out that the entirety of Wyoming government is on point on this issue,” Gordon said.
+ETS is currently working with the state risk management group and others to notify state employees and members of the public whose information may have been compromised.
+“The cyber attacks Wyoming faces are evolving quickly. I’m grateful to Governor Gordon and his team for keeping us informed and including us in the response,” Barlow said in a statement. “What we’ve learned will help guide where we put our people and resources as this issue evolves.”
+Barlow, who will be sworn in next week, said his administration “will build on what’s already in place, share what we learn across agencies and across all of government, and direct resources where they can do the most to protect the personal information that Wyoming people entrust to us.”
+This article was originally published by
+WyoFile
+and is republished here with permission.
+WyoFile
+is an independent nonprofit news organization focused on Wyoming people, places and policy.
+Related
