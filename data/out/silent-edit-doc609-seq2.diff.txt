@@ -1,0 +1,21 @@
+--- seq1 (2026-12-31T06:30:13Z)
++++ seq2 (2026-12-31T19:56:02Z)
+@@ -1,11 +1,11 @@
+ Storey Boulevard Extension project in winter shutdown
+ CHEYENNE, Wyo. — The City of Cheyenne recently announced that the Storey Boulevard Extension project is currently in winter shutdown.
+ A release from the city says that, due to unforeseen circumstances associated with offsite drainage, as well as conflicts with existing utilities and access requirements, the project was delayed. It will not be completed by the original contract deadline of Dec. 31, 2026.
+-The release states that a decision was made to postpone the final lift of asphalt, because of cold weather restraints which could severely affect its quality, as well as its longevity.
+-The following road closures, as well as access, will remain until the project is completed. The release says the project should be completed in the spring of 2027.
+-Access to all residences remains as it was, prior to the beginning of the project.
+-The release says that Summit Drive is closed to through traffic from College Drive to Highland Road.
+-Storey Boulevard is closed to all through traffic, from Whitney Road to Robert Parker Trail.
+-Additionally, the new section of Storey/Summit from Highland Road to Robert Parker Trail is closed to all traffic.
+-All intersecting roadways to this corridor will remain open to local traffic.
++The release states that a decision was made to postpone the final lift of asphalt because of cold weather restraints that could severely affect its quality and longevity.
++The following road closures, as well as access, will remain until the project is completed in spring 2027.
++Access to all residences remains as it was prior to the beginning of the project.
++Summit Drive is closed to through traffic from College Drive to Highland Road.
++Storey Boulevard is closed to all through traffic from Whitney Road to Robert Parker Trail.
++The new section of Storey/Summit from Highland Road to Robert Parker Trail is closed to all traffic.
++All intersecting roadways will remain open to local traffic.
+ Related
