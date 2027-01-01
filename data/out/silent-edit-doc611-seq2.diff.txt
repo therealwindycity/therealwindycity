@@ -1,0 +1,14 @@
+--- seq1 (2026-12-31T19:55:53Z)
++++ seq2 (2027-01-01T07:01:53Z)
+@@ -1,8 +1,8 @@
+ Gov. Gordon recommends unified data center development guidelines to incoming administration
+-CHEYENNE, Wyo. — Gov. Mark Gordon set forth recommendations for Eric Barlow’s incoming gubernatorial administration today, outlining a unified, statewide approach to data center development.
+-The recommendations included creating a central point of contact in the governor’s office for local governments to reference; developing a public, online dashboard showing data center water, electricity and land use; coordinating regular meetings among state agencies to discuss existing and proposed projects; establishing a common criterion to be used for statewide data center development; and developing a data center planning and engagement toolkit to educate communities on projects and proposals.
++CHEYENNE, Wyo. — Today, Gov. Mark Gordon set forth recommendations for Eric Barlow’s incoming gubernatorial administration, outlining a unified, statewide approach to data center development.
++The recommendations included creating a central point of contact in the governor’s office for local governments to reference; developing a public, online dashboard showing data center water, electricity and land use; coordinating regular meetings among state agencies to discuss existing and proposed projects; establishing common criteria to be used for statewide data center development; and developing a data center planning and engagement toolkit to educate communities on projects and proposals.
+ “Wyoming communities deserve access to reliable information and the expertise they need to make informed decisions in their own backyards,” Gordon said in a press release.
+ Gordon’s recommendations were based on
+ the executive order he signed in June
+-, “Data Centers the Wyoming Way.” In short, the order emphasizes Wyoming’s reputation as a business friendly, energy producing state with abundant natural resources and highlights the economic opportunities data centers present.
++, “Data Centers the Wyoming Way.” The order emphasizes Wyoming’s reputation as a business-friendly, energy-producing state with abundant natural resources and highlights the economic opportunities data centers present.
+ Related
