@@ -1,0 +1,112 @@
+--- seq1 (2027-01-01T07:01:46Z)
++++ seq2 (2027-01-01T19:56:50Z)
+@@ -7,17 +7,17 @@
+ successful, uncontested bid for reelection
+ ,
+ Laramie County Coroner Rebecca Reid was charged
+-with two counts of thefts, a count of conspiracy to deliver hydrocodone and a count of possession with intent to deliver hydrocodone.
++with two counts of theft, a count of conspiracy to deliver hydrocodone and a count of possession with intent to deliver hydrocodone.
+ The charges stem from an investigation that began with the 2024 death of a Vietnam War veteran whose family declined taking possession of his Ruger .357 and his Smith & Wesson 9mm.
+ Laramie County Detention Center with Coroner Rebecca Reid inset. (Cap City News file photos)
+ While the guns should have stayed in a locker until processed by the courts, an office employee reported that they disappeared after Reid reportedly said in August 2025 that the office could sell unclaimed firearms to pay for cremations. State law allows coroners to sell unclaimed property only in public sales to cover burial costs.
+-In an affidavit detailing months of casework, the Wyoming Division of Criminal Investigation said the guns were still listed on the coroner’s office files even though they were missing from the lockers. Investigators said the buyer of the guns said they were purchased from Reid for $500. A trace linked the firearms to the veteran. No deposit matching the purchase price was found in the coroner’s office accounts, the document states.
++In an affidavit detailing months of casework, the Wyoming Division of Criminal Investigation said the guns were still listed on the coroner’s office files even though they were missing from the lockers. Investigators said the buyer of the guns reported they had been purchased from Reid for $500. A trace linked the firearms to the veteran. No deposit matching the purchase price was found in the coroner’s office accounts, the document states.
+ Two cellphones were seized, and investigators said they read texts showing that Reid was setting up sales of hydrocodone and buying ketamine. A July text exchange showed a person asking for hydrocodone for her husband’s bad back, and Reid agreeing to drop off two pills. Investigators said Reid’s digital trail also showed her checking Drugs.com several times that day.
+ Reid’s preliminary hearing has been delayed twice, and at her defense attorney’s request, the court has moved her hearing to Jan. 12.
+ The charges carry a maximum punishment of up to 50 years in prison. Reid is presumed innocent until convicted in a court of law.
+ WY Fresh annexation leads to farm closure, state recall bill
+ 4.A yearlong standoff between the city of Cheyenne and the family-run farm WY Fresh ended with the farm’s annexation, its closure and a bill headed to state lawmakers.
+-In early 2026,
++In early 2026, the
+ City Council moved to annex County Pocket 10
+ , a 49.4-acre cluster of 16 parcels, as part of a 2022 goal to annex land completely surrounded by city limits.
+ The farm’s owners, David and Tommie Kniseley, said the annexation of their land at 200 Walterscheid Blvd. threatened their livelihood. In February,
+@@ -46,26 +46,26 @@
+ In July,
+ Cheyenne’s Board of Public Utilities released information
+ about the contamination and later named Goat Systems LLC, a subcontractor working on Meta’s 800,000-square-foot Project Cosmo, as the source of the contamination.
+-According to BOPU
++According to the BOPU
+ , bacterial colonies of Cupriavidus gilardii — a bacteria that’s known to resist metals, corrode pipes and pose health risks to older and immunocompromised people either through direct exposure or as a sprayed mist — first grew on lab samples from Dry Creek and Crow Creek treatment plants in January.
+-After state lab testing confirmed the bacteria’s president in February, a sample from Meta’s site tested positive in mid-March. On March 24, Meta’s sewer access was cut off.
+-Cheyenne Board of Public Utilities Capital Project Supervisor Bryce Dorr addresses Cheyenne residents concerned about the board’s next steps in ensuring a wastewater system contamination like the one a Meta contractor caused in February of 2026 does not happen again (Garrett Grochowski, Cap City News)
+-BOPU said recycling pumps were shut off March 22 after recycled water ran on Prairie View Golf Course. The board reported that 801,475 gallons of wastewater moved through the system while it was contaminated, and some made it into Crow Creek because treatment plants couldn’t remove it.
++After state lab testing confirmed the bacteria’s presence in February, a sample from Meta’s site tested positive in mid-March. On March 24, Meta’s sewer access was cut off.
++Cheyenne Board of Public Utilities Capital Project Supervisor Bryce Dorr addresses Cheyenne residents concerned about the board’s next steps in ensuring a wastewater system contamination like the one a Meta contractor caused in February 2026 does not happen again (Garrett Grochowski, Cap City News)
++The BOPU said recycling pumps were shut off March 22 after recycled water ran on Prairie View Golf Course. The board reported that 801,475 gallons of wastewater moved through the system while it was contaminated, and some made it into Crow Creek because treatment plants couldn’t remove it.
+ Although E. coli was found in Prairie View Pond in late March, it was refilled prematurely on April 3.
+-“Admittedly, this was a mistake,” BOPU said.
++“Admittedly, this was a mistake,” the BOPU said.
+ The pond was disinfected with bleach and drained back to the Dry Creek plant.
+-The delay between BOPU’s findings and its notice to the public
++The delay between the BOPU’s findings and its notice to the public
+ fueled anger about the impacts of data centers
+ . Capital Projects Supervisor Bryce Dorr said the details were initially withheld while the board took action because drinking water was safe and tensions over data centers were already running high.
+ On July 9,
+ U.S. Rep. Harriet Hageman wrote
+ to Meta CEO Mark Zuckerberg asking for details about the contamination.
+-Meta appealed BOPU’s notice
+-, which included a $10,000 fine and cleanup charges for disinfecting more than 1 mile of water mains. The company said BOPU withheld information and had named Fortis Construction, the permit holder, as the responsible party before switching to Goat Systems. Four rounds of testing ordered by Fortis found no bacteria onsite.
+-BOPU permanently revoked Meta’s sewer access for the site and required new data centers to haul their cooling water off site until further notice.
++Meta appealed the BOPU’s notice
++, which included a $10,000 fine and cleanup charges for disinfecting more than 1 mile of water mains. The company said the BOPU withheld information and had named Fortis Construction, the permit holder, as the responsible party before switching to Goat Systems. Four rounds of testing ordered by Fortis found no bacteria onsite.
++The BOPU permanently revoked Meta’s sewer access for the site and required new data centers to haul their cooling water off site until further notice.
+ The incident drew national attention as Americans nationwide confronted elected officials over data center projects.
+ Google keeps Crusoe data center plans alive
+-2.One of Wyoming’s largest data center projects changed hands this year before reaching a multi-billion-dollar state land deal.
++2.One of Wyoming’s largest data center projects changed hands this year before reaching a multibillion-dollar state land deal.
+ Project Jade received the Laramie County Board of Commissioners approval
+ in early January. The project was led by Crusoe Energy Systems, which pitched an AI data center off Terry Ranch Road. Tallgrass partnered on the project with plans to build a $7 billion gas-fired power plant designed to provide up to 2.7 gigawatts of on-site generation. The project in whole was estimated at more than $50 billion to build.
+ However, Bloomberg reported on June 9 that
+@@ -73,7 +73,7 @@
+ after failing to net tenants. Tallgrass and Black Hills Corp. said the campus would move forward anyway.
+ In September,
+ Google stepped up as the lead owner and operator of the project
+-, which was renamed Project Tembo. Google trimmed the site plan from five data center halls to four, cutting about 1 million square feet and adding 240,000 square feet of logistics and network facilities. Peak construction jobs were halved to about 2,500 with plans for roughly 250 full-time jobs.
++, which was renamed Project Tembo. Google trimmed the site plan from five data center halls to four, cutting about 1 million square feet and adding 240,000 square feet of logistics and network facilities. Peak construction jobs were halved to about 2,500, with plans for roughly 250 full-time jobs.
+ For its first data center in the state, Google committed $17 billion to the 716-acre build-out.
+ Because the site plan shrank, county commissioners approved it internally. Google pledged to use 20 million to 30 million gallons of water a year from the Lance Formation aquifer, replenishing 120% through watershed work.
+ Google received the county’s OK
+@@ -84,7 +84,7 @@
+ At a special meeting on Dec. 18, the companies returned with a land value of $32,000 per acre, tripled upfront payments to roughly $12 million and a 3.3% annual rent hike tied to inflation checks. Superintendent of Public Instruction Megan Degenfelder said the leases would bring more than $1 billion to state schools over 70 years, compared with under $311,000 from grazing. The board approved both leases and the public closure 4–1, with Secretary of State Chuck Gray voting no.
+ Full buildout is set for late 2031.
+ Microsoft’s 3,460-acre annexation expands Cheyenne
+-1.Microsoft’s push to triple its footprint in Wyoming’s capital city not only grew Cheyenne by 20% overnight, it ignited a fight that continued through the end of the year.
++1.Microsoft’s push to triple its footprint in Wyoming’s capital city not only grew Cheyenne by 20% overnight, but also ignited a fight that continued through the end of the year.
+ In April,
+ the city’s largest taxpayer announced plans
+ to buy 3,200 acres southeast of downtown, pledging $68 million in off-site road, trail and water upgrades.
+@@ -92,26 +92,26 @@
+ U.S. Sen. Cynthia Lummis’s family
+ . Lummis wrote in a September op-ed, “If we don’t power America’s AI with Wyoming energy, China will build their AI dominance on their coal instead.”
+ Cheyenne City Council meetings were packed for weeks with opponents raising concerns over water use, the city’s wastewater contamination by a data center subcontractor, noise, light and site plans. The proposal divided the council as well. On May 27,
+-the council voted 8-1
++the council voted 8–1
+ against Councilor Mark Moody’s proposed 10-month moratorium on new data centers.
+ On June 1, the Planning Commission
+ backed annexing the land as agricultural but fell short of recommending data center zoning. Later that month, Mayor Patrick Collins pushed back on Councilor Lawrence Wolfe’s bid to tie the annexation to infrastructure payments, calling conditional annexation a “slippery slope.” Two council bids to delay the vote and seek a $50 million community benefit agreement
+ failed
+ .
+-Microsoft closed the land purchase on June 26. On July 13, after more than eight hours of meeting that included over five hours of public comment,
+-the council voted 6-3 to annex
+-the 3,459.9-acre property. They also approved zoning that would allow for data center development.
++Microsoft closed the land purchase on June 26. On July 13, after an eight-plus-hour meeting that included over five hours of public comment,
++the council voted 6–3 to annex
++the 3,459.9-acre property. It also approved zoning that would allow for data center development.
+ Opponents turned to a
+ referendum drive
+-using a state law that allows voters 20 days to gather signatures from 10% of the previous election’s electorate — 2,739 valid signatures were needed. Volunteers turned in roughly 3,200 signatures in early August. Meantime, the City Council asked the city attorney to
++using a state law that allows voters 20 days to gather signatures from 10% of the previous election’s electorate — 2,739 valid signatures were needed. Volunteers turned in roughly 3,200 signatures in early August. In the meantime, the City Council asked the city attorney to
+ seek a court ruling
+ on which state law controlled the challenge, which prompted Gray to caution Collins against “undermining a clear statutory process.”
+ The referendum failed
+-as volunteers captured just 1,796 valid signatures.
++as of the over 3,000 signatures, just 1,796 were valid.
+ By December,
+ city and Microsoft negotiators pitched
+ a $35 million infrastructure agreement tied to a 20-year freeze on data center rules, except health and safety standards. Opponents criticized the agreement as lopsided and providing Microsoft loopholes to escape its commitments. The Finance Committee sent it to the full council without recommendation.
+ On Dec. 28, after rewriting parts of the draft,
+ the City Council approved the agreement
+-. While the first draft could have let Microsoft pull out after an initial $15 million payout while keeping its frozen rules, leaving a path to sue the city for $100 million over future limits and opening a loophole to de-annex from the city, the revised terms put $35 million in escrow for three city-picked community projects to be paid in three installments over 18 months and allows the city to keep it even if Microsoft leaves. The approved agreement also prevents Microsoft from suing for monetary damages over policy disputes. The 20-year freeze locks in current rules for permitted uses, building height, size, density, project timing and development costs.
++. While the first draft could have let Microsoft pull out after an initial $15 million payout while keeping its frozen rules, leaving a path to sue the city for $100 million over future limits and opening a loophole to de-annex from the city, the revised terms put $35 million in escrow for three city-picked community projects to be paid in three installments over 18 months and allow the city to keep the funding even if Microsoft leaves. The approved agreement also prevents Microsoft from suing for monetary damages over policy disputes. The 20-year freeze locks in current rules for permitted uses, building height, size, density, project timing and development costs.
+ Related

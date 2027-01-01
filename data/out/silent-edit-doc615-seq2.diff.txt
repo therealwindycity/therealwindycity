@@ -1,0 +1,9 @@
+--- seq1 (2027-01-01T07:01:49Z)
++++ seq2 (2027-01-01T19:56:53Z)
+@@ -1,5 +1,5 @@
+ Cheyenne police clear Frontier Mall after bomb threat, evacuation
+ CHEYENNE, Wyo. — The Cheyenne Police Department says the Frontier Mall is “now clear, with no evidence of an explosive device,” on Thursday afternoon.
+-The mall was evacuated after officers dispatched to the reported bomb threat at 1400 Dell Range Boulevard around 2:30 p.m. on Dec. 31, according to the social media release.
++The mall was evacuated after officers were dispatched to a reported bomb threat at 1400 Dell Range Blvd. around 2:30 p.m. Dec. 31, according to the social media release.
+ “A K9 team specializing in explosive detection from the Laramie County Sheriff’s Office was also called in to conduct a sniff search,” police said. “The mall is now clear, with no evidence of an explosive device.”
+ Related
